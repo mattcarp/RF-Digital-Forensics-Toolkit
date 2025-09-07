@@ -1,0 +1,17 @@
+{
+  "project": "Kenneth WebSDR",
+  "testDir": "./testsprite_tests",
+  "framework": "playwright",
+  "prdPath": "./testsprite_tests/standard_prd.json",
+  "baseUrl": "http://localhost:4000",
+  "apiKey": "sk-user-PCgdHckEzCbGHpRvNDzOFORJFhH8jmPIBNqn7P16uwYI32dix-Dqu0_d42CNqQCbeW4vVZtWv-TGXvtSvWjH08aT2soK-yjGyqeFPW9EQ35a7zM1mYVl5LtUWiIQRuyjpbg",
+  "features": {
+    "autoTest": true,
+    "continuousValidation": true,
+    "smartRetry": true
+  },
+  "testPatterns": [
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}

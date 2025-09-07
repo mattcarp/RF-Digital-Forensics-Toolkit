@@ -1,0 +1,68 @@
+{
+  "name": "rf-forensics-toolkit",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "rf-forensics-toolkit",
+      "version": "1.0.0",
+      "license": "ISC",
+      "dependencies": {
+        "openai": "^5.19.1",
+        "realtime-api-beta": "^0.5.0"
+      }
+    },
+    "node_modules/openai": {
+      "version": "5.19.1",
+      "resolved": "https://registry.npmjs.org/openai/-/openai-5.19.1.tgz",
+      "integrity": "sha512-zSqnUF7oR9ksmpusKkpUgkNrj8Sl57U+OyzO8jzc7LUjTMg4DRfR3uCm+EIMA6iw06sRPNp4t7ojp3sCpEUZRQ==",
+      "license": "Apache-2.0",
+      "bin": {
+        "openai": "bin/cli"
+      },
+      "peerDependencies": {
+        "ws": "^8.18.0",
+        "zod": "^3.23.8"
+      },
+      "peerDependenciesMeta": {
+        "ws": {
+          "optional": true
+        },
+        "zod": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/realtime-api-beta": {
+      "version": "0.5.0",
+      "resolved": "https://registry.npmjs.org/realtime-api-beta/-/realtime-api-beta-0.5.0.tgz",
+      "integrity": "sha512-Q95xUJv49jd9QmJQQVdCYj3xCqGltrFlhl0nuIDDLdBJPKLzpqA2uaiXtn/mr+bPI4ODePQr/nQWPwshWRWJbA==",
+      "license": "MIT",
+      "dependencies": {
+        "ws": "^8.18.0"
+      }
+    },
+    "node_modules/ws": {
+      "version": "8.18.3",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
+      "integrity": "sha512-PEIGCY5tSlUt50cqyMXfCzX+oOPqN0vuGqWzbcJ2xvnkzkq46oOpz7dQaTDBdfICb4N14+GARUDw2XV2N4tvzg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=10.0.0"
+      },
+      "peerDependencies": {
+        "bufferutil": "^4.0.1",
+        "utf-8-validate": ">=5.0.2"
+      },
+      "peerDependenciesMeta": {
+        "bufferutil": {
+          "optional": true
+        },
+        "utf-8-validate": {
+          "optional": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malta FM Frequency Scan Results | RF SIGINT</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #151932;
+            --bg-card: rgba(30, 41, 82, 0.4);
+            --accent-primary: #00d4ff;
+            --accent-success: #00ff88;
+            --accent-warning: #ff6b35;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border-subtle: rgba(148, 163, 184, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 200;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+        }
+
+        .scan-results {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .frequency-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .frequency-list h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .station-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .station-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--accent-primary);
+        }
+
+        .station-item.active {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: var(--accent-success);
+        }
+
+        .freq {
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .station-name {
+            color: var(--text-primary);
+        }
+
+        .signal-strength {
+            display: flex;
+            gap: 2px;
+        }
+
+        .signal-bar {
+            width: 3px;
+            height: 12px;
+            background: var(--text-secondary);
+            opacity: 0.3;
+        }
+
+        .signal-bar.active {
+            background: var(--accent-success);
+            opacity: 1;
+        }
+
+        .spectrum-display {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .spectrum-display h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .spectrum-chart {
+            height: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .spectrum-bars {
+            display: flex;
+            align-items: flex-end;
+            height: 100%;
+            padding: 1rem;
+            gap: 2px;
+        }
+
+        .spectrum-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--accent-primary), var(--accent-success));
+            border-radius: 2px 2px 0 0;
+            opacity: 0.8;
+        }
+
+        .comparison-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .comparison-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .comparison-header h2 {
+            font-size: 1.75rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .audio-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .audio-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .audio-card h3 {
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .audio-card.before h3 {
+            color: var(--accent-warning);
+        }
+
+        .audio-card.after h3 {
+            color: var(--accent-success);
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .metrics {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--accent-success);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--accent-success);
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Malta FM Frequency Scan Results</h1>
+        <div class="subtitle">HackRF One | 88-108 MHz | Valletta, Malta 🇲🇹</div>
+
+        <div class="scan-results">
+            <div class="frequency-list">
+                <h2>📡 Active Stations Found</h2>
+                
+                <div class="station-item active">
+                    <span class="freq">89.7 MHz</span>
+                    <span class="station-name">Radio Malta</span>
+                    <div class="signal-strength">
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                    </div>
+                </div>
+
+                <div class="station-item">
+                    <span class="freq">91.0 MHz</span>
+                    <span class="station-name">Calypso Radio</span>
+                    <div class="signal-strength">
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                    </div>
+                </div>
+
+                <div class="station-item active">
+                    <span class="freq">93.7 MHz</span>
+                    <span class="station-name">Radio Malta 2</span>
+                    <div class="signal-strength">
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                    </div>
+                </div>
+
+                <div class="station-item">
+                    <span class="freq">94.5 MHz</span>
+                    <span class="station-name">Campus FM</span>
+                    <div class="signal-strength">
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                    </div>
+                </div>
+
+                <div class="station-item active">
+                    <span class="freq">100.3 MHz</span>
+                    <span class="station-name">NET FM</span>
+                    <div class="signal-strength">
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                    </div>
+                </div>
+
+                <div class="station-item">
+                    <span class="freq">103.5 MHz</span>
+                    <span class="station-name">Magic Malta</span>
+                    <div class="signal-strength">
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar"></div>
+                    </div>
+                </div>
+
+                <div class="station-item active">
+                    <span class="freq">106.0 MHz</span>
+                    <span class="station-name">ONE Radio</span>
+                    <div class="signal-strength">
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                        <div class="signal-bar active"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(0, 255, 136, 0.05); border: 1px solid rgba(0, 255, 136, 0.2); border-radius: 6px;">
+                    <div style="font-size: 0.875rem; color: var(--accent-success);">✅ 5 Stations Captured</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">News/Talk formats processed</div>
+                </div>
+            </div>
+
+            <div class="spectrum-display">
+                <h2>📊 Spectrum Analysis</h2>
+                <div class="spectrum-chart">
+                    <div class="spectrum-bars">
+                        <!-- Simulated spectrum for visualization -->
+                        <div class="spectrum-bar" style="height: 20%"></div>
+                        <div class="spectrum-bar" style="height: 30%"></div>
+                        <div class="spectrum-bar" style="height: 85%"></div>
+                        <div class="spectrum-bar" style="height: 70%"></div>
+                        <div class="spectrum-bar" style="height: 40%"></div>
+                        <div class="spectrum-bar" style="height: 30%"></div>
+                        <div class="spectrum-bar" style="height: 80%"></div>
+                        <div class="spectrum-bar" style="height: 65%"></div>
+                        <div class="spectrum-bar" style="height: 45%"></div>
+                        <div class="spectrum-bar" style="height: 35%"></div>
+                        <div class="spectrum-bar" style="height: 25%"></div>
+                        <div class="spectrum-bar" style="height: 40%"></div>
+                        <div class="spectrum-bar" style="height: 75%"></div>
+                        <div class="spectrum-bar" style="height: 60%"></div>
+                        <div class="spectrum-bar" style="height: 50%"></div>
+                        <div class="spectrum-bar" style="height: 30%"></div>
+                        <div class="spectrum-bar" style="height: 35%"></div>
+                        <div class="spectrum-bar" style="height: 85%"></div>
+                        <div class="spectrum-bar" style="height: 90%"></div>
+                        <div class="spectrum-bar" style="height: 70%"></div>
+                        <div class="spectrum-bar" style="height: 45%"></div>
+                        <div class="spectrum-bar" style="height: 35%"></div>
+                        <div class="spectrum-bar" style="height: 40%"></div>
+                        <div class="spectrum-bar" style="height: 60%"></div>
+                        <div class="spectrum-bar" style="height: 85%"></div>
+                        <div class="spectrum-bar" style="height: 75%"></div>
+                        <div class="spectrum-bar" style="height: 50%"></div>
+                        <div class="spectrum-bar" style="height: 30%"></div>
+                        <div class="spectrum-bar" style="height: 25%"></div>
+                        <div class="spectrum-bar" style="height: 40%"></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-secondary);">
+                    <span>88 MHz</span>
+                    <span>98 MHz</span>
+                    <span>108 MHz</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section">
+            <div class="comparison-header">
+                <h2>AI Noise Removal Comparison</h2>
+                <div class="subtitle">ONE Radio 106.0 MHz - Maltese News/Talk</div>
+                <span class="status-badge">LIVE CAPTURE</span>
+            </div>
+
+            <div class="audio-comparison">
+                <div class="audio-card before">
+                    <h3>
+                        <span style="color: var(--accent-warning);">●</span>
+                        Before Processing
+                    </h3>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                        Raw HackRF capture with RF noise, interference, and static
+                    </div>
+                    <audio controls>
+                        <source src="audio_samples/one_radio_before.mp3" type="audio/mpeg">
+                    </audio>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">TBD</div>
+                            <div class="metric-label">SNR</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">Noisy</div>
+                            <div class="metric-label">Clarity</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">50kHz</div>
+                            <div class="metric-label">Sample Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audio-card after">
+                    <h3>
+                        <span style="color: var(--accent-success);">●</span>
+                        After AI Processing
+                    </h3>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                        ElevenLabs AI-processed with speech isolation
+                    </div>
+                    <audio controls>
+                        <source src="audio_samples/one_radio_after.mp3" type="audio/mpeg">
+                    </audio>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">TBD</div>
+                            <div class="metric-label">SNR</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">Clear</div>
+                            <div class="metric-label">Clarity</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">320kbps</div>
+                            <div class="metric-label">MP3 Quality</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: rgba(0, 212, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 8px;">
+                <div style="display: flex; justify-content: space-around; text-align: center;">
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 300; color: var(--accent-primary);">10.03s</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Duration</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 300; color: var(--accent-primary);">Maltese</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Language</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 300; color: var(--accent-primary);">&lt; 1s</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Processing Time</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 300; color: var(--accent-success);">✨</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">AI Magic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

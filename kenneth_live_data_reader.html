@@ -1,0 +1,144 @@
+<!-- Add this script to kenneth_live_dashboard.html to read HackRF data -->
+<script>
+// Kenneth Live Data Reader - Polls JSON file for spectrum updates
+class KennethLiveData {
+    constructor() {
+        this.dataFile = '/tmp/kenneth_live_spectrum.json';
+        this.pollInterval = 500; // Poll every 500ms
+        this.lastUpdate = null;
+    }
+    
+    async pollData() {
+        try {
+            // Try to fetch from local file via XMLHttpRequest
+            const response = await fetch('file:///tmp/kenneth_live_spectrum.json');
+            if (!response.ok) {
+                // Fallback to test mode
+                this.generateTestData();
+                return;
+            }
+            
+            const data = await response.json();
+            
+            // Check if data is new
+            if (data.timestamp !== this.lastUpdate) {
+                this.lastUpdate = data.timestamp;
+                this.updateDashboard(data);
+            }
+        } catch (error) {
+            // Use test data if file read fails
+            this.generateTestData();
+        }
+    }
+    
+    generateTestData() {
+        // Generate simulated spectrum data
+        const frequencies = [];
+        const power = [];
+        const centerFreq = 98e6 + Math.random() * 10e6;
+        
+        for (let i = 0; i < 1024; i++) {
+            const freq = centerFreq - 1e6 + (i * 2e6 / 1024);
+            frequencies.push(freq);
+            
+            // Noise floor with signals
+            let pwr = -80 + (Math.random() - 0.5) * 10;
+            
+            // Add some signals
+            if (Math.abs(freq - 89.7e6) < 50000) pwr = -20 + Math.random() * 5;
+            if (Math.abs(freq - 93.7e6) < 50000) pwr = -25 + Math.random() * 5;
+            if (Math.abs(freq - 100.2e6) < 50000) pwr = -30 + Math.random() * 5;
+            
+            power.push(pwr);
+        }
+        
+        const data = {
+            type: 'spectrum',
+            timestamp: new Date().toISOString(),
+            frequencies: frequencies,
+            power: power,
+            center_freq: centerFreq,
+            sample_rate: 2e6,
+            mode: 'simulation'
+        };
+        
+        this.updateDashboard(data);
+    }
+    
+    updateDashboard(data) {
+        // Update spectrum display
+        if (window.Plotly && document.getElementById('spectrum-plot')) {
+            const trace = {
+                x: data.frequencies.map(f => f / 1e6), // Convert to MHz
+                y: data.power,
+                type: 'scatter',
+                mode: 'lines',
+                line: { color: '#00ff00', width: 1 },
+                fill: 'tozeroy',
+                fillcolor: 'rgba(0, 255, 0, 0.1)'
+            };
+            
+            const layout = {
+                title: {
+                    text: `RF Spectrum - ${(data.center_freq/1e6).toFixed(2)} MHz`,
+                    font: { color: '#00ff00' }
+                },
+                xaxis: { 
+                    title: 'Frequency (MHz)',
+                    gridcolor: 'rgba(0, 255, 0, 0.2)',
+                    color: '#00ff00'
+                },
+                yaxis: { 
+                    title: 'Power (dBm)',
+                    gridcolor: 'rgba(0, 255, 0, 0.2)',
+                    color: '#00ff00',
+                    range: [-100, 0]
+                },
+                paper_bgcolor: 'rgba(0, 0, 0, 0)',
+                plot_bgcolor: 'rgba(0, 0, 0, 0.8)',
+                showlegend: false
+            };
+            
+            Plotly.newPlot('spectrum-plot', [trace], layout, {responsive: true});
+        }
+        
+        // Update status indicators
+        const statusEl = document.getElementById('connection-status');
+        if (statusEl) {
+            statusEl.textContent = data.mode === 'simulation' ? 'SIMULATED' : 'LIVE';
+            statusEl.style.color = data.mode === 'simulation' ? '#ffff00' : '#00ff00';
+        }
+        
+        // Update frequency display
+        const freqEl = document.getElementById('current-frequency');
+        if (freqEl) {
+            freqEl.textContent = `${(data.center_freq/1e6).toFixed(2)} MHz`;
+        }
+        
+        // Find and display peak signal
+        const maxPower = Math.max(...data.power);
+        const maxIdx = data.power.indexOf(maxPower);
+        const peakFreq = data.frequencies[maxIdx];
+        
+        const peakEl = document.getElementById('peak-signal');
+        if (peakEl) {
+            peakEl.textContent = `Peak: ${(peakFreq/1e6).toFixed(3)} MHz @ ${maxPower.toFixed(1)} dBm`;
+        }
+    }
+    
+    start() {
+        // Start polling for data
+        this.pollData();
+        setInterval(() => this.pollData(), this.pollInterval);
+        
+        console.log('📡 Kenneth Live Data Reader started');
+        console.log('   Polling for spectrum data...');
+    }
+}
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    const liveData = new KennethLiveData();
+    liveData.start();
+});
+</script>

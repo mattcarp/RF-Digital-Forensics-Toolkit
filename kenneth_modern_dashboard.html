@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenneth RF Intelligence Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="modern_dashboard.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1>Kenneth RF Intelligence Dashboard</h1>
+        <div class="status-indicators">
+            <div class="status-indicator status-active" id="hackrf-status">HackRF Active</div>
+            <div class="status-indicator status-active" id="processing-status">AI Processing</div>
+            <div class="status-indicator" id="recording-status">Recording Off</div>
+            <div class="status-indicator status-active" id="malta-status">Malta Online</div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Panel: Controls -->
+        <div class="panel controls-panel">
+            <h2>RF Controls</h2>
+            
+            <!-- Frequency Control -->
+            <div class="frequency-control">
+                <div class="frequency-display" id="freq-display">
+                    <span class="freq-value">433.920</span>
+                    <span class="freq-unit">MHz</span>
+                </div>
+                <input type="range" class="freq-slider" id="freq-slider" 
+                       min="1" max="6000" value="433.92" step="0.025">
+                <div class="freq-range">1 MHz ← → 6 GHz</div>
+            </div>
+
+            <!-- Band Presets -->
+            <h3>Quick Presets</h3>
+            <div class="band-presets">
+                <button class="preset-btn" data-freq="88">
+                    <span>FM Radio</span>
+                    <span class="preset-freq">88-108 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="121.5">
+                    <span>Aviation Emergency</span>
+                    <span class="preset-freq">121.5 MHz</span>
+                </button>
+                <button class="preset-btn active" data-freq="156.8">
+                    <span>Maritime VHF</span>
+                    <span class="preset-freq">156.8 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="433.92">
+                    <span>ISM Band</span>
+                    <span class="preset-freq">433.92 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="915">
+                    <span>915 MHz ISM</span>
+                    <span class="preset-freq">915 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="406.0">
+                    <span>EPIRB</span>
+                    <span class="preset-freq">406.0 MHz</span>
+                </button>
+            </div>
+
+            <!-- Signal Strength -->
+            <div class="signal-meter">
+                <h3>Signal Strength</h3>
+                <div class="signal-bars" id="signal-bars">
+                    <div class="signal-bar active" style="height: 20%;"></div>
+                    <div class="signal-bar active" style="height: 35%;"></div>
+                    <div class="signal-bar active" style="height: 50%;"></div>
+                    <div class="signal-bar active" style="height: 65%;"></div>
+                    <div class="signal-bar" style="height: 80%;"></div>
+                    <div class="signal-bar" style="height: 95%;"></div>
+                </div>
+                <div class="signal-value" id="signal-value">-70 dBm</div>
+            </div>
+
+            <!-- Gain Controls -->
+            <h3>RF Gain</h3>
+            <div class="gain-control">
+                <label class="gain-label">LNA Gain: <span class="gain-value" id="lna-value">20</span> dB</label>
+                <input type="range" class="gain-slider" min="0" max="40" value="20" id="lna-gain">
+            </div>
+            <div class="gain-control">
+                <label class="gain-label">VGA Gain: <span class="gain-value" id="vga-value">30</span> dB</label>
+                <input type="range" class="gain-slider" min="0" max="62" value="30" id="vga-gain">
+            </div>
+
+            <!-- Threat Alerts -->
+            <h3>Active Threats</h3>
+            <div id="threat-list">
+                <div class="alert-item">
+                    <div class="alert-title">Medium Threat</div>
+                    <div class="alert-desc">Suspicious vessel 2.3km SE</div>
+                    <div class="alert-time">2 minutes ago</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Panel: Visualization -->
+        <div class="panel visualization-panel">
+            <h2>Spectrum Analyzer</h2>
+            <div class="spectrum-plot" id="spectrum-plot"></div>
+            
+            <h3>Audio Waveform</h3>
+            <div class="waveform-container" id="waveform"></div>
+            
+            <div class="audio-controls">
+                <button class="control-btn" onclick="startRecording()">Start Recording</button>
+                <button class="control-btn secondary" onclick="stopRecording()">Stop</button>
+                <button class="control-btn secondary" onclick="playRecording()">Play</button>
+            </div>
+            
+            <h3 class="card-header">Transcription & Analysis</h3>
+            <div id="transcription-text">Waiting for audio data...</div>
+        </div>
+
+        <!-- Right Panel: Intelligence -->
+        <div class="panel intelligence-panel">
+            <h2>Maritime Intelligence</h2>
+            
+            <!-- Map -->
+            <div class="maritime-map" id="maritime-map"></div>
+            
+            <!-- Vessel List -->
+            <h3>Detected Vessels</h3>
+            <div class="vessel-list" id="vessel-list">
+                <div class="vessel-item">
+                    <span class="vessel-name">MV GOZO STAR</span>
+                    <span class="vessel-status">Normal</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">UNKNOWN-156.8</span>
+                    <span class="vessel-status suspicious">Suspicious</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">PILOT VALLETTA</span>
+                    <span class="vessel-status">Active</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">SICILIA EXPRESS</span>
+                    <span class="vessel-status">Transit</span>
+                </div>
+            </div>
+
+            <!-- AIS Status -->
+            <div class="ais-status">
+                <h3>AIS Decoder</h3>
+                <div class="ais-item">
+                    <span class="ais-label">Channel A:</span>
+                    <span class="ais-value active">Active</span>
+                </div>
+                <div class="ais-item">
+                    <span class="ais-label">Channel B:</span>
+                    <span class="ais-value active">Active</span>
+                </div>
+                <div class="ais-item">
+                    <span class="ais-label">Messages/min:</span>
+                    <span class="ais-value">847</span>
+                </div>
+                <div class="ais-item">
+                    <span class="ais-label">Unique vessels:</span>
+                    <span class="ais-value">23</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emotional Intelligence Panel -->
+    <div id="emotion-panel" class="card">
+        <h3 class="card-header">Emotional Intelligence Analysis</h3>
+        <div class="emotion-meters">
+            <div class="emotion-meter">
+                <label>Stress</label>
+                <div class="meter-bar">
+                    <div class="meter-fill" id="stress-meter" style="width: 0%"></div>
+                </div>
+                <span class="meter-value" id="stress-value">0%</span>
+            </div>
+            <div class="emotion-meter">
+                <label>Panic</label>
+                <div class="meter-bar">
+                    <div class="meter-fill panic" id="panic-meter" style="width: 0%"></div>
+                </div>
+                <span class="meter-value" id="panic-value">0%</span>
+            </div>
+            <div class="emotion-meter">
+                <label>Exhaustion</label>
+                <div class="meter-bar">
+                    <div class="meter-fill exhaustion" id="exhaustion-meter" style="width: 0%"></div>
+                </div>
+                <span class="meter-value" id="exhaustion-value">0%</span>
+            </div>
+            <div class="emotion-meter">
+                <label>Fear</label>
+                <div class="meter-bar">
+                    <div class="meter-fill fear" id="fear-meter" style="width: 0%"></div>
+                </div>
+                <span class="meter-value" id="fear-value">0%</span>
+            </div>
+            <div class="emotion-meter">
+                <label>Confidence</label>
+                <div class="meter-bar">
+                    <div class="meter-fill confidence" id="confidence-meter" style="width: 0%"></div>
+                </div>
+                <span class="meter-value" id="confidence-value">50%</span>
+            </div>
+        </div>
+        <div class="emotion-trend" id="emotion-trend">
+            <span class="trend-label">Trend:</span>
+            <span class="trend-status" id="trend-status">Monitoring...</span>
+        </div>
+    </div>
+
+    <!-- Performance Stats (Hidden by default) -->
+    <div class="performance-stats" id="perf-stats" style="display: none;">
+        <div class="stat-item">
+            <span>CPU:</span>
+            <span id="cpu-usage">12%</span>
+        </div>
+        <div class="stat-item">
+            <span>Memory:</span>
+            <span id="memory-usage">487 MB</span>
+        </div>
+        <div class="stat-item">
+            <span>Buffer:</span>
+            <span id="buffer-usage">23%</span>
+        </div>
+        <div class="stat-item">
+            <span>FPS:</span>
+            <span id="fps">60</span>
+        </div>
+    </div>
+
+    <script src="modern_dashboard.js"></script>
+</body>
+</html>

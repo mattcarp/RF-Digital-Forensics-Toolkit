@@ -1,0 +1,61 @@
+{
+  "name": "taskmaster-rf-forensics",
+  "version": "1.0.0",
+  "description": "Taskmaster AI MCP for RF Digital Forensics - Malta Operations",
+  "server": {
+    "command": "python3",
+    "args": ["mcp_server/taskmaster_ai_mcp.py"],
+    "env": {
+      "PYTHONPATH": ".",
+      "RF_PROJECT_ROOT": "."
+    }
+  },
+  "capabilities": {
+    "tools": [
+      {
+        "name": "analyze_signal",
+        "description": "Analyze RF signal with ensemble ML models"
+      },
+      {
+        "name": "classify_threat",
+        "description": "Classify potential security threats in RF spectrum"
+      },
+      {
+        "name": "decode_maritime",
+        "description": "Decode maritime AIS/VHF transmissions"
+      },
+      {
+        "name": "track_aviation",
+        "description": "Track aviation transponders and voice"
+      },
+      {
+        "name": "hunt_anomalies",
+        "description": "Hunt for anomalous RF patterns"
+      },
+      {
+        "name": "generate_report",
+        "description": "Generate intelligence report from findings"
+      }
+    ],
+    "resources": [
+      {
+        "pattern": "rf://signals/*",
+        "description": "Access to captured RF signals"
+      },
+      {
+        "pattern": "rf://frequencies/*",
+        "description": "Frequency allocation database"
+      },
+      {
+        "pattern": "rf://threats/*",
+        "description": "Threat intelligence database"
+      }
+    ]
+  },
+  "settings": {
+    "location": "Malta",
+    "frequency_range": "1MHz-6GHz",
+    "hardware": "HackRF One",
+    "ai_model": "Claude Opus 4.1"
+  }
+}

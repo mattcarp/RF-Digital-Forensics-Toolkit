@@ -1,0 +1,101 @@
+[
+  {
+    "file": "audio_samples/marine_ch16_after.wav",
+    "original": "Thank you for watching.",
+    "english": "Thank you for watching.",
+    "language": "nynorsk",
+    "duration": 10.15999984741211,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "audio_samples/net_fm_after_PROPER.mp3",
+    "original": "Det er meget vigtigt, at vi trænger en æg, som den arbejder til at...",
+    "english": "You can do better than that. It's a great thing, isn't it? I'm glad you said it.",
+    "language": "danish",
+    "duration": 5.039999961853027,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "audio_samples/net_fm_after.mp3",
+    "original": "Det er meget vigtigt, at vi trænger en æg, som den arbejder til at...",
+    "english": "You can do better than that. It's a great thing, isn't it? I'm glad you said it.",
+    "language": "danish",
+    "duration": 5.039999961853027,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "audio_samples/radio_malta_after.mp3",
+    "original": "I think that was your TV, wasn't it?",
+    "english": "I think that was your TV, wasn't it?",
+    "language": "english",
+    "duration": 5.039999961853027,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "audio_samples/radio_malta_after_PROPER.mp3",
+    "original": "I think that was your TV, wasn't it?",
+    "english": "I think that was your TV, wasn't it?",
+    "language": "english",
+    "duration": 5.039999961853027,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "audio_samples/one_radio_after.mp3",
+    "original": "And he took her. That's what he did. They took him. He got them, and he's starting to see her revolving again. A little bit. Yes.",
+    "english": "And he took her. That's what he did. They took him. He got them, and he's starting to see her revolving again. A little bit. Yes.",
+    "language": "english",
+    "duration": 10.029999732971191,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "audio_samples/marine_ch16_after.wav",
+    "original": "Thank you for watching.",
+    "english": "Thank you for watching.",
+    "language": "nynorsk",
+    "duration": 10.15999984741211,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "audio_samples/marine_ch16_before.wav",
+    "original": ".  .",
+    "english": ". . .",
+    "language": "english",
+    "duration": 10.15999984741211,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "cleaned/marine_ch16_cleaned.wav",
+    "original": "Thank you for watching.",
+    "english": "Thank you for watching.",
+    "language": "nynorsk",
+    "duration": 10.15999984741211,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "cleaned/marine_ch16_cleaned.wav",
+    "original": "Thank you for watching.",
+    "english": "Thank you for watching.",
+    "language": "nynorsk",
+    "duration": 10.15999984741211,
+    "keywords": [],
+    "threat": "LOW"
+  },
+  {
+    "file": "marine_ch16.wav",
+    "original": ".  .",
+    "english": ". . .",
+    "language": "english",
+    "duration": 10.15999984741211,
+    "keywords": [],
+    "threat": "LOW"
+  }
+]
