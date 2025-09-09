@@ -243,7 +243,7 @@ export class MockDataGenerator {
     
     // Generate complex baseband signal
     for (let i = 0; i < numSamples; i++) {
-      let sample = { real: 0, imag: 0 };
+      const sample = { real: 0, imag: 0 };
       
       // Add active signals
       for (const [label, transmission] of this.activeTransmissions.entries()) {

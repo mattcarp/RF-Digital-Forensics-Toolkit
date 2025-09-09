@@ -49,7 +49,7 @@ export class OpenWebRXClient extends EventEmitter {
       this.handleMessage(event.data);
     };
     
-    this.ws.onerror = (error) => {
+    this.ws.onerror = () => {
       // Suppress all errors silently - OpenWebRX+ is optional
       // No error emitting to prevent unhandled errors
     };
@@ -64,7 +64,7 @@ export class OpenWebRXClient extends EventEmitter {
     };
   }
   
-  private handleMessage(data: any) {
+  private handleMessage(data: string | Blob) {
     try {
       // OpenWebRX+ can send binary data (FFT) or JSON
       if (data instanceof Blob) {
@@ -97,7 +97,7 @@ export class OpenWebRXClient extends EventEmitter {
     }
   }
   
-  private send(data: any) {
+  private send(data: Record<string, unknown>) {
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify(data));
     }
