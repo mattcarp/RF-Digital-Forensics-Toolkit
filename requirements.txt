@@ -18,6 +18,7 @@ python-multipart>=0.0.6
 
 # Signal Processing
 pyrtlsdr>=0.3.0
+SoapySDR>=0.8.0
 # csdr  # Install via: brew install csdr
 
 # Machine Learning
