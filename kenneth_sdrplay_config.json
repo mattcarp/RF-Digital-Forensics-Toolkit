@@ -1,0 +1,47 @@
+{
+  "device": "SDRplay RSPdx-R2",
+  "serial": "2403090170",
+  "malta_frequencies": {
+    "marine_emergency": {
+      "freq": 156800000.0,
+      "name": "Marine CH16",
+      "mode": "NFM",
+      "priority": "critical"
+    },
+    "aviation_emergency": {
+      "freq": 121500000.0,
+      "name": "Aviation Guard",
+      "mode": "AM",
+      "priority": "critical"
+    },
+    "malta_atis": {
+      "freq": 118275000.0,
+      "name": "Malta ATIS",
+      "mode": "AM",
+      "priority": "medium"
+    },
+    "coast_guard": {
+      "freq": 156525000.0,
+      "name": "DSC Channel 70",
+      "mode": "DSC",
+      "priority": "high"
+    },
+    "ais_a": {
+      "freq": 161975000.0,
+      "name": "AIS Channel A",
+      "mode": "GMSK",
+      "priority": "medium"
+    },
+    "ais_b": {
+      "freq": 162025000.0,
+      "name": "AIS Channel B",
+      "mode": "GMSK",
+      "priority": "medium"
+    }
+  },
+  "default_settings": {
+    "sample_rate": 2000000.0,
+    "gain": 32,
+    "bandwidth": 200000.0
+  }
+}

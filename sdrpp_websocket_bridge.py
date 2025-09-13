@@ -191,8 +191,8 @@ class SDRPlusPlusBridge:
     def calculate_spectrum(self, iq_data):
         """Calculate power spectrum"""
         try:
-            # FFT with window
-            fft_size = min(2048, len(iq_data))
+            # FFT with window (higher resolution)
+            fft_size = min(8192, len(iq_data))  # 4x better frequency resolution
             window = np.hanning(fft_size)
             windowed = iq_data[:fft_size] * window
             
@@ -210,8 +210,8 @@ class SDRPlusPlusBridge:
             # Update signal strength
             self.signal_strength = float(np.max(power_spectrum))
             
-            # Downsample for web transmission
-            step = max(1, len(freqs) // 256)
+            # Downsample for web transmission (higher resolution)
+            step = max(1, len(freqs) // 1024)  # 4x more resolution
             
             return {
                 'frequencies': (freqs[::step] / 1e6).tolist(),

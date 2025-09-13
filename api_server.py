@@ -61,6 +61,7 @@ app = FastAPI(
         {"name": "spectrum", "description": "Spectrum scanning"},
         {"name": "ml", "description": "Machine learning operations"},
         {"name": "realtime", "description": "Real-time streaming"},
+        {"name": "control", "description": "SDR frequency tuning and gain control"},
     ],
 )
 
@@ -697,6 +698,163 @@ async def system_status():
 
 # ==================== ROOT REDIRECT ====================
 
+
+# ==================== SDR CONTROL ENDPOINTS ====================
+
+class SDRTuneRequest(BaseModel):
+    """Request to tune SDR to specific frequency"""
+    frequency: float = Field(..., ge=1e6, le=6e9, description="Frequency in Hz")
+    gain: Optional[int] = Field(None, ge=0, le=49, description="RF gain in dB")
+    sample_rate: Optional[int] = Field(None, description="Sample rate in Hz")
+    bandwidth: Optional[int] = Field(None, description="Bandwidth in Hz")
+    antenna: Optional[str] = Field(None, description="Antenna selection: A, B, or C")
+
+class SDRStatus(BaseModel):
+    """Current SDR configuration status"""
+    frequency: float
+    gain: int
+    sample_rate: int
+    bandwidth: int
+    device: str
+    connected: bool
+    antenna: str
+
+@app.post("/sdr/tune", tags=["control"], response_model=Dict[str, Any])
+async def tune_sdr(request: SDRTuneRequest):
+    """
+    Tune SDR to specified frequency and gain settings.
+    Supports SDRplay RSPdx hardware with Malta-optimized presets.
+    """
+    try:
+        # Update global SDR parameters (would integrate with actual SDRplay in production)
+        params = {
+            "frequency_mhz": request.frequency / 1e6,
+            "frequency_hz": request.frequency,
+            "gain_db": request.gain if request.gain is not None else 32,
+            "sample_rate": request.sample_rate or 2000000,
+            "bandwidth": request.bandwidth or 200000,
+            "antenna": request.antenna or "A",
+            "timestamp": datetime.now().isoformat(),
+            "device": "SDRplay RSPdx",
+            "location": "Malta"
+        }
+
+        # Malta frequency and antenna optimization
+        freq_mhz = request.frequency / 1e6
+        antenna = request.antenna or "A"
+
+        if 156 <= freq_mhz <= 157:
+            params["band"] = "Marine VHF"
+            params["recommended_antenna"] = "A"  # VHF optimized
+            params["optimized"] = True
+        elif 118 <= freq_mhz <= 137:
+            params["band"] = "Aviation"
+            params["recommended_antenna"] = "A"  # VHF optimized
+            params["optimized"] = True
+        elif 161 <= freq_mhz <= 162:
+            params["band"] = "AIS"
+            params["recommended_antenna"] = "B"  # UHF optimized
+            params["optimized"] = True
+        elif freq_mhz >= 400:
+            params["band"] = "UHF"
+            params["recommended_antenna"] = "B"  # UHF optimized
+            params["optimized"] = True
+        else:
+            params["band"] = "General"
+            params["recommended_antenna"] = "A"  # Default
+            params["optimized"] = False
+
+        # Add antenna switching feedback
+        if antenna != params.get("recommended_antenna"):
+            params["antenna_note"] = f"Consider using Antenna {params['recommended_antenna']} for optimal {params['band']} reception"
+
+        return {
+            "status": "success",
+            "message": f"SDR tuned to {freq_mhz:.3f} MHz",
+            "parameters": params
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"SDR tune failed: {str(e)}")
+
+@app.get("/sdr/status", tags=["control"], response_model=SDRStatus)
+async def get_sdr_status():
+    """Get current SDR configuration and status"""
+    # In production, this would query actual SDRplay device
+    return SDRStatus(
+        frequency=156.8e6,  # Marine CH16 default
+        gain=32,
+        sample_rate=2000000,
+        bandwidth=200000,
+        device="SDRplay RSPdx",
+        connected=True,
+        antenna="A"  # Default antenna
+    )
+
+@app.get("/sdr/antennas", tags=["control"])
+async def get_antenna_info():
+    """Get SDRplay RSPdx antenna configuration and recommendations"""
+    return {
+        "available_antennas": [
+            {
+                "id": "A",
+                "name": "Antenna A",
+                "description": "Primary antenna input - optimized for VHF/HF",
+                "frequency_range": "1 MHz - 300 MHz",
+                "recommended_for": ["Marine VHF", "Aviation", "FM Broadcast", "HF"],
+                "impedance": "50 Ohm"
+            },
+            {
+                "id": "B",
+                "name": "Antenna B",
+                "description": "Secondary antenna input - optimized for UHF",
+                "frequency_range": "300 MHz - 2 GHz",
+                "recommended_for": ["AIS", "UHF", "Cellular", "WiFi"],
+                "impedance": "50 Ohm"
+            },
+            {
+                "id": "C",
+                "name": "Antenna C",
+                "description": "Third antenna input - general purpose",
+                "frequency_range": "1 MHz - 2 GHz",
+                "recommended_for": ["Specialized antennas", "Backup", "Test"],
+                "impedance": "50 Ohm"
+            }
+        ],
+        "current_antenna": "A",
+        "malta_recommendations": {
+            "marine_emergency": "A",  # VHF optimized
+            "aviation": "A",          # VHF optimized
+            "ais": "B",              # UHF optimized
+            "uhf_general": "B"       # UHF optimized
+        }
+    }
+
+@app.get("/sdr/presets/malta", tags=["control"])
+async def get_malta_presets():
+    """Get Malta-specific frequency presets for emergency and monitoring"""
+    return {
+        "emergency": [
+            {"name": "Marine CH16", "freq": 156.8e6, "mode": "NFM", "priority": "critical"},
+            {"name": "Aviation Guard", "freq": 121.5e6, "mode": "AM", "priority": "critical"},
+            {"name": "DSC Channel 70", "freq": 156.525e6, "mode": "DSC", "priority": "high"}
+        ],
+        "maritime": [
+            {"name": "Valletta Port", "freq": 156.3e6, "mode": "NFM", "priority": "high"},
+            {"name": "Malta Coast Guard", "freq": 156.525e6, "mode": "NFM", "priority": "high"},
+            {"name": "AIS Channel A", "freq": 161.975e6, "mode": "GMSK", "priority": "medium"},
+            {"name": "AIS Channel B", "freq": 162.025e6, "mode": "GMSK", "priority": "medium"}
+        ],
+        "aviation": [
+            {"name": "Malta ATIS", "freq": 118.275e6, "mode": "AM", "priority": "medium"},
+            {"name": "Malta Tower", "freq": 118.9e6, "mode": "AM", "priority": "medium"},
+            {"name": "Malta Approach", "freq": 134.775e6, "mode": "AM", "priority": "medium"}
+        ],
+        "broadcast": [
+            {"name": "Magic Malta", "freq": 103.7e6, "mode": "WFM", "priority": "low"},
+            {"name": "Calypso Radio", "freq": 91.0e6, "mode": "WFM", "priority": "low"},
+            {"name": "Radio Malta", "freq": 89.7e6, "mode": "WFM", "priority": "low"}
+        ]
+    }
 
 @app.get("/", include_in_schema=False)
 async def root():
