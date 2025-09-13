@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenneth - RF Digital Forensics Live Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--bg-primary);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1::before {
+            content: '📡';
+            font-size: 24px;
+        }
+
+        .status-indicators {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .status-indicator {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-indicator::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-active { 
+            background: #dcfce7;
+            color: #15803d;
+        }
+        
+        .status-warning { 
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-critical { 
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            grid-template-rows: 1fr 300px;
+            gap: 10px;
+            padding: 10px;
+            height: calc(100vh - 60px);
+        }
+
+        .panel {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .controls-panel {
+            grid-row: 1 / -1;
+        }
+
+        .spectrum-panel {
+            grid-column: 2;
+            position: relative;
+        }
+
+        .maritime-panel {
+            grid-row: 1 / -1;
+        }
+
+        .audio-panel {
+            grid-column: 2;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .frequency-control {
+            margin-bottom: 20px;
+        }
+
+        .frequency-display {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .freq-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            outline: none;
+            margin: 16px 0;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .freq-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .freq-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .band-presets {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .preset-btn {
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            color: var(--text-primary);
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preset-btn:hover {
+            background: var(--bg-primary);
+            border-color: var(--primary);
+        }
+
+        .preset-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .preset-freq {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .signal-strength {
+            margin-bottom: 20px;
+        }
+
+        .signal-meter {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .signal-bars {
+            display: flex;
+            gap: 3px;
+            height: 24px;
+            align-items: flex-end;
+        }
+
+        .signal-bar {
+            flex: 1;
+            background: var(--border);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .signal-bar.active {
+            background: linear-gradient(to top, var(--success), var(--primary));
+        }
+
+        .signal-value {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        .threat-alerts {
+            margin-bottom: 20px;
+        }
+
+        .alert-item {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--warning);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .alert-item.danger {
+            border-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .alert-desc {
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .alert-time {
+            font-size: 11px;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .maritime-map {
+            height: 300px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .vessel-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            background: var(--bg-secondary);
+        }
+
+        .vessel-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .vessel-item:last-child {
+            border-bottom: none;
+        }
+
+        .vessel-name {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .vessel-status {
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .control-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-transform: none;
+        }
+
+        .control-btn:hover {
+            background: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .control-btn.secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .control-btn.secondary:hover {
+            background: var(--bg-primary);
+            border-color: var(--primary);
+        }
+
+        .waveform-container {
+            height: 150px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: var(--bg-secondary);
+        }
+
+        .transcription {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 12px;
+            color: var(--text-primary);
+        }
+
+        .performance-stats {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 11px;
+            max-width: 200px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animation for new data */
+        .new-data {
+            animation: newDataFlash 0.5s ease-in-out;
+        }
+
+        @keyframes newDataFlash {
+            0% { background: rgba(59, 130, 246, 0.1); }
+            100% { background: transparent; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Kenneth RF Intelligence Dashboard</h1>
+        <div class="status-indicators">
+            <div class="status-indicator status-active" id="hackrf-status">HackRF Active</div>
+            <div class="status-indicator status-active" id="processing-status">AI Processing</div>
+            <div class="status-indicator" id="recording-status">Recording Off</div>
+            <div class="status-indicator status-active" id="malta-status">MALTA: ONLINE</div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Panel: Controls -->
+        <div class="panel controls-panel">
+            <h2>RF Controls</h2>
+            
+            <!-- Frequency Control -->
+            <div class="frequency-control">
+                <div class="frequency-display" id="freq-display">
+                    <span class="freq-value">433.920</span>
+                    <span class="freq-unit">MHz</span>
+                </div>
+                <input type="range" class="freq-slider" id="freq-slider" 
+                       min="1" max="6000" value="156.8" step="0.025">
+                <div style="font-size: 11px; text-align: center; margin-top: 8px; color: var(--text-secondary);">
+                    1 MHz ← → 6 GHz
+                </div>
+            </div>
+
+            <!-- Band Presets -->
+            <div class="band-presets">
+                <button class="preset-btn" data-freq="88">
+                    <span>FM Radio</span>
+                    <span class="preset-freq">88-108 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="121.5">
+                    <span>Aviation Emergency</span>
+                    <span class="preset-freq">121.5 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="156.8">
+                    <span>Maritime VHF</span>
+                    <span class="preset-freq">156.8 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="433.92">
+                    <span>ISM Band</span>
+                    <span class="preset-freq">433.92 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="915">
+                    <span>915 MHz ISM</span>
+                    <span class="preset-freq">915 MHz</span>
+                </button>
+                <button class="preset-btn" data-freq="406.0">
+                    <span>EPIRB</span>
+                    <span class="preset-freq">406.0 MHz</span>
+                </button>
+            </div>
+
+            <!-- Signal Strength -->
+                <div class="signal-meter">
+                    <h3>Signal Strength</h3>
+                    <div class="signal-bars" id="signal-bars">
+                        <div class="signal-bar" style="height: 20%;"></div>
+                        <div class="signal-bar" style="height: 35%;"></div>
+                        <div class="signal-bar" style="height: 50%;"></div>
+                        <div class="signal-bar" style="height: 65%;"></div>
+                        <div class="signal-bar" style="height: 80%;"></div>
+                        <div class="signal-bar" style="height: 95%;"></div>
+                    </div>
+                    <div class="signal-value" id="signal-value">-70 dBm</div>
+                </div>
+            <!-- Threat Alerts -->
+            <div class="threat-alerts">
+                <h3>Active Threats</h3>
+                <div id="threat-list">
+                    <div style="margin-top: 20px;">
+                <h3>Audio Waveform</h3>
+                        <div class="alert-desc">Suspicious vessel 2.3km SE</div>
+                        <div class="alert-time">2 minutes ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gain Controls -->
+            <div style="margin-top: 20px;">
+                <h2>Audio Processing</h2> 
+                    <label style="font-size: 12px; color: var(--text-secondary);">LNA Gain: <span id="lna-value" style="color: var(--text-primary); font-weight: 500;">20</span> dB</label>
+                    <input type="range" style="width: 100%;" min="0" max="40" value="20" id="lna-gain">
+                </div>
+                <div style="margin-bottom: 8px;">
+                    <label style="font-size: 12px;">VGA Gain: <span id="vga-value">30</span> dB</label>
+                    <input type="range" style="width: 100%;" min="0" max="62" value="30" id="vga-gain">
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Top: Spectrum Display -->
+        <div class="panel spectrum-panel">
+            <div class="panel-title">📊 Live RF Spectrum - Malta Channel</div>
+            <div id="spectrum-plot" style="width: 100%; height: calc(100% - 50px);"></div>
+        </div>
+
+        <!-- Center Panel: Visualization -->
+        <div class="panel visualization-panel">
+            <h2>Spectrum Analyzer</h2>
+            
+            <!-- Map -->
+            <div class="maritime-map" id="maritime-map"></div>
+            
+            <!-- Vessel List -->
+            <div class="vessel-list" id="vessel-list">
+                <div class="vessel-item">
+                    <span class="vessel-name">MV GOZO STAR</span>
+                    <span class="vessel-status">NORMAL</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">UNKNOWN-156.8</span>
+                    <span class="vessel-status" style="color: #ff6666;">SUSPICIOUS</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">PILOT VALLETTA</span>
+                    <span class="vessel-status">ACTIVE</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">SICILIA EXPRESS</span>
+                    <span class="vessel-status">TRANSIT</span>
+                </div>
+            </div>
+
+            <!-- AIS Decoder Status -->
+            <div style="margin-top: 15px; font-size: 12px;">
+                <div style="font-weight: bold; margin-bottom: 5px;">🛰️ AIS Status</div>
+                <div>Channel A: <span style="color: #00ff00;">ACTIVE</span></div>
+                <div>Channel B: <span style="color: #00ff00;">ACTIVE</span></div>
+                <div>Messages/min: <span style="color: #00ffff;">847</span></div>
+                <div>Unique vessels: <span style="color: #00ffff;">23</span></div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Maritime Intelligence -->
+        <div class="panel maritime-panel">
+            <div class="panel-title">🚢 Maritime Intel</div>
+            
+            <!-- Map -->
+            <div class="maritime-map" id="maritime-map"></div>
+            
+            <!-- Vessel List -->
+            <div class="vessel-list" id="vessel-list">
+                <div class="vessel-item">
+                    <span class="vessel-name">MV GOZO STAR</span>
+                    <span class="vessel-status">NORMAL</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">UNKNOWN-156.8</span>
+                    <span class="vessel-status" style="color: #ff6666;">SUSPICIOUS</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">PILOT VALLETTA</span>
+                    <span class="vessel-status">ACTIVE</span>
+                </div>
+                <div class="vessel-item">
+                    <span class="vessel-name">SICILIA EXPRESS</span>
+                    <span class="vessel-status">TRANSIT</span>
+                </div>
+            </div>
+
+            <!-- AIS Decoder Status -->
+            <div style="margin-top: 15px; font-size: 12px;">
+                <div style="font-weight: bold; margin-bottom: 5px;">🛰️ AIS Status</div>
+                <div>Channel A: <span style="color: #00ff00;">ACTIVE</span></div>
+                <div>Channel B: <span style="color: #00ff00;">ACTIVE</span></div>
+                <div>Messages/min: <span style="color: #00ffff;">847</span></div>
+                <div>Unique vessels: <span style="color: #00ffff;">23</span></div>
+            </div>
+        </div>
+
+        <!-- Center Bottom: Audio Processing -->
+        <div class="panel audio-panel">
+            <div class="panel-title">🎵 Audio Processing - ElevenLabs Enhanced</div>
+            
+            <!-- Audio Controls -->
+            <div class="audio-controls">
+                <button class="control-btn active" id="btn-monitor">Monitor</button>
+                <button class="control-btn" id="btn-record">Record</button>
+                <button class="control-btn" id="btn-playback">Playback</button>
+                <button class="control-btn" id="btn-enhance">AI Enhance</button>
+            </div>
+
+            <!-- Waveform Display -->
+            <div class="waveform-container" id="waveform-display">
+                <!-- Waveform visualization will go here -->
+            </div>
+
+            <!-- Live Transcription -->
+            <div style="font-size: 12px; margin-bottom: 8px; font-weight: bold;">🗣️ Live Transcription:</div>
+            <div class="transcription-area" id="transcription-area">
+                <div class="new-data">[16:42:31] 🇲🇹 Malta Coast Guard this is fishing vessel Gozo Star requesting weather update over</div>
+                <div>[16:41:55] 🇮🇹 Sicilia Express approaching Malta channel requesting pilot assistance</div>
+                <div style="color: #ff6666;">[16:40:12] ⚠️ THREAT: Suspicious vessel no AIS transponder detected southeast position</div>
+                <div>[16:39:48] 🛰️ AIS: Multiple vessels converging unusual pattern detected</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Stats -->
+    <div class="performance-stats">
+        <div style="font-weight: bold; margin-bottom: 10px; text-align: center;">📊 System Stats</div>
+        <div class="stat-item">
+            <span>CPU Usage:</span>
+            <span id="cpu-usage">67%</span>
+        </div>
+        <div class="stat-item">
+            <span>Buffer:</span>
+            <span id="buffer-status">98%</span>
+        </div>
+        <div class="stat-item">
+            <span>API Calls:</span>
+            <span id="api-calls">1,247</span>
+        </div>
+        <div class="stat-item">
+            <span>Cache Hits:</span>
+            <span id="cache-hits">89%</span>
+        </div>
+        <div class="stat-item">
+            <span>Threats:</span>
+            <span id="threats-detected" style="color: #ff6666;">3</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize the Kenneth dashboard
+        class KennethDashboard {
+            constructor() {
+                this.currentFreq = 156.8;
+                this.signalStrength = -67;
+                this.isMonitoring = true;
+                this.websocket = null;
+                
+                this.initializeComponents();
+                this.setupEventListeners();
+                this.startSimulation();
+            }
+
+            initializeComponents() {
+                // Initialize spectrum plot
+                this.initSpectrumPlot();
+                
+                // Initialize map
+                this.initMaritimeMap();
+                
+                // Initialize waveform
+                this.initWaveform();
+            }
+
+            initSpectrumPlot() {
+                const trace = {
+                    x: [],
+                    y: [],
+                    type: 'scatter',
+                    mode: 'lines',
+                    line: {
+                        color: '#00ff00',
+                        width: 2
+                    },
+                    fill: 'tonexty',
+                    fillcolor: 'rgba(0, 255, 0, 0.3)'
+                };
+
+                const layout = {
+                    title: {
+                        text: 'RF Spectrum - Mediterranean Channel',
+                        font: { color: '#00ff00', size: 14 }
+                    },
+                    xaxis: {
+                        title: 'Frequency (MHz)',
+                        color: '#00ff00',
+                        gridcolor: 'rgba(0, 255, 0, 0.2)'
+                    },
+                    yaxis: {
+                        title: 'Power (dBm)',
+                        color: '#00ff00',
+                        gridcolor: 'rgba(0, 255, 0, 0.2)'
+                    },
+                    plot_bgcolor: 'rgba(0, 0, 0, 0.2)',
+                    paper_bgcolor: 'transparent',
+                    font: { color: '#00ff00', size: 10 },
+                    margin: { t: 40, b: 40, l: 50, r: 20 }
+                };
+
+                Plotly.newPlot('spectrum-plot', [trace], layout, {
+                    responsive: true,
+                    displayModeBar: false
+                });
+
+                // Update spectrum data
+                this.updateSpectrum();
+                setInterval(() => this.updateSpectrum(), 100);
+            }
+
+            updateSpectrum() {
+                const startFreq = Math.max(1, this.currentFreq - 5);
+                const endFreq = Math.min(6000, this.currentFreq + 5);
+                const freqs = [];
+                const powers = [];
+
+                for (let f = startFreq; f <= endFreq; f += 0.1) {
+                    freqs.push(f);
+                    
+                    // Simulate realistic RF spectrum with peaks
+                    let power = -90 + Math.random() * 10; // Noise floor
+                    
+                    // Add signal peaks
+                    if (Math.abs(f - this.currentFreq) < 0.025) {
+                        power = this.signalStrength; // Main signal
+                    } else if (Math.abs(f - 156.8) < 0.025) {
+                        power = -45 + Math.random() * 5; // Marine VHF
+                    } else if (Math.abs(f - 162.025) < 0.025) {
+                        power = -38 + Math.random() * 5; // AIS
+                    }
+                    
+                    powers.push(power);
+                }
+
+                const update = {
+                    x: [freqs],
+                    y: [powers]
+                };
+
+                Plotly.restyle('spectrum-plot', update, 0);
+            }
+
+            initMaritimeMap() {
+                // Malta coordinates
+                const malta = [35.8997, 14.5146];
+                
+                this.map = L.map('maritime-map').setView(malta, 10);
+                
+                // Dark tile layer for tactical look
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                    attribution: '© OpenStreetMap contributors © CARTO',
+                    subdomains: 'abcd',
+                    maxZoom: 19
+                }).addTo(this.map);
+
+                // Add vessel markers
+                this.addVesselMarkers();
+                
+                // Update vessel positions
+                setInterval(() => this.updateVesselPositions(), 5000);
+            }
+
+            addVesselMarkers() {
+                this.vessels = [
+                    {
+                        name: 'MV GOZO STAR',
+                        lat: 35.85,
+                        lng: 14.35,
+                        status: 'NORMAL',
+                        color: 'green'
+                    },
+                    {
+                        name: 'UNKNOWN-156.8',
+                        lat: 35.75,
+                        lng: 14.65,
+                        status: 'SUSPICIOUS',
+                        color: 'red'
+                    },
+                    {
+                        name: 'PILOT VALLETTA',
+                        lat: 35.92,
+                        lng: 14.52,
+                        status: 'ACTIVE',
+                        color: 'blue'
+                    }
+                ];
+
+                this.vessels.forEach(vessel => {
+                    const marker = L.circleMarker([vessel.lat, vessel.lng], {
+                        radius: 8,
+                        fillColor: vessel.color,
+                        color: vessel.color,
+                        weight: 2,
+                        opacity: 0.8,
+                        fillOpacity: 0.6
+                    }).addTo(this.map);
+                    
+                    marker.bindPopup(`
+                        <div style="color: #000;">
+                            <strong>${vessel.name}</strong><br>
+                            Status: ${vessel.status}<br>
+                            Pos: ${vessel.lat.toFixed(3)}°N, ${vessel.lng.toFixed(3)}°E
+                        </div>
+                    `);
+                    
+                    vessel.marker = marker;
+                });
+            }
+
+            updateVesselPositions() {
+                this.vessels.forEach(vessel => {
+                    // Simulate vessel movement
+                    vessel.lat += (Math.random() - 0.5) * 0.01;
+                    vessel.lng += (Math.random() - 0.5) * 0.01;
+                    
+                    vessel.marker.setLatLng([vessel.lat, vessel.lng]);
+                });
+            }
+
+            initWaveform() {
+                const trace = {
+                    x: [],
+                    y: [],
+                    type: 'scatter',
+                    mode: 'lines',
+                    line: { color: '#00ffff', width: 1 }
+                };
+
+                const layout = {
+                    title: {
+                        text: 'Audio Waveform - Live',
+                        font: { color: '#00ffff', size: 12 }
+                    },
+                    xaxis: {
+                        title: 'Time (ms)',
+                        color: '#00ffff'
+                    },
+                    yaxis: {
+                        title: 'Amplitude',
+                        color: '#00ffff',
+                        range: [-1, 1]
+                    },
+                    plot_bgcolor: 'rgba(0, 0, 0, 0.3)',
+                    paper_bgcolor: 'transparent',
+                    font: { color: '#00ffff', size: 10 },
+                    margin: { t: 30, b: 30, l: 40, r: 20 }
+                };
+
+                Plotly.newPlot('waveform-display', [trace], layout, {
+                    responsive: true,
+                    displayModeBar: false
+                });
+
+                // Update waveform
+                setInterval(() => this.updateWaveform(), 50);
+            }
+
+            updateWaveform() {
+                const times = [];
+                const samples = [];
+                const duration = 1000; // 1 second of data
+                const sampleRate = 100;
+
+                for (let i = 0; i < sampleRate; i++) {
+                    times.push(i * (duration / sampleRate));
+                    // Simulate audio waveform
+                    samples.push(
+                        0.5 * Math.sin(2 * Math.PI * 0.01 * i) + 
+                        0.3 * Math.random() - 0.15
+                    );
+                }
+
+                const update = {
+                    x: [times],
+                    y: [samples]
+                };
+
+                Plotly.restyle('waveform-display', update, 0);
+            }
+
+            setupEventListeners() {
+                // Frequency slider
+                const freqSlider = document.getElementById('freq-slider');
+                const freqDisplay = document.getElementById('frequency-display');
+                
+                freqSlider.addEventListener('input', (e) => {
+                    this.currentFreq = parseFloat(e.target.value);
+                    freqDisplay.textContent = `${this.currentFreq.toFixed(3)} MHz`;
+                });
+
+                // Band presets
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        
+                        const freq = parseFloat(e.target.dataset.freq);
+                        this.currentFreq = freq;
+                        freqSlider.value = freq;
+                        freqDisplay.textContent = `${freq.toFixed(3)} MHz`;
+                    });
+                });
+
+                // Gain controls
+                document.getElementById('lna-gain').addEventListener('input', (e) => {
+                    document.getElementById('lna-value').textContent = e.target.value;
+                });
+
+                document.getElementById('vga-gain').addEventListener('input', (e) => {
+                    document.getElementById('vga-value').textContent = e.target.value;
+                });
+
+                // Audio controls
+                document.querySelectorAll('.control-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        if (e.target.id === 'btn-monitor') {
+                            this.isMonitoring = !this.isMonitoring;
+                            e.target.classList.toggle('active');
+                        } else {
+                            document.querySelectorAll('.control-btn').forEach(b => b.classList.remove('active'));
+                            e.target.classList.add('active');
+                        }
+                    });
+                });
+            }
+
+            startSimulation() {
+                // Simulate real-time updates
+                setInterval(() => {
+                    this.updateSignalStrength();
+                    this.updatePerformanceStats();
+                    this.simulateTranscription();
+                }, 2000);
+
+                setInterval(() => {
+                    this.updateSMeter();
+                }, 500);
+            }
+
+            updateSignalStrength() {
+                // Simulate signal strength variations
+                this.signalStrength = -65 + (Math.random() - 0.5) * 20;
+                document.getElementById('signal-strength-text').textContent = `${this.signalStrength.toFixed(0)} dBm`;
+            }
+
+            updateSMeter() {
+                // Convert dBm to S-meter
+                let sLevel = Math.max(1, Math.min(20, Math.floor((this.signalStrength + 127) / 6)));
+                
+                document.querySelectorAll('.s-meter-bar').forEach((bar, index) => {
+                    const level = parseInt(bar.dataset.level);
+                    bar.classList.toggle('active', level <= sLevel);
+                });
+            }
+
+            updatePerformanceStats() {
+                document.getElementById('cpu-usage').textContent = `${60 + Math.floor(Math.random() * 20)}%`;
+                document.getElementById('buffer-status').textContent = `${85 + Math.floor(Math.random() * 15)}%`;
+                document.getElementById('api-calls').textContent = `${1200 + Math.floor(Math.random() * 100)}`;
+                document.getElementById('cache-hits').textContent = `${85 + Math.floor(Math.random() * 10)}%`;
+            }
+
+            simulateTranscription() {
+                const transcriptions = [
+                    "🇲🇹 Malta Coast Guard this is cargo vessel requesting approach clearance",
+                    "🛰️ AIS: Vessel MMSI 229123456 position update received",
+                    "🇮🇹 Sicilia ferry approaching Valletta requesting pilot assignment",
+                    "⚠️ ALERT: Encrypted transmission detected on marine frequency",
+                    "🚢 Fishing vessel Gozo Star reporting nets deployed southeast of Comino",
+                    "⛑️ Emergency: Motor yacht requesting assistance engine failure"
+                ];
+
+                if (Math.random() < 0.3) { // 30% chance of new transcription
+                    const transcription = transcriptions[Math.floor(Math.random() * transcriptions.length)];
+                    const now = new Date().toLocaleTimeString();
+                    const transcriptionArea = document.getElementById('transcription-area');
+                    
+                    const newEntry = document.createElement('div');
+                    newEntry.className = 'new-data';
+                    newEntry.innerHTML = `[${now}] ${transcription}`;
+                    
+                    if (transcription.includes('ALERT') || transcription.includes('Emergency')) {
+                        newEntry.style.color = '#ff6666';
+                    }
+                    
+                    transcriptionArea.insertBefore(newEntry, transcriptionArea.firstChild);
+                    
+                    // Keep only last 10 entries
+                    while (transcriptionArea.children.length > 10) {
+                        transcriptionArea.removeChild(transcriptionArea.lastChild);
+                    }
+                }
+            }
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new KennethDashboard();
+        });
+    </script>
+</body>
+</html>

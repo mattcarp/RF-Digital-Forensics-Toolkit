@@ -1,0 +1,212 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Integrate SDRplay Hardware via SoapySDR",
+        "description": "Establish backend connectivity to SDRplay RSPdx/RSPduo using SoapySDR or native API for real IQ data acquisition.",
+        "details": "Install SoapySDR and SDRplay drivers on the backend Python server. Implement device enumeration, connection, and error handling. Expose endpoints to start/stop IQ data streams. Ensure support for 1kHz–2GHz range, gain, and antenna selection.",
+        "testStrategy": "Connect SDRplay hardware, verify device detection, and stream IQ data. Validate frequency range and antenna switching. Simulate disconnects for error handling.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Implement WebSocket IQ Data Streaming",
+        "description": "Stream real-time IQ data from backend to frontend using WebSocket protocol.",
+        "details": "Set up a WebSocket server on the Python backend (port 8000) to transmit IQ data packets. Define a binary protocol for efficient streaming. On the Next.js frontend, implement a WebSocket client to receive and buffer IQ data.",
+        "testStrategy": "Simulate IQ data on backend, verify real-time delivery and integrity on frontend. Measure end-to-end latency (<100ms).",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Develop Real-Time RF Spectrum and Waterfall Display",
+        "description": "Visualize incoming IQ data as a real RF spectrum and waterfall in the frontend UI.",
+        "details": "Implement FFT processing (Web Worker or backend) to convert IQ to spectrum. Use shadcn/ui and Next.js to render waterfall and spectrum plots. Ensure 10 MHz bandwidth display and <100ms update latency.",
+        "testStrategy": "Feed known test signals, verify spectrum accuracy and smooth waterfall rendering. Test with maximum bandwidth.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 4,
+        "title": "Add Frequency Tuning and Gain Controls",
+        "description": "Enable users to tune frequency, select antenna, and adjust gain from the frontend.",
+        "details": "Create UI controls for frequency input, preset buttons, gain sliders, and antenna selection. Implement API endpoints to relay control commands to SDRplay via backend.",
+        "testStrategy": "Change frequency/gain/antenna from UI, verify hardware response and spectrum update. Test edge cases (out-of-range values).",
+        "priority": "high",
+        "dependencies": [
+          1,
+          3
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "Implement Malta Mission Frequency Presets",
+        "description": "Provide quick-jump buttons for emergency and local frequencies relevant to Malta.",
+        "details": "Hardcode presets for Marine Ch16 (156.8 MHz), Aviation Guard (121.5 MHz), and Malta Port Control. UI buttons trigger frequency tuning. Allow admin to update preset list.",
+        "testStrategy": "Click preset buttons, verify instant tuning and correct spectrum display. Validate with SDR hardware.",
+        "priority": "high",
+        "dependencies": [
+          4
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "Integrate Kenneth Audio Processing Pipeline",
+        "description": "Process audio from IQ stream with real-time noise reduction and clear extraction.",
+        "details": "Implement audio demodulation (FM/AM/SSB) in backend. Integrate noise reduction (e.g., RNNoise or custom model). Brand pipeline as 'Kenneth'. Expose audio stream via WebSocket to frontend.",
+        "testStrategy": "Inject noisy signals, verify audio clarity and latency. Confirm 'Kenneth' branding in UI and logs.",
+        "priority": "high",
+        "dependencies": [
+          2,
+          3
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Enable Audio Recording with Metadata",
+        "description": "Allow users to record demodulated audio with associated metadata for forensics.",
+        "details": "Implement backend endpoint to start/stop audio recording. Store files with timestamp, frequency, location, and user info. UI controls for recording and playback.",
+        "testStrategy": "Record and playback audio, verify metadata accuracy and file integrity. Test concurrent recordings.",
+        "priority": "high",
+        "dependencies": [
+          6
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "Integrate PostgreSQL Forensics Database",
+        "description": "Connect backend to PostgreSQL for evidence logging, chain of custody, and metadata storage.",
+        "details": "Design schema for signals, recordings, custody events, and user actions. Implement ORM models and migration scripts. Secure database credentials and enable encrypted storage.",
+        "testStrategy": "Insert, update, and query test records. Validate schema constraints and data integrity. Simulate chain of custody events.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "Implement Forensics Logging and Export",
+        "description": "Log all evidence and user actions with export capabilities for legal admissibility.",
+        "details": "Log signal captures, recordings, and user actions with timestamps and location. Implement export to CSV/PDF with full metadata and chain of custody. Add audit logging for compliance.",
+        "testStrategy": "Perform actions, verify logs and export files. Check for completeness and legal format compliance.",
+        "priority": "high",
+        "dependencies": [
+          8,
+          7
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "Replace Demo Spectrum with Real FFT and Signal Metrics",
+        "description": "Compute and display real FFT, RSSI, bandwidth, and modulation type from IQ data.",
+        "details": "Implement FFT and signal analysis in backend or frontend worker. Calculate RSSI, detect bandwidth, and attempt modulation classification (FM/AM/SSB/CW). Display metrics in UI.",
+        "testStrategy": "Feed known modulated signals, verify correct metrics and UI updates. Test with multiple signal types.",
+        "priority": "medium",
+        "dependencies": [
+          3
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 11,
+        "title": "Develop Intelligent Scanning System",
+        "description": "Automate frequency scanning with priority and activity detection.",
+        "details": "Implement scanning scheduler in backend. Allow configuration of scan lists and priorities. Integrate activity detection (energy threshold, pattern recognition). UI for scan control.",
+        "testStrategy": "Configure scan lists, verify scanning logic and activity detection. Simulate emergency and verify priority override.",
+        "priority": "medium",
+        "dependencies": [
+          4,
+          10
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 12,
+        "title": "Implement Distress Detection Algorithms",
+        "description": "Detect DSC, EPIRB, and Mayday signals in RF and audio streams.",
+        "details": "Integrate open-source or custom DSC/EPIRB decoders. Implement keyword spotting for 'Mayday' in audio. Trigger automated alerts in UI and logs.",
+        "testStrategy": "Replay known distress signals, verify detection and alerting. Test false positive/negative rates.",
+        "priority": "medium",
+        "dependencies": [
+          6,
+          11
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 13,
+        "title": "Implement WebGL Waterfall Display with Three.js",
+        "description": "Upgrade spectrum/waterfall visualization to WebGL for smooth, interactive rendering.",
+        "details": "Use Three.js to render waterfall and spectrum in real time. Add zoom, pan, and signal history playback. Optimize for 10 MHz bandwidth and low latency.",
+        "testStrategy": "Stress-test with high data rates, verify smoothness and interactivity. Test on multiple devices and browsers.",
+        "priority": "medium",
+        "dependencies": [
+          3,
+          10
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 14,
+        "title": "Implement Security, Access Control, and Audit Logging",
+        "description": "Secure sensitive data, enforce access control, and audit all operations.",
+        "details": "Encrypt recordings and database at rest. Implement user authentication and role-based access control. Log all access and modifications for audit trail.",
+        "testStrategy": "Attempt unauthorized access, verify denial and logging. Test encryption and audit log completeness.",
+        "priority": "medium",
+        "dependencies": [
+          8,
+          9
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 15,
+        "title": "Ensure Reliability and Graceful Degradation",
+        "description": "Implement automatic reconnection, crash recovery, and fallback modes.",
+        "details": "Monitor SDR hardware connection, auto-reconnect on failure. Persist unsaved data during crashes. Provide UI feedback and limited functionality if hardware is unavailable.",
+        "testStrategy": "Simulate hardware disconnects and crashes, verify recovery and data persistence. Test fallback UI.",
+        "priority": "medium",
+        "dependencies": [
+          1,
+          2,
+          3,
+          8
+        ],
+        "status": "pending",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2025-09-04T12:42:54.066Z",
+      "updated": "2025-09-04T12:42:54.066Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

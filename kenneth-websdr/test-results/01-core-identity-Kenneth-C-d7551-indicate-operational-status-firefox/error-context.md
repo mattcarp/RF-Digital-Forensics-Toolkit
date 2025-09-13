@@ -1,0 +1,185 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e7]:
+            - img [ref=e9]
+            - heading "Kenneth" [level=1] [ref=e15]
+          - paragraph [ref=e16]:
+            - text: "Goals:"
+            - generic [ref=e17]: 1. Detect bad actors
+            - text: ","
+            - generic [ref=e18]: 2. Help those in distress
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - img [ref=e21]
+            - text: Kenneth RF Forensics - Operational
+          - generic [ref=e23]: 📍 Malta
+    - main [ref=e24]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - heading "Agent Status" [level=3] [ref=e29]:
+              - img [ref=e30]
+              - text: Agent Status
+            - generic [ref=e35]:
+              - generic [ref=e36]:
+                - generic [ref=e37]: Fiona Agent
+                - generic [ref=e38]: Active
+              - generic [ref=e39]:
+                - generic [ref=e40]: Threat Hunter
+                - generic [ref=e41]: Scanning
+              - generic [ref=e42]:
+                - generic [ref=e43]: SAR Coordinator
+                - generic [ref=e44]: Standby
+          - generic [ref=e45]:
+            - heading "Frequency Control" [level=3] [ref=e47]:
+              - img [ref=e48]
+              - text: Frequency Control
+            - generic [ref=e54]:
+              - generic [ref=e55]:
+                - generic [ref=e56]:
+                  - img [ref=e57]
+                  - heading "Frequency Control" [level=3] [ref=e63]
+                - generic [ref=e64]:
+                  - generic [ref=e65]:
+                    - textbox [ref=e66]: "156.8"
+                    - generic [ref=e67]: MHz
+                  - generic [ref=e68]:
+                    - button "-1 MHz" [ref=e69]
+                    - button "-0.1" [ref=e70]
+                    - button "+0.1" [ref=e71]
+                    - button "+1 MHz" [ref=e72]
+                - generic [ref=e73]:
+                  - heading "Malta Frequencies" [level=4] [ref=e74]
+                  - generic [ref=e75]:
+                    - button "Magic Malta 103.7 MHz" [ref=e76]:
+                      - generic [ref=e77]: Magic Malta
+                      - generic [ref=e78]: 103.7 MHz
+                    - button "Calypso Radio 91 MHz" [ref=e79]:
+                      - generic [ref=e80]: Calypso Radio
+                      - generic [ref=e81]: 91 MHz
+                    - button "Radio Malta 89.7 MHz" [ref=e82]:
+                      - generic [ref=e83]: Radio Malta
+                      - generic [ref=e84]: 89.7 MHz
+                    - button "Marine CH16 156.8 MHz EMERGENCY" [ref=e85]:
+                      - generic [ref=e86]: Marine CH16
+                      - generic [ref=e87]: 156.8 MHz
+                      - generic [ref=e88]: EMERGENCY
+                    - button "Aviation Guard 121.5 MHz EMERGENCY" [ref=e89]:
+                      - generic [ref=e90]: Aviation Guard
+                      - generic [ref=e91]: 121.5 MHz
+                      - generic [ref=e92]: EMERGENCY
+                    - button "DSC CH70 156.525 MHz" [ref=e93]:
+                      - generic [ref=e94]: DSC CH70
+                      - generic [ref=e95]: 156.525 MHz
+              - generic [ref=e96]:
+                - paragraph [ref=e97]: "Quick Tune:"
+                - button "Marine Ch 16 156.8 MHz" [ref=e98]:
+                  - generic [ref=e99]: Marine Ch 16
+                  - generic [ref=e100]:
+                    - generic [ref=e101]: 156.8 MHz
+                    - img [ref=e102]
+                - button "Aviation Emergency 121.5 MHz" [ref=e104]:
+                  - generic [ref=e105]: Aviation Emergency
+                  - generic [ref=e106]:
+                    - generic [ref=e107]: 121.5 MHz
+                    - img [ref=e108]
+                - button "Malta FM 103.7 MHz" [ref=e110]:
+                  - generic [ref=e111]: Malta FM
+                  - generic [ref=e113]: 103.7 MHz
+                - button "DSC Ch 70 156.525 MHz" [ref=e114]:
+                  - generic [ref=e115]: DSC Ch 70
+                  - generic [ref=e117]: 156.525 MHz
+                - button "AIS 161.975 MHz" [ref=e118]:
+                  - generic [ref=e119]: AIS
+                  - generic [ref=e121]: 161.975 MHz
+          - generic [ref=e122]:
+            - heading "Mission Status" [level=3] [ref=e124]:
+              - img [ref=e125]
+              - text: Mission Status
+            - generic [ref=e128]:
+              - generic [ref=e129]:
+                - generic [ref=e130]:
+                  - generic [ref=e131]: Threats Detected
+                  - generic [ref=e132]: "2"
+                - progressbar
+              - generic [ref=e133]:
+                - generic [ref=e134]:
+                  - generic [ref=e135]: Distress Calls
+                  - generic [ref=e136]: "1"
+                - progressbar
+              - generic [ref=e137]:
+                - generic [ref=e138]:
+                  - generic [ref=e139]: Active Monitors
+                  - generic [ref=e140]: "5"
+                - progressbar
+              - generic [ref=e141]:
+                - generic [ref=e142]:
+                  - generic [ref=e143]: Recording
+                  - generic [ref=e144]: REC
+                - progressbar
+          - generic [ref=e145]:
+            - heading "Signal Quality" [level=3] [ref=e147]:
+              - img [ref=e148]
+              - text: Signal Quality
+            - generic [ref=e152]:
+              - generic [ref=e153]:
+                - generic [ref=e154]: Strength
+                - generic [ref=e155]: "-65.0 dBm"
+              - generic [ref=e156]:
+                - generic [ref=e157]: "-120 dBm"
+                - generic [ref=e158]: Good
+                - generic [ref=e159]: "-60 dBm"
+          - generic [ref=e160]:
+            - generic [ref=e162]:
+              - heading "Active Signals" [level=3] [ref=e163]:
+                - img [ref=e164]
+                - text: Active Signals
+              - generic [ref=e170]: 0 detected
+            - generic [ref=e172]:
+              - img [ref=e173]
+              - paragraph [ref=e175]: No signals detected
+              - paragraph [ref=e176]: Start scanning to detect signals
+        - generic [ref=e177]:
+          - generic [ref=e178]:
+            - tablist [ref=e179]:
+              - tab "Waterfall" [selected] [ref=e180]:
+                - img [ref=e181]
+                - text: Waterfall
+              - tab "Spectrum" [ref=e185]:
+                - img [ref=e186]
+                - text: Spectrum
+              - tab "Analysis" [ref=e188]:
+                - img [ref=e189]
+                - text: Analysis
+            - tabpanel "Waterfall" [ref=e193]:
+              - generic [ref=e195]:
+                - generic [ref=e197]:
+                  - heading "RF Spectrum Waterfall" [level=3] [ref=e198]
+                  - generic [ref=e199]:
+                    - generic [ref=e200]: Connecting...
+                    - generic [ref=e201]: 156.8 MHz ± 1.0 MHz
+                - generic [ref=e203]:
+                  - generic [ref=e205]:
+                    - generic [ref=e206]: 155.8 MHz
+                    - generic [ref=e207]: 156.8 MHz
+                    - generic [ref=e208]: 157.8 MHz
+                  - generic [ref=e209]:
+                    - generic [ref=e210]: 0 dBm
+                    - generic [ref=e211]: "-60 dBm"
+                    - generic [ref=e212]: "-120 dBm"
+          - generic [ref=e213]:
+            - button "Open OpenWebRX+" [ref=e214]:
+              - img [ref=e215]
+              - text: Open OpenWebRX+
+            - button "API Documentation" [ref=e221]
+            - button "Export Recording" [ref=e222]
+  - button "Open Next.js Dev Tools" [ref=e228] [cursor=pointer]:
+    - img [ref=e229] [cursor=pointer]
+  - alert [ref=e233]
+```

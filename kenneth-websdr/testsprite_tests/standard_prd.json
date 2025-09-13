@@ -1,0 +1,156 @@
+{
+  "project": {
+    "name": "Kenneth - RF Forensics Platform",
+    "version": "2.0",
+    "description": "Emotionally-intelligent RF forensics platform that monitors maritime and aviation frequencies to detect threats and save lives",
+    "goals": [
+      "Detect bad actors through voice stress and behavioral analysis",
+      "Help those in distress by identifying explicit and implicit distress signals"
+    ]
+  },
+  "features": [
+    {
+      "id": "rf-capture",
+      "name": "RF Capture & Demodulation",
+      "priority": "must",
+      "description": "Support 1 kHz to 2 GHz frequency range with multiple modulation types (AM, FM, SSB)",
+      "acceptance_criteria": [
+        "Captures with 14-bit ADC quality (RSPdx-R2)",
+        "Handles multiple modulation types",
+        "Supports multiple simultaneous frequencies"
+      ]
+    },
+    {
+      "id": "emotional-analysis",
+      "name": "S2S Emotional Analysis",
+      "priority": "must",
+      "description": "Detect emotional states in real-time from RF audio",
+      "acceptance_criteria": [
+        "Detects stress levels (0-100% scale)",
+        "Identifies panic, exhaustion, confusion",
+        "Preserves accent and language",
+        "Processes in real-time (<500ms)",
+        "Tracks voice degradation over time"
+      ]
+    },
+    {
+      "id": "alert-system",
+      "name": "Alert System",
+      "priority": "must",
+      "description": "Trigger alerts based on emotion thresholds",
+      "acceptance_criteria": [
+        "Triggers on emotion thresholds",
+        "Provides audio playback with analysis",
+        "Shows geographic location when determinable",
+        "Integrates with emergency services"
+      ]
+    },
+    {
+      "id": "waterfall-display",
+      "name": "WebSDR Waterfall Display",
+      "priority": "must",
+      "description": "Real-time spectrum waterfall visualization using WebGL",
+      "acceptance_criteria": [
+        "Displays frequency spectrum in real-time",
+        "WebGL-based for performance",
+        "Shows signal strength with color coding",
+        "Supports frequency selection interaction"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "name": "Real-time Dashboard",
+      "priority": "must",
+      "description": "Display emotion meters and current monitoring status",
+      "acceptance_criteria": [
+        "Shows emotion meters (stress, panic, exhaustion)",
+        "Displays current frequency and modulation",
+        "Provides audio playback controls",
+        "Shows emotion history graph"
+      ]
+    },
+    {
+      "id": "geographic-display",
+      "name": "Geographic Display",
+      "priority": "should",
+      "description": "Plot alerts on Malta map with emotion overlay",
+      "acceptance_criteria": [
+        "Plots alerts on Malta map",
+        "Shows emotion heatmap overlay",
+        "Tracks vessel/aircraft paths"
+      ]
+    },
+    {
+      "id": "openwebrx-integration",
+      "name": "OpenWebRX+ Integration",
+      "priority": "must",
+      "description": "Connect to OpenWebRX+ backend for SDR control",
+      "acceptance_criteria": [
+        "Establishes WebSocket connection to OpenWebRX+",
+        "Receives real-time IQ data stream",
+        "Controls SDR parameters (frequency, gain, sample rate)",
+        "Handles connection loss and reconnection"
+      ]
+    }
+  ],
+  "technical_requirements": {
+    "frontend": {
+      "framework": "Next.js 15+ with App Router",
+      "language": "TypeScript",
+      "port": 4000,
+      "ui_components": "shadcn/ui, Radix UI",
+      "styling": "Tailwind CSS",
+      "visualization": "WebGL for waterfall, Recharts for graphs"
+    },
+    "backend": {
+      "openwebrx": "OpenWebRX+ for SDR control",
+      "api": "FastAPI for REST endpoints",
+      "websocket": "Real-time data streaming"
+    },
+    "hardware": {
+      "primary_sdr": "RSPdx-R2 (14-bit, 1kHz-2GHz)",
+      "backup_sdr": "HackRF One (8-bit, 1MHz-6GHz)",
+      "location": "Malta (Mediterranean)"
+    },
+    "performance": {
+      "latency": "<500ms from audio capture to emotion analysis",
+      "throughput": "Process 10+ audio streams simultaneously",
+      "availability": "99.9% uptime"
+    }
+  },
+  "user_stories": [
+    {
+      "role": "Coast Guard operator",
+      "goal": "be alerted when someone is in distress even if they don't explicitly say so",
+      "benefit": "I can respond to emergencies where the person is unable to call for help properly"
+    },
+    {
+      "role": "Air Traffic Controller",
+      "goal": "detect when a pilot is becoming hypoxic or disoriented",
+      "benefit": "I can provide immediate assistance before the situation becomes critical"
+    },
+    {
+      "role": "Security Analyst",
+      "goal": "detect threatening behavior through voice stress analysis",
+      "benefit": "I can identify potential criminal activity before it occurs"
+    }
+  ],
+  "success_metrics": [
+    {
+      "metric": "Detection Accuracy",
+      "target": "True positive rate >95%"
+    },
+    {
+      "metric": "Response Time",
+      "target": "Average time to alert generation <500ms"
+    },
+    {
+      "metric": "False Positive Rate",
+      "target": "<5%"
+    },
+    {
+      "metric": "System Uptime",
+      "target": "99.9% availability"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+# KENNETH RF DIGITAL FORENSICS TOOLKIT - PRODUCT REQUIREMENTS DOCUMENT
+
+## EXECUTIVE SUMMARY
+Kenneth is a dual-mission RF digital forensics platform that detects threats and helps those in distress through advanced radio frequency signal analysis, emotional intelligence processing, and real-time alerting. Operating from Malta's strategic Mediterranean position, Kenneth combines SDRplay hardware, OpenWebRX+, AI-powered audio processing (ElevenLabs noise reduction, OpenAI S2S emotional analysis), and a modern Next.js dashboard.
+
+## MISSION STATEMENT
+1. Detect bad actors - Identify threats and malicious RF activity
+2. Help those in distress - Find and assist people in emergency situations through RF signal analysis
+
+## CORE REQUIREMENTS
+
+### 1. HARDWARE INTEGRATION
+- Support SDRplay RSPdx/RSPduo devices (1kHz-2GHz, 14-bit ADC)
+- Support tinySA Ultra+ spectrum analyzer (100kHz-7.3GHz)
+- Implement fallback mock SDR server for development without hardware
+- Automatic hardware detection and connection management
+- USB connection monitoring and recovery
+
+### 2. RF SIGNAL CAPTURE & PROCESSING
+- Real-time IQ data capture from SDRplay devices
+- Multi-format demodulation (FM, AM, SSB, NFM, DSC)
+- Frequency hopping scanner for intelligent monitoring
+- Waterfall spectrum visualization using WebGL
+- Signal strength and quality metrics
+- Automatic gain control (AGC) implementation
+- Malta-specific frequency monitoring (marine VHF, aviation, FM radio)
+
+### 3. AUDIO PROCESSING PIPELINE
+- Integration with ElevenLabs Audio Isolation API for extreme noise reduction
+- Support for audio files >4.6 seconds, MP3 output at 320kbps
+- Remove RF static, 50Hz power line hum, background noise
+- Process marine VHF, aviation, and FM radio captures
+- Real-time audio streaming capabilities
+
+### 4. EMOTIONAL INTELLIGENCE & S2S INTEGRATION
+- OpenAI Speech-to-Speech Realtime API integration (gpt-4-realtime model)
+- Real-time emotional state analysis from RF audio
+- Alert thresholds: Stress (80%), Panic (90%), Exhaustion (70%)
+- 16kHz sample rate with 30-second buffers
+- Semantic voice detection
+- Multi-language support via Whisper transcription
+
+### 5. FRONTEND DASHBOARD (KENNETH WEBSDR)
+- Next.js 15+ with App Router on port 4000
+- TypeScript implementation with strict typing
+- shadcn/ui components (Radix UI primitives)
+- Real-time waterfall display with WebGL
+- Signal strength indicators and frequency controls
+- Alert notifications for distress/threat detection
+- Dark mode optimized for extended monitoring
+- Responsive design for desktop/tablet/mobile
+- Must display: "Kenneth" as H1, "Goals: 1. Detect bad actors, 2. Help those in distress" as subtitle
+
+### 6. BACKEND SERVICES
+- FastAPI server on port 8000 with Swagger documentation
+- WebSocket support for real-time updates
+- PostgreSQL/TimescaleDB for forensic data storage
+- Chain of custody maintenance for legal compliance
+- RESTful API endpoints for all RF operations
+- Demo mode when hardware disconnected
+
+### 7. OPENWEBRX+ INTEGRATION
+- Configure OpenWebRX+ for Malta operations
+- WebSDR interface on port 8073
+- Support multiple demodulation modes
+- Integration with Kenneth scanner for mission-aware monitoring
+- Automatic profile switching based on detected signals
+
+### 8. FORENSIC CAPABILITIES
+- Signal fingerprinting and device identification
+- Rogue transmitter detection
+- RF emissions analysis (TEMPEST-style)
+- Maritime and aviation security monitoring
+- Forensic data export with timestamps and metadata
+- Legal compliance and evidence chain maintenance
+
+### 9. ALERT SYSTEM
+- Real-time notifications for critical detections
+- Multi-channel alerting (dashboard, API, logs)
+- Configurable alert thresholds and rules
+- Geographic plotting on Malta map
+- Historical alert tracking and analysis
+
+### 10. TESTING & QUALITY ASSURANCE
+- Playwright end-to-end testing framework
+- Visual regression testing with snapshots
+- Performance benchmarks for signal processing
+- Mock SDR server for CI/CD testing
+- Test coverage for all critical paths
+- Accessibility audits (WCAG compliance)
+
+### 11. DEPLOYMENT & OPERATIONS
+- Docker containerization for all services
+- Environment-based configuration (.env files)
+- Automated startup scripts (launch_kenneth.sh)
+- Health monitoring endpoints
+- Graceful degradation without hardware
+- Comprehensive logging and debugging
+
+### 12. SECURITY & COMPLIANCE
+- API key management for external services
+- No storage of sensitive audio without consent
+- Rate limiting for API endpoints
+- Secure WebSocket connections
+- GDPR compliance for data handling
+- Operational security for methods/tools
+
+## TECHNICAL SPECIFICATIONS
+
+### Supported Frequencies (Malta Focus)
+- 156.800 MHz - Marine Channel 16 (Emergency)
+- 121.500 MHz - Aviation Emergency Guard
+- 156.525 MHz - DSC Channel 70 (Digital Distress)
+- 103.700 MHz - Magic Malta FM
+- 91.000 MHz - Calypso Radio (Gozo)
+
+### Performance Requirements
+- <100ms latency for signal detection
+- 30fps minimum for waterfall display
+- Support 10MHz bandwidth monitoring
+- Process 100+ signals simultaneously
+- 99.9% uptime for critical monitoring
+
+### Integration Points
+- SDRplay API v3.x
+- SoapySDR for hardware abstraction
+- OpenWebRX+ for WebSDR interface
+- ElevenLabs API for audio processing
+- OpenAI API for S2S emotional analysis
+- Whisper API for transcription
+
+## DEVELOPMENT PRIORITIES
+
+### Phase 1: Core Infrastructure
+- SDRplay hardware integration
+- Basic signal capture and demodulation
+- Mock SDR server for development
+- Initial Next.js dashboard setup
+
+### Phase 2: Audio Pipeline
+- ElevenLabs noise reduction integration
+- Audio capture and playback system
+- Basic signal processing algorithms
+- Waterfall display implementation
+
+### Phase 3: Intelligence Layer
+- OpenAI S2S integration
+- Emotional state detection
+- Alert threshold configuration
+- Real-time notification system
+
+### Phase 4: Production Features
+- OpenWebRX+ full integration
+- Forensic database implementation
+- Advanced signal fingerprinting
+- Multi-agent coordination
+
+### Phase 5: Enhancement & Scale
+- Performance optimization
+- Extended frequency coverage
+- Machine learning models for pattern detection
+- Geographic correlation and mapping
+
+## SUCCESS METRICS
+- Detect 95% of distress signals within coverage area
+- <5% false positive rate on threat detection
+- Process audio with >90% clarity improvement
+- Support 24/7 continuous monitoring
+- Maintain forensic chain of custody for all captures
+
+## CONSTRAINTS & CONSIDERATIONS
+- Must operate within Malta's RF regulations
+- Respect privacy laws and ethical guidelines
+- Hardware limitations of SDRplay devices
+- API rate limits for external services
+- Network bandwidth for real-time streaming
+
+## FUTURE ENHANCEMENTS
+- KrakenSDR integration for direction finding
+- Multi-site deployment for triangulation
+- AI model fine-tuning on local signals
+- Mobile app for field operations
+- Integration with emergency services APIs
