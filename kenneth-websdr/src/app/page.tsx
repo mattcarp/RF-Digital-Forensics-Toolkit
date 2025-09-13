@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -10,7 +10,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { 
+import FrequencyControl from '@/components/FrequencyControl';
+import SpectrumVisualizer from '@/components/SpectrumVisualizer';
+import WaterfallDisplay from '@/components/WaterfallDisplay';
+import {
   Activity, Radio, Settings, Volume2,
   Play, Square, MoreVertical, Cpu,
   Shield, Mic, Headphones, Speaker,
@@ -18,11 +21,11 @@ import {
 } from 'lucide-react'
 
 export default function Home() {
-  const [status, setStatus] = useState('Connected');
+  const [status, setStatus] = useState('Checking...');
   const [rfGain, setRfGain] = useState([32.8]);
+  const [frequency, setFrequency] = useState(156.8); // Marine CH16 default
   const [selectedChannel, setSelectedChannel] = useState('marine-ch16');
-  const spectrumCanvasRef = useRef<HTMLCanvasElement>(null);
-  const waterfallCanvasRef = useRef<HTMLCanvasElement>(null);
+  const [antenna, setAntenna] = useState('A'); // SDRplay antenna selection
   
   const [activeDemodulators] = useState([
     { id: 1, freq: '156.36 MHz', mode: 'NFM', bandwidth: '12.5 kHz', status: 'active' },
@@ -53,52 +56,83 @@ export default function Home() {
     { label: 'BANDWIDTH', value: '12.5', unit: 'kHz', trend: null },
     { label: 'FREQUENCY ERROR', value: '+25', unit: 'Hz', trend: null },
   ];
-  
-  useEffect(() => {
-    // Initialize spectrum visualization
-    const drawSpectrum = () => {
-      const canvas = spectrumCanvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      
-      // Draw spectrum lines
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i < canvas.width; i++) {
-        const y = canvas.height - (Math.random() * canvas.height * 0.7 + canvas.height * 0.1);
-        if (i === 0) ctx.moveTo(i, y);
-        else ctx.lineTo(i, y);
+
+  // API functions for SDR control
+  const tuneSDR = async (newFreq: number, newGain?: number, newAntenna?: string) => {
+    try {
+      const response = await fetch('http://localhost:8000/sdr/tune', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          frequency: newFreq * 1e6, // Convert MHz to Hz
+          gain: newGain || rfGain[0],
+          antenna: newAntenna || antenna
+        })
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        console.log('SDR tuned:', result);
+        setStatus('Connected');
+      } else {
+        console.error('Tune failed:', response.statusText);
+        setStatus('Error');
       }
-      ctx.stroke();
-    };
-    
-    // Initialize waterfall
-    const drawWaterfall = () => {
-      const canvas = waterfallCanvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      
-      const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      gradient.addColorStop(0, '#0f172a');
-      gradient.addColorStop(0.5, '#1e293b');
-      gradient.addColorStop(1, '#0f172a');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-    };
-    
-    const interval = setInterval(() => {
-      drawSpectrum();
-      drawWaterfall();
-    }, 100);
-    
+    } catch (error) {
+      console.error('API error:', error);
+      setStatus('Disconnected');
+    }
+  };
+
+  // Handle frequency changes
+  const handleFrequencyChange = (newFreq: number) => {
+    setFrequency(newFreq);
+    tuneSDR(newFreq);
+  };
+
+  // Handle gain changes
+  const handleGainChange = (newGain: number[]) => {
+    setRfGain(newGain);
+    tuneSDR(frequency, newGain[0]);
+  };
+
+  // Handle antenna changes
+  const handleAntennaChange = (newAntenna: string) => {
+    setAntenna(newAntenna);
+    tuneSDR(frequency, undefined, newAntenna);
+  };
+
+  // Check initial connection status
+  const checkConnection = async () => {
+    try {
+      const response = await fetch('http://localhost:8000/sdr/status', {
+        method: 'GET',
+        timeout: 5000
+      } as any);
+
+      if (response.ok) {
+        const result = await response.json();
+        if (result.hardware_connected) {
+          setStatus('Connected');
+        } else {
+          setStatus('No Hardware');
+        }
+      } else {
+        setStatus('API Error');
+      }
+    } catch (error) {
+      setStatus('Disconnected');
+    }
+  };
+
+  // Check connection on component mount
+  useEffect(() => {
+    checkConnection();
+    // Check connection every 10 seconds
+    const interval = setInterval(checkConnection, 10000);
     return () => clearInterval(interval);
   }, []);
+
 
   return (
     <div className="min-h-screen bg-slate-950">
@@ -112,8 +146,24 @@ export default function Home() {
             </Badge>
           </div>
           <div className="flex items-center gap-2">
-            <Badge className="bg-green-500/20 text-green-400 border-green-500/50">
-              <div className="w-2 h-2 rounded-full bg-green-500 mr-1.5 animate-pulse" />
+            <Badge className={
+              status === 'Connected'
+                ? "bg-green-500/20 text-green-400 border-green-500/50"
+                : status === 'Checking...'
+                  ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/50"
+                  : status === 'No Hardware'
+                    ? "bg-orange-500/20 text-orange-400 border-orange-500/50"
+                    : "bg-red-500/20 text-red-400 border-red-500/50"
+            }>
+              <div className={`w-2 h-2 rounded-full mr-1.5 ${
+                status === 'Connected'
+                  ? "bg-green-500 animate-pulse"
+                  : status === 'Checking...'
+                    ? "bg-yellow-500 animate-pulse"
+                    : status === 'No Hardware'
+                      ? "bg-orange-500"
+                      : "bg-red-500"
+              }`} />
               {status}
             </Badge>
             <Button variant="ghost" size="icon">
@@ -201,9 +251,9 @@ export default function Home() {
                   <Label className="text-xs text-slate-400">RF Gain</Label>
                   <span className="text-xs text-slate-300 font-mono">{rfGain[0].toFixed(1)} dB</span>
                 </div>
-                <Slider 
-                  value={rfGain} 
-                  onValueChange={setRfGain}
+                <Slider
+                  value={rfGain}
+                  onValueChange={handleGainChange}
                   max={49.6}
                   step={0.1}
                   className="w-full"
@@ -216,6 +266,17 @@ export default function Home() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Frequency Control */}
+          <FrequencyControl
+            frequency={frequency}
+            onFrequencyChange={handleFrequencyChange}
+            antenna={antenna}
+            onAntennaChange={handleAntennaChange}
+            min={1}
+            max={6000}
+            step={0.01}
+          />
 
           {/* Decoders */}
           <Card className="bg-slate-900/50 border-slate-800">
@@ -356,20 +417,22 @@ export default function Home() {
                 </div>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col gap-2">
-                <div className="flex-1 bg-slate-950 rounded relative">
-                  <canvas 
-                    ref={spectrumCanvasRef}
-                    className="absolute inset-0 w-full h-full"
-                    width={800}
-                    height={200}
+                <div className="flex-1 bg-slate-950 rounded p-2" style={{ minHeight: '200px' }}>
+                  <SpectrumVisualizer
+                    frequency={frequency}
+                    sampleRate={2.0}
+                    width={760}
+                    height={180}
+                    className="w-full h-full"
                   />
                 </div>
-                <div className="flex-1 bg-slate-950 rounded relative">
-                  <canvas 
-                    ref={waterfallCanvasRef}
-                    className="absolute inset-0 w-full h-full"
-                    width={800}
-                    height={200}
+                <div className="flex-1 bg-slate-950 rounded p-2" style={{ minHeight: '200px' }}>
+                  <WaterfallDisplay
+                    frequency={frequency}
+                    sampleRate={2.0}
+                    width={760}
+                    height={180}
+                    className="w-full h-full"
                   />
                 </div>
               </CardContent>

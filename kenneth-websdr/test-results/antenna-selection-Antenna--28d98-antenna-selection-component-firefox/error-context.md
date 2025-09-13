@@ -1,0 +1,256 @@
+# Page snapshot
+
+```yaml
+- generic:
+  - generic:
+    - banner:
+      - generic:
+        - generic:
+          - heading [level=1]: Kenneth SDR
+          - generic: OpenWebRX+ v2.1
+        - generic:
+          - generic: Connected
+          - button:
+            - img
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - heading [level=3]:
+              - img
+              - text: Channel Manager
+          - generic:
+            - generic:
+              - tablist:
+                - tab [selected]: Bookmarks
+                - tab: Tags
+                - tab: History
+              - tabpanel:
+                - generic:
+                  - generic:
+                    - generic: Marine CH16
+                    - generic: 156.36 MHz
+                  - generic: VHF
+                - generic:
+                  - generic:
+                    - generic: Aviation Guard
+                    - generic: 121.50 MHz
+                  - generic: Emergency
+                - generic:
+                  - generic:
+                    - generic: Local Repeater
+                    - generic: 145.290 MHz
+                  - generic: NFM
+                - generic:
+                  - generic:
+                    - generic: NOAA Weather
+                    - generic: 162.550 MHz
+                  - generic: WX
+                - generic:
+                  - generic:
+                    - generic: DMR TG 1
+                    - generic: 450.125 MHz
+                  - generic: DMR
+        - generic:
+          - generic:
+            - heading [level=3]:
+              - img
+              - text: I/O & Gain
+          - generic:
+            - generic:
+              - generic: Input Device
+              - combobox:
+                - generic: RTL-SDR V3 (0)
+                - img
+            - generic:
+              - generic:
+                - generic: RF Gain
+                - generic: 32.8 dB
+              - generic:
+                - slider
+            - generic:
+              - generic: AGC
+              - switch
+        - generic:
+          - generic:
+            - heading [level=3]:
+              - img
+              - text: Frequency Control
+          - generic:
+            - generic:
+              - generic:
+                - textbox: "156.8"
+                - generic: MHz
+              - generic:
+                - button: "-1"
+                - button: "-0.1"
+                - button: "+0.1"
+                - button: "+1"
+            - generic:
+              - heading [level=4]:
+                - img
+                - text: SDRplay Antenna Input
+              - combobox:
+                - generic:
+                  - generic:
+                    - generic: Antenna A
+                    - generic: Primary
+                - img
+            - generic:
+              - heading [level=4]: Malta Mission Frequencies
+              - generic:
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Magic Malta
+                      - generic: FM
+                    - generic: 103.7 MHz
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Calypso Radio
+                      - generic: FM
+                    - generic: 91 MHz
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Radio Malta
+                      - generic: FM
+                    - generic: 89.7 MHz
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Marine CH16
+                      - generic: Emergency
+                    - generic: 156.8 MHz
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Aviation Guard
+                      - generic: Emergency
+                    - generic: 121.5 MHz
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: DSC CH70
+                      - generic: Digital
+                    - generic: 156.525 MHz
+        - generic:
+          - generic:
+            - heading [level=3]:
+              - img
+              - text: Decoders
+          - generic:
+            - generic:
+              - button: FT8/FT4
+              - button: Packet
+              - button: Pocsag
+              - button: AIS
+              - button: JS8
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=3]: Active Demodulators
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 156.36 MHz
+                        - generic: NFM • 12.5 kHz
+                    - button:
+                      - img
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 340.12 MHz
+                        - generic: DMR • 12.5 kHz
+                    - button:
+                      - img
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 108.30 MHz
+                        - generic: NFM • 6.0 kHz
+                    - button:
+                      - img
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 450.23 MHz
+                        - generic: AM • 12.5 kHz
+                    - button:
+                      - img
+            - generic:
+              - generic:
+                - heading [level=3]: Advanced Filtering
+              - generic:
+                - generic:
+                  - generic: Bandpass
+                  - generic:
+                    - textbox
+                    - textbox
+                - generic:
+                  - generic: Notch Filter
+                  - switch
+                - generic:
+                  - generic: Noise Reduction
+                  - combobox [expanded]:
+                    - generic: Moderate
+                    - img
+            - generic:
+              - generic:
+                - heading [level=3]: Signal Statistics
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: STRENGTH
+                    - generic:
+                      - generic: "-92.5"
+                      - generic: dBm
+                    - generic: +12.3 dB
+                  - generic:
+                    - generic: SNR
+                    - generic:
+                      - generic: "12.5"
+                      - generic: dB
+                  - generic:
+                    - generic: BANDWIDTH
+                    - generic:
+                      - generic: "12.5"
+                      - generic: kHz
+                  - generic:
+                    - generic: FREQUENCY ERROR
+                    - generic:
+                      - generic: "+25"
+                      - generic: Hz
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=3]:
+                  - img
+                  - text: RF Spectrum & Waterfall
+                - generic:
+                  - button:
+                    - img
+                    - text: Record
+                  - button:
+                    - img
+                    - text: Stop
+  - button "Open Next.js Dev Tools" [ref=e6] [cursor=pointer]:
+    - img [ref=e7] [cursor=pointer]
+  - alert: Kenneth SDR
+  - listbox [ref=e11]:
+    - option "Off" [ref=e12]:
+      - generic [ref=e13]: "Off"
+    - option "Light" [ref=e14]:
+      - generic [ref=e15]: Light
+    - option "Moderate" [active] [selected] [ref=e16]:
+      - img [ref=e19]
+      - generic [ref=e21]: Moderate
+    - option "Heavy" [ref=e22]:
+      - generic [ref=e23]: Heavy
+```

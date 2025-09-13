@@ -1,0 +1,226 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - heading "Kenneth SDR" [level=1] [ref=e6]
+          - generic [ref=e7]: OpenWebRX+ v2.1
+        - generic [ref=e8]:
+          - generic [ref=e9]: Connected
+          - button [ref=e10]:
+            - img [ref=e11]
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - heading "Channel Manager" [level=3] [ref=e18]:
+            - img [ref=e19]
+            - text: Channel Manager
+          - generic [ref=e26]:
+            - tablist [ref=e27]:
+              - tab "Bookmarks" [selected] [ref=e28]
+              - tab "Tags" [ref=e29]
+              - tab "History" [ref=e30]
+            - tabpanel "Bookmarks" [ref=e31]:
+              - generic [ref=e32] [cursor=pointer]:
+                - generic [ref=e33] [cursor=pointer]:
+                  - generic [ref=e34] [cursor=pointer]: Marine CH16
+                  - generic [ref=e35] [cursor=pointer]: 156.36 MHz
+                - generic [ref=e36] [cursor=pointer]: VHF
+              - generic [ref=e37] [cursor=pointer]:
+                - generic [ref=e38] [cursor=pointer]:
+                  - generic [ref=e39] [cursor=pointer]: Aviation Guard
+                  - generic [ref=e40] [cursor=pointer]: 121.50 MHz
+                - generic [ref=e41] [cursor=pointer]: Emergency
+              - generic [ref=e42] [cursor=pointer]:
+                - generic [ref=e43] [cursor=pointer]:
+                  - generic [ref=e44] [cursor=pointer]: Local Repeater
+                  - generic [ref=e45] [cursor=pointer]: 145.290 MHz
+                - generic [ref=e46] [cursor=pointer]: NFM
+              - generic [ref=e47] [cursor=pointer]:
+                - generic [ref=e48] [cursor=pointer]:
+                  - generic [ref=e49] [cursor=pointer]: NOAA Weather
+                  - generic [ref=e50] [cursor=pointer]: 162.550 MHz
+                - generic [ref=e51] [cursor=pointer]: WX
+              - generic [ref=e52] [cursor=pointer]:
+                - generic [ref=e53] [cursor=pointer]:
+                  - generic [ref=e54] [cursor=pointer]: DMR TG 1
+                  - generic [ref=e55] [cursor=pointer]: 450.125 MHz
+                - generic [ref=e56] [cursor=pointer]: DMR
+        - generic [ref=e57]:
+          - heading "I/O & Gain" [level=3] [ref=e59]:
+            - img [ref=e60]
+            - text: I/O & Gain
+          - generic [ref=e64]:
+            - generic [ref=e65]:
+              - generic [ref=e66]: Input Device
+              - combobox [ref=e67]:
+                - generic: RTL-SDR V3 (0)
+                - img [ref=e68]
+            - generic [ref=e70]:
+              - generic [ref=e71]:
+                - generic [ref=e72]: RF Gain
+                - generic [ref=e73]: 32.8 dB
+              - slider [ref=e75]
+            - generic [ref=e76]:
+              - generic [ref=e77]: AGC
+              - switch "AGC" [ref=e78] [cursor=pointer]
+        - generic [ref=e79]:
+          - heading "Frequency Control" [level=3] [ref=e81]:
+            - img [ref=e82]
+            - text: Frequency Control
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - generic [ref=e90]:
+                - textbox [ref=e91]: "156.8"
+                - generic [ref=e92]: MHz
+              - generic [ref=e93]:
+                - button "-1" [ref=e94]
+                - button "-0.1" [ref=e95]
+                - button "+0.1" [ref=e96]
+                - button "+1" [ref=e97]
+            - generic [ref=e98]:
+              - heading "SDRplay Antenna Input" [level=4] [ref=e99]:
+                - img [ref=e100]
+                - text: SDRplay Antenna Input
+              - combobox [ref=e105]:
+                - generic:
+                  - generic:
+                    - generic: Antenna A
+                    - generic: Primary
+                - img [ref=e106]
+            - generic [ref=e108]:
+              - heading "Malta Mission Frequencies" [level=4] [ref=e109]
+              - generic [ref=e110]:
+                - button "Magic Malta FM 103.7 MHz" [ref=e111]:
+                  - generic [ref=e112]:
+                    - generic [ref=e113]:
+                      - generic [ref=e114]: Magic Malta
+                      - generic [ref=e115]: FM
+                    - generic [ref=e116]: 103.7 MHz
+                - button "Calypso Radio FM 91 MHz" [ref=e117]:
+                  - generic [ref=e118]:
+                    - generic [ref=e119]:
+                      - generic [ref=e120]: Calypso Radio
+                      - generic [ref=e121]: FM
+                    - generic [ref=e122]: 91 MHz
+                - button "Radio Malta FM 89.7 MHz" [ref=e123]:
+                  - generic [ref=e124]:
+                    - generic [ref=e125]:
+                      - generic [ref=e126]: Radio Malta
+                      - generic [ref=e127]: FM
+                    - generic [ref=e128]: 89.7 MHz
+                - button "Marine CH16 Emergency 156.8 MHz" [ref=e129]:
+                  - generic [ref=e130]:
+                    - generic [ref=e131]:
+                      - generic [ref=e132]: Marine CH16
+                      - generic [ref=e133]: Emergency
+                    - generic [ref=e134]: 156.8 MHz
+                - button "Aviation Guard Emergency 121.5 MHz" [ref=e135]:
+                  - generic [ref=e136]:
+                    - generic [ref=e137]:
+                      - generic [ref=e138]: Aviation Guard
+                      - generic [ref=e139]: Emergency
+                    - generic [ref=e140]: 121.5 MHz
+                - button "DSC CH70 Digital 156.525 MHz" [ref=e141]:
+                  - generic [ref=e142]:
+                    - generic [ref=e143]:
+                      - generic [ref=e144]: DSC CH70
+                      - generic [ref=e145]: Digital
+                    - generic [ref=e146]: 156.525 MHz
+        - generic [ref=e147]:
+          - heading "Decoders" [level=3] [ref=e149]:
+            - img [ref=e150]
+            - text: Decoders
+          - generic [ref=e154]:
+            - button "FT8/FT4" [ref=e155]
+            - button "Packet" [ref=e156]
+            - button "Pocsag" [ref=e157]
+            - button "AIS" [ref=e158]
+            - button "JS8" [ref=e159]
+      - generic [ref=e160]:
+        - generic [ref=e162]:
+          - generic [ref=e163]:
+            - heading "Active Demodulators" [level=3] [ref=e165]
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - generic [ref=e170]:
+                  - generic [ref=e171]: 156.36 MHz
+                  - generic [ref=e172]: NFM • 12.5 kHz
+                - button [ref=e173]:
+                  - img [ref=e174]
+              - generic [ref=e178]:
+                - generic [ref=e180]:
+                  - generic [ref=e181]: 340.12 MHz
+                  - generic [ref=e182]: DMR • 12.5 kHz
+                - button [ref=e183]:
+                  - img [ref=e184]
+              - generic [ref=e188]:
+                - generic [ref=e190]:
+                  - generic [ref=e191]: 108.30 MHz
+                  - generic [ref=e192]: NFM • 6.0 kHz
+                - button [ref=e193]:
+                  - img [ref=e194]
+              - generic [ref=e198]:
+                - generic [ref=e200]:
+                  - generic [ref=e201]: 450.23 MHz
+                  - generic [ref=e202]: AM • 12.5 kHz
+                - button [ref=e203]:
+                  - img [ref=e204]
+          - generic [ref=e208]:
+            - heading "Advanced Filtering" [level=3] [ref=e210]
+            - generic [ref=e211]:
+              - generic [ref=e212]:
+                - generic [ref=e213]: Bandpass
+                - generic [ref=e214]:
+                  - textbox "300" [ref=e215]
+                  - textbox "3000" [ref=e216]
+              - generic [ref=e217]:
+                - generic [ref=e218]: Notch Filter
+                - switch [ref=e219] [cursor=pointer]
+              - generic [ref=e220]:
+                - generic [ref=e221]: Noise Reduction
+                - combobox [ref=e222]:
+                  - generic: Moderate
+                  - img [ref=e223]
+          - generic [ref=e225]:
+            - heading "Signal Statistics" [level=3] [ref=e227]
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - generic [ref=e231]: STRENGTH
+                - generic [ref=e232]:
+                  - generic [ref=e233]: "-92.5"
+                  - generic [ref=e234]: dBm
+                - generic [ref=e235]: +12.3 dB
+              - generic [ref=e236]:
+                - generic [ref=e237]: SNR
+                - generic [ref=e238]:
+                  - generic [ref=e239]: "12.5"
+                  - generic [ref=e240]: dB
+              - generic [ref=e241]:
+                - generic [ref=e242]: BANDWIDTH
+                - generic [ref=e243]:
+                  - generic [ref=e244]: "12.5"
+                  - generic [ref=e245]: kHz
+              - generic [ref=e246]:
+                - generic [ref=e247]: FREQUENCY ERROR
+                - generic [ref=e248]:
+                  - generic [ref=e249]: "+25"
+                  - generic [ref=e250]: Hz
+        - generic [ref=e254]:
+          - heading "RF Spectrum & Waterfall" [level=3] [ref=e255]:
+            - img [ref=e256]
+            - text: RF Spectrum & Waterfall
+          - generic [ref=e258]:
+            - button "Record" [ref=e259]:
+              - img [ref=e260]
+              - text: Record
+            - button "Stop" [ref=e262]:
+              - img [ref=e263]
+              - text: Stop
+  - button "Open Next.js Dev Tools" [ref=e270] [cursor=pointer]:
+    - img [ref=e271] [cursor=pointer]
+  - alert [ref=e274]
+```
