@@ -201,11 +201,27 @@
         ],
         "status": "pending",
         "subtasks": []
+      },
+      {
+        "id": 16,
+        "title": "Upgrade Backend from OpenWebRX+ to NovaSDR",
+        "description": "Replace the current OpenWebRX+ backend with NovaSDR (formerly PhantomSDR Plus) to enable enhanced multi-user RF forensics capabilities with support for 100+ concurrent users and 64 MHz bandwidth processing.",
+        "details": "1. Install NovaSDR dependencies:\n   - CUDA/OpenCL libraries for GPU acceleration\n   - WebAssembly runtime environment\n   - Required system libraries (libfftw3, libsoapysdr, etc.)\n\n2. Download and compile NovaSDR from source:\n   - Clone repository from official source\n   - Configure with Malta mission-specific parameters\n   - Enable GPU acceleration during compilation\n   - Compile WebAssembly decoders for browser-side signal processing\n\n3. Integrate SDRplay hardware with NovaSDR:\n   - Configure SoapySDR plugins for RSPdx/RSPduo compatibility\n   - Test and optimize device settings for 64 MHz bandwidth\n   - Implement fallback modes for hardware limitations\n\n4. Update WebSocket streaming implementation:\n   - Modify existing WebSocket endpoints to match NovaSDR's API\n   - Implement enhanced binary protocol for efficient IQ streaming\n   - Add support for multiple concurrent WebSocket connections (100+)\n\n5. Update frontend API integration:\n   - Modify frontend code to use NovaSDR's WebSocket protocol\n   - Implement WebAssembly decoder loading and initialization\n   - Update UI components to leverage new capabilities\n\n6. Configure multi-user access:\n   - Set up user session management\n   - Implement resource allocation for concurrent users\n   - Configure bandwidth and processing limits per user\n\n7. Performance optimization:\n   - Enable GPU acceleration for spectrum processing\n   - Configure WebAssembly optimization flags\n   - Implement efficient memory management for large bandwidth processing",
+        "testStrategy": "1. Benchmark performance:\n   - Measure CPU/GPU utilization under various loads\n   - Test concurrent connections (simulate 100+ users)\n   - Verify 64 MHz bandwidth processing capability\n   - Measure latency compared to previous implementation\n\n2. Compatibility testing:\n   - Verify all existing demodulation modes work correctly\n   - Test with all supported SDRplay hardware models\n   - Verify WebAssembly decoders function in major browsers\n\n3. Integration testing:\n   - Ensure Kenneth audio processing pipeline works with new backend\n   - Verify forensics logging still captures all required data\n   - Test frequency presets functionality with new backend\n   - Confirm WebGL waterfall display receives and renders data correctly\n\n4. Stress testing:\n   - Simulate Mediterranean mission scenarios with multiple concurrent signals\n   - Test system stability under maximum load (100+ users, 64 MHz bandwidth)\n   - Verify graceful degradation when system resources are constrained\n\n5. Regression testing:\n   - Verify all existing features continue to work with the new backend\n   - Ensure database logging and export functionality remains intact",
+        "status": "pending",
+        "dependencies": [
+          1,
+          2,
+          6,
+          15
+        ],
+        "priority": "medium",
+        "subtasks": []
       }
     ],
     "metadata": {
       "created": "2025-09-04T12:42:54.066Z",
-      "updated": "2025-09-04T12:42:54.066Z",
+      "updated": "2025-09-13T01:59:54.373Z",
       "description": "Tasks for master context"
     }
   }

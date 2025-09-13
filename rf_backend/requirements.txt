@@ -1,0 +1,7 @@
+# Core backend
+fastapi>=0.112,<1
+uvicorn[standard]>=0.23,<1
+numpy>=1.24,<3
+
+# Optional: real hardware capture via SoapySDR (requires SDRplay/Soapy drivers installed on the system)
+# SoapySDR>=0.8.1
