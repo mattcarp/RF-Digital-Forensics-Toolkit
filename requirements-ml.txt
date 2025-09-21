@@ -1,0 +1,8 @@
+# Machine Learning Dependencies for RF Digital Forensics Toolkit
+# AI/ML packages for signal analysis and pattern recognition
+
+# Core ML Libraries
+scikit-learn>=1.3.0
+tensorflow>=2.14.0
+torch>=2.1.0
+transformers>=4.35.0

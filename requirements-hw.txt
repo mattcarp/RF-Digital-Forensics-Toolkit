@@ -1,0 +1,18 @@
+# Hardware Dependencies for RF Digital Forensics Toolkit
+# SDR and signal processing hardware interfaces
+
+# Signal Processing & SDR Hardware
+pyrtlsdr>=0.3.0
+SoapySDR>=0.8.0
+
+# System Package Prerequisites (install via package manager):
+# macOS (Homebrew):
+#   brew install hackrf soapysdr soapysdrplay3 csdr gnuradio sox
+#
+# Ubuntu/Debian:
+#   sudo apt-get install hackrf libhackrf-dev soapysdr-tools libsoapysdr-dev soapysdr-module-rtlsdr csdr gnuradio sox
+#
+# Optional decoders (install via package manager):
+#   dump1090-fa    # ADS-B aircraft decoder
+#   rtl-ais        # AIS maritime decoder
+#   multimon-ng    # Multi-mode digital decoder
