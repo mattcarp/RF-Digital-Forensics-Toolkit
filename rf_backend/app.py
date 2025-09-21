@@ -37,7 +37,7 @@ import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.routing import APIRouter
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 # ------------------------------------------------------------------------------
 # State / Models
@@ -56,7 +56,7 @@ class TuneRequest(BaseModel):
     gain: float = Field(DEFAULT_GAIN_DB, ge=0.0, le=60.0)
     antenna: Optional[str] = None
 
-    @validator("freqHz")
+    @field_validator("freqHz")
     def _round_freq(cls, v: int) -> int:
         # Round to Hz; could add channelization rules here
         return int(v)

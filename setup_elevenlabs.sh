@@ -12,11 +12,18 @@ if [ ! -f "elevenlabs_integration.py" ]; then
 fi
 
 # Install Python dependencies
-echo "📦 Installing Python dependencies..."
-pip3 install requests numpy scipy wave 
+echo "📦 Installing core Python dependencies..."
+pip3 install -r requirements-core.txt
 
-# Optional but recommended for fallback processing
-echo "📦 Installing optional audio processing libraries..."
+# Optional SDR hardware support
+read -p "Install SDR hardware support? (y/n) " -n 1 -r; echo
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    echo "📦 Installing SDR hardware dependencies..."
+    pip3 install -r requirements-hw.txt
+fi
+
+# Optional but recommended ElevenLabs-specific enhancements for audio processing
+echo "📦 Installing optional audio processing libraries (ElevenLabs-specific enhancements)..."
 pip3 install noisereduce librosa soundfile
 
 # Create necessary directories

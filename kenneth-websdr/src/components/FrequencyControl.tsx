@@ -18,14 +18,49 @@ interface FrequencyControlProps {
   step?: number;
 }
 
-const MALTA_FREQUENCIES = [
-  { freq: 103.7, name: 'Magic Malta', type: 'FM' },
-  { freq: 91.0, name: 'Calypso Radio', type: 'FM' },
-  { freq: 89.7, name: 'Radio Malta', type: 'FM' },
-  { freq: 156.8, name: 'Marine CH16', type: 'Emergency' },
-  { freq: 121.5, name: 'Aviation Guard', type: 'Emergency' },
-  { freq: 156.525, name: 'DSC CH70', type: 'Digital' },
+interface MaltaFrequencyPreset {
+  freq: number;
+  name: string;
+  type: string; // Category label
+  priority?: number; // Lower number = higher priority (e.g. 1 = distress)
+  role?: string; // Additional descriptive role
+}
+
+const MALTA_FREQUENCIES: MaltaFrequencyPreset[] = [
+  // Emergency / Distress
+  { freq: 156.8, name: 'Channel 16', type: 'Distress', priority: 1, role: 'International Distress & Calling' },
+  { freq: 156.525, name: 'Channel 70 (DSC)', type: 'DSC', priority: 2, role: 'Digital Selective Calling Distress' },
+  { freq: 156.3, name: 'SAR Ops', type: 'SAR', priority: 3, role: 'Search & Rescue Operations' },
+  { freq: 156.7, name: 'Coast Guard', type: 'Coast', priority: 4, role: 'Malta Coast Guard Ops' },
+  // AIS
+  { freq: 161.975, name: 'AIS 1', type: 'AIS', priority: 5, role: 'Ship Tracking Primary' },
+  { freq: 162.025, name: 'AIS 2', type: 'AIS', priority: 6, role: 'Ship Tracking Secondary' },
+  // Port / Harbour
+  { freq: 156.75, name: 'Grand Harbour VTS', type: 'Port', priority: 7, role: 'Vessel Traffic Service' },
+  { freq: 156.85, name: 'Ferry Ops', type: 'Port', priority: 8, role: 'Local Ferry Coordination' },
+  { freq: 156.6, name: 'Port Services', type: 'Port', priority: 9, role: 'Support & Logistics' },
+  // Working / Shipping Lanes
+  { freq: 156.4, name: 'Working Ch 08', type: 'Working', priority: 10, role: 'Port / Ship Ops' },
+  { freq: 156.625, name: 'Working Ch 72', type: 'Working', priority: 11, role: 'Ship-to-Ship' },
+  // Aviation Guard for completeness
+  { freq: 121.5, name: 'Aviation Guard', type: 'Aviation', priority: 12, role: 'International Aviation Emergency' },
+  // Local FM (kept for mission context)
+  { freq: 103.7, name: 'Magic Malta', type: 'FM', priority: 50 },
+  { freq: 91.0, name: 'Calypso Radio', type: 'FM', priority: 51 },
+  { freq: 89.7, name: 'Radio Malta', type: 'FM', priority: 52 },
 ];
+
+const typeStyleMap: Record<string, string> = {
+  'Distress': 'bg-red-600/20 text-red-400 border-red-500/40',
+  'DSC': 'bg-blue-600/20 text-blue-300 border-blue-500/40',
+  'SAR': 'bg-orange-600/20 text-orange-300 border-orange-500/40',
+  'Coast': 'bg-green-600/20 text-green-300 border-green-500/40',
+  'AIS': 'bg-purple-600/20 text-purple-300 border-purple-500/40',
+  'Port': 'bg-yellow-600/20 text-yellow-300 border-yellow-500/40',
+  'Working': 'bg-cyan-600/20 text-cyan-300 border-cyan-500/40',
+  'Aviation': 'bg-indigo-600/20 text-indigo-300 border-indigo-500/40',
+  'FM': 'bg-slate-700/30 text-slate-300 border-slate-600/40'
+};
 
 export default function FrequencyControl({
   frequency,
@@ -158,32 +193,49 @@ export default function FrequencyControl({
           </div>
         )}
 
-        {/* Malta frequency presets */}
+        {/* Malta frequency presets (priority sorted) */}
         <div>
-          <h4 className="text-xs text-slate-400 mb-2">Malta Mission Frequencies</h4>
+          <h4 className="text-xs text-slate-400 mb-2 flex items-center justify-between">
+            <span>Malta Maritime & Mission Frequencies</span>
+            <Badge variant="outline" className="text-[9px]">{MALTA_FREQUENCIES.length}</Badge>
+          </h4>
           <div className="grid grid-cols-1 gap-1">
-            {MALTA_FREQUENCIES.map((preset) => (
-              <Button
-                key={preset.freq}
-                variant={Math.abs(frequency - preset.freq) < 0.01 ? "default" : "ghost"}
-                size="sm"
-                onClick={() => {
-                  onFrequencyChange(preset.freq);
-                  setInputValue(preset.freq.toString());
-                }}
-                className="h-auto p-2 justify-start"
-              >
-                <div className="text-left">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium">{preset.name}</span>
-                    <Badge variant="outline" className="text-xs">
-                      {preset.type}
-                    </Badge>
+            {MALTA_FREQUENCIES.sort((a,b) => (a.priority || 999) - (b.priority || 999)).map((preset) => {
+              const selected = Math.abs(frequency - preset.freq) < 0.005;
+              return (
+                <Button
+                  key={preset.freq}
+                  variant={selected ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => {
+                    onFrequencyChange(preset.freq);
+                    setInputValue(preset.freq.toString());
+                  }}
+                  className={`h-auto p-2 justify-start relative group ${selected ? '' : 'hover:bg-slate-800/50'}`}
+                >
+                  <div className="flex flex-col items-start gap-0.5 w-full">
+                    <div className="flex items-center gap-2 w-full">
+                      <span className="text-[11px] font-medium tracking-tight">{preset.name}</span>
+                      <Badge
+                        variant="outline"
+                        className={`text-[10px] px-1 py-0.5 font-mono ${typeStyleMap[preset.type] || ''}`}
+                      >
+                        {preset.type}
+                      </Badge>
+                      {preset.priority && preset.priority <= 4 && (
+                        <span className="text-[9px] text-red-400 font-bold animate-pulse">PRIORITY</span>
+                      )}
+                    </div>
+                    <div className="w-full flex items-center justify-between">
+                      <div className="text-[10px] text-slate-400 font-mono">{preset.freq.toFixed(3)} MHz</div>
+                      {preset.role && (
+                        <div className="text-[9px] text-slate-500 truncate max-w-[120px] text-right">{preset.role}</div>
+                      )}
+                    </div>
                   </div>
-                  <div className="text-xs text-slate-400">{preset.freq} MHz</div>
-                </div>
-              </Button>
-            ))}
+                </Button>
+              );
+            })}
           </div>
         </div>
       </CardContent>

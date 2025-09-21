@@ -54,6 +54,7 @@ class LiveMaritimeScanner:
             '-s', str(self.sample_rate),     # Sample rate
             '-f', str(int(frequency_hz)),    # Frequency
             '-g', '40',                      # Gain (40dB good for marine VHF)
+            '-F', 'CF32',                    # Complex float32 format
             '-A', 'A',                       # Antenna A
             '-n', str(int(self.sample_rate * duration)),  # Number of samples
             iq_file

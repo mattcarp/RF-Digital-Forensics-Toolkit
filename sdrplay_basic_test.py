@@ -15,13 +15,10 @@ def check_prerequisites():
 
     # Check SoapySDRUtil
     try:
-        result = subprocess.run(['SoapySDRUtil', '--find'], capture_output=True, text=True, timeout=5)
-        if '2403090170' in result.stdout:
-            print("✅ SoapySDRUtil: SDRplay detected")
-            return True
-        else:
-            print("❌ SoapySDRUtil: SDRplay not found")
-            return False
+        result = subprocess.run(['SoapySDRUtil', '--find=driver=sdrplay'], capture_output=True, text=True, timeout=5)
+        found = ('driver = sdrplay' in result.stdout) or ('sdrplay' in result.stdout.lower())
+        print('✅ SoapySDRUtil: SDRplay detected' if found else '❌ SoapySDRUtil: SDRplay not found')
+        return found
     except Exception as e:
         print(f"❌ SoapySDRUtil error: {e}")
         return False
@@ -88,9 +85,11 @@ def test_basic_python_soapy():
         print(f"📡 Hardware: {info}")
 
         # Get frequency range
-        freq_range = sdr.getFrequencyRange(SoapySDR.SOAPY_SDR_RX, 0)
-        if freq_range:
-            print(f"📡 Frequency Range: {freq_range[0]/1e6:.1f} - {freq_range[1]/1e6:.1f} MHz")
+        freq_ranges = sdr.getFrequencyRange(SoapySDR.SOAPY_SDR_RX, 0)
+        if freq_ranges:
+            print("📡 Frequency Range:")
+            for fr in freq_ranges:
+                print(f"  {fr.minimum()/1e6:.1f} - {fr.maximum()/1e6:.1f} MHz")
 
         # Get sample rates
         rates = sdr.listSampleRates(SoapySDR.SOAPY_SDR_RX, 0)

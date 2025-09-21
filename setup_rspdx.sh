@@ -34,20 +34,28 @@ read
 echo "📋 STEP 3: Verifying Installation"
 echo "----------------------------------------"
 
-# Check if API is installed
-if [ -f "/usr/local/bin/sdrplay_apiService" ]; then
-    echo "✅ SDRplay API found!"
-    
+# Check if API is installed - check multiple paths
+SERVICE_PATH=""
+if ls /Library/SDRplayAPI/*/bin/sdrplay_apiService 2>/dev/null | head -1 | read path; then
+    SERVICE_PATH="$path"
+elif [ -f "/usr/local/bin/sdrplay_apiService" ]; then
+    SERVICE_PATH="/usr/local/bin/sdrplay_apiService"
+fi
+
+if [ -n "$SERVICE_PATH" ]; then
+    echo "✅ SDRplay API found at: $SERVICE_PATH"
+
     # Check service status
     if pgrep -x "sdrplay_apiService" > /dev/null; then
         echo "✅ SDRplay API Service is running"
     else
         echo "⚠️ Starting SDRplay API Service..."
-        sudo /usr/local/bin/sdrplay_apiService &
+        sudo "$SERVICE_PATH" &
         sleep 2
     fi
 else
     echo "❌ SDRplay API not found. Please install it first."
+    echo "   Install from: https://www.sdrplay.com/downloads/"
     exit 1
 fi
 

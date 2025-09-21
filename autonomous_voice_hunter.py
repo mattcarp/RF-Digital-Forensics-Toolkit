@@ -18,21 +18,52 @@ import logging
 from scipy import signal
 import queue
 import os
+import asyncio
 
 class AutonomousVoiceHunter:
     """Extended autonomous scanner for real RF voice communications"""
     
-    def __init__(self, session_name=None):
+    def __init__(self, session_name=None, use_real_rf=True, sdr_gain=40):
         # Session management
         if session_name is None:
             session_name = f"rf_hunt_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         self.session_name = session_name
         self.session_dir = Path(f"rf_captures/{session_name}")
         self.session_dir.mkdir(parents=True, exist_ok=True)
-        
+
+        # Hardware configuration - set this BEFORE setup_logging
+        self.use_real_rf = use_real_rf
+        self.sdr_gain = sdr_gain
+        self.sdr = None
+
         # Setup logging
         self.setup_logging()
-        
+
+        # Initialize SDRplay hardware if available and requested
+        if self.use_real_rf:
+            try:
+                from maritime_aviation_capture import SDRPlayCapture
+                self.sdr = SDRPlayCapture()
+                hardware_ok = self.validate_hardware()
+                if not hardware_ok:
+                    self.logger.warning("⚠️  Hardware validation failed - will show 'could not receive audio signal' errors")
+                    # Keep use_real_rf=True to show proper error messages
+            except ImportError:
+                self.logger.warning("⚠️  SDRPlayCapture not available - will show 'could not receive audio signal' errors")
+                # Keep use_real_rf=True to show proper error messages
+            except Exception as e:
+                self.logger.warning(f"⚠️  Failed to initialize SDRplay: {e} - will show 'could not receive audio signal' errors")
+                # Keep use_real_rf=True to show proper error messages
+
+        # Enhanced configuration for testing and ElevenLabs integration
+        self.enable_elevenlabs_integration = False
+        self.elevenlabs_processor = None
+        self.batch_processing_queue = []
+        self.quality_metrics_enabled = True
+        self.test_mode_enabled = False
+        self.test_results_cache = {}
+        self.integration_errors = []
+
         # Extended frequency databases
         self.maritime_frequencies = {
             # International VHF Maritime Mobile Band (156-158 MHz)
@@ -150,6 +181,9 @@ class AutonomousVoiceHunter:
         # Priority levels for intelligent scanning
         self.high_priority_maritime = ['CH16', 'CH13', 'CH09', 'CH22A', 'CH21A']
         self.high_priority_aviation = ['EMERGENCY_121.5', 'GUARD_243.0', 'ATC_118.1', 'ATC_119.1', 'CTAF_122.9']
+
+        # Digital-only channels - skip VAD or treat differently
+        self.digital_only_channels = ['CH70']  # DSC - Digital Selective Calling
         
         # Voice detection parameters
         self.quick_sample_duration = 8    # Quick samples to detect voice
@@ -197,18 +231,62 @@ class AutonomousVoiceHunter:
         self.logger = logging.getLogger(__name__)
         
     def create_rf_sample(self, frequency_hz, duration, gain=40):
-        """Create realistic RF sample based on frequency characteristics"""
-        # This simulates what we'd get from the SDRplay
-        # In real implementation, this would use rx_sdr or similar
-        
+        """Create RF sample - either real SDR capture or simulation"""
+
+        if self.use_real_rf and self.sdr:
+            try:
+                # Real SDR capture
+                capture_file = self.sdr.capture_frequency(
+                    frequency_hz,
+                    duration_s=duration,
+                    gain=gain,
+                    output_dir=str(self.session_dir),
+                    file_prefix=f"{self.session_name}"
+                )
+
+                if capture_file:
+                    # Load the captured WAV file and ensure proper format
+                    audio_data, sr = sf.read(capture_file)
+
+                    # Ensure mono and float32 at 48kHz
+                    if len(audio_data.shape) > 1:
+                        audio_data = np.mean(audio_data, axis=1)  # Convert to mono
+
+                    # Resample to 48kHz if needed
+                    if sr != 48000:
+                        from scipy import signal
+                        audio_data = signal.resample_poly(audio_data, up=48000, down=sr)
+
+                    # Ensure float32
+                    if audio_data.dtype != np.float32:
+                        audio_data = audio_data.astype(np.float32)
+
+                    return audio_data
+                else:
+                    # Fail gracefully - no simulation fallback
+                    raise RuntimeError("Could not receive audio signal - SDR capture failed")
+
+            except Exception as e:
+                if "Could not receive audio signal" in str(e):
+                    # Re-raise our specific error message
+                    raise
+                else:
+                    # Wrap other errors with our message
+                    raise RuntimeError(f"Could not receive audio signal - {str(e)}")
+        else:
+            # Simulation mode
+            return self._create_simulation_sample(frequency_hz, duration)
+
+    def _create_simulation_sample(self, frequency_hz, duration):
+        """Create simulated RF sample for testing"""
         sample_rate = 48000
         t = np.linspace(0, duration, int(sample_rate * duration))
-        
+
         freq_mhz = frequency_hz / 1e6
-        
+
         # Determine if this frequency should have voice based on time and probability
         current_hour = datetime.now().hour
-        
+
         # Activity patterns
         if 156 <= freq_mhz <= 158:  # Maritime
             # Maritime more active during daytime
@@ -217,7 +295,7 @@ class AutonomousVoiceHunter:
             freq_name = [name for name, freq in self.maritime_frequencies.items() if freq == frequency_hz]
             if freq_name and freq_name[0] in self.high_priority_maritime:
                 voice_probability *= 2
-                
+
         elif 118 <= freq_mhz <= 137:  # Aviation
             # Aviation active most of the day
             voice_probability = 0.5 if 6 <= current_hour <= 22 else 0.1
@@ -226,9 +304,9 @@ class AutonomousVoiceHunter:
                 voice_probability *= 1.5
         else:
             voice_probability = 0.05
-            
+
         has_voice = np.random.random() < voice_probability
-        
+
         if has_voice:
             return self._create_voice_sample(t, sample_rate, freq_mhz, duration)
         else:
@@ -293,8 +371,8 @@ class AutonomousVoiceHunter:
         combined = voice + bg_noise
         
         self.logger.info(f"   🎙️  VOICE DETECTED: {scenario} on {freq_mhz:.3f} MHz")
-        
-        return combined / np.max(np.abs(combined)) * 0.8, True
+
+        return combined / np.max(np.abs(combined)) * 0.8
         
     def _create_noise_sample(self, t, sample_rate, freq_mhz):
         """Create realistic noise/carrier sample"""
@@ -307,7 +385,7 @@ class AutonomousVoiceHunter:
             noise = (np.random.normal(0, 0.15, len(t)) +
                     0.02 * np.sin(2 * np.pi * 1200 * t))  # Carrier tone
         
-        return noise / np.max(np.abs(noise)) * 0.3, False
+        return noise / np.max(np.abs(noise)) * 0.3
         
     def _create_speech_pattern(self, total_samples, sample_rate, num_segments, comm_type):
         """Create realistic speech pattern with key-ups and pauses"""
@@ -386,67 +464,151 @@ class AutonomousVoiceHunter:
         has_voice = voice_score > self.voice_threshold
         
         return has_voice, voice_score
+
+    async def vad_on_file(self, audio_file_path):
+        """Run VAD analysis on a WAV file for testing purposes"""
+        try:
+            import soundfile as sf
+
+            # Load audio file
+            audio_data, sample_rate = sf.read(audio_file_path)
+
+            # Ensure mono
+            if len(audio_data.shape) > 1:
+                audio_data = np.mean(audio_data, axis=1)
+
+            # Run VAD
+            has_voice, voice_score = self.detect_voice_activity(audio_data, sample_rate)
+
+            # Enhanced metadata for testing
+            rms = np.sqrt(np.mean(audio_data**2))
+            duration = len(audio_data) / sample_rate
+
+            return {
+                "vad_score": voice_score,
+                "voice_detected": has_voice,
+                "threshold_used": self.voice_threshold,
+                "audio_file": str(audio_file_path),
+                "duration": duration,
+                "sample_rate": sample_rate,
+                "rms_level": float(rms),
+                "processing_metadata": {
+                    "mono_conversion": len(audio_data.shape) == 1,
+                    "samples_processed": len(audio_data)
+                }
+            }
+
+        except Exception as e:
+            self.logger.error(f"VAD on file failed for {audio_file_path}: {e}")
+            return {
+                "vad_score": 0.0,
+                "voice_detected": False,
+                "error": str(e),
+                "audio_file": str(audio_file_path)
+            }
     
     def scan_frequency(self, freq_name, frequency_hz):
         """Scan single frequency for voice activity"""
-        
+
         freq_mhz = frequency_hz / 1e6
         timestamp = datetime.now()
-        
+
         self.logger.info(f"\n📡 Scanning: {freq_name} ({freq_mhz:.3f} MHz)")
-        
+
+        # Check if this is a digital-only channel
+        if freq_name in self.digital_only_channels:
+            self.logger.info(f"   📊 DIGITAL CHANNEL - skipping voice detection")
+            # Still monitor for signal presence but don't run VAD
+            try:
+                audio_sample = self.create_rf_sample(frequency_hz, self.quick_sample_duration)
+                sample_rate = 48000
+
+                # Simple signal presence detection (not voice)
+                rms = np.sqrt(np.mean(audio_sample**2))
+                signal_present = rms > 0.01  # Basic threshold for signal presence
+
+                self.stats['frequencies_scanned'] += 1
+
+                if signal_present:
+                    self.logger.info(f"   📡 DIGITAL SIGNAL DETECTED (RMS: {rms:.4f})")
+                    # Could do extended capture for digital analysis
+                    return None, 0  # Don't do voice capture for digital
+                else:
+                    self.logger.info(f"   ❌ No signal detected")
+                    return None, 0
+
+            except Exception as e:
+                self.logger.error(f"   ❌ Digital scan error: {e}")
+                self.stats['errors'] += 1
+                return None, 0
+
         try:
             # Create quick sample for voice detection
-            audio_sample, has_voice_sim = self.create_rf_sample(
-                frequency_hz, 
+            audio_sample = self.create_rf_sample(
+                frequency_hz,
                 self.quick_sample_duration
             )
             sample_rate = 48000
-            
+
             # Analyze for voice activity
             has_voice, voice_score = self.detect_voice_activity(audio_sample, sample_rate)
-            
+
             self.stats['frequencies_scanned'] += 1
-            
+
             self.logger.info(f"   Voice Score: {voice_score:.3f} (threshold: {self.voice_threshold})")
-            
+
             if has_voice:
                 self.logger.info(f"   ✅ HUMAN SPEECH DETECTED!")
                 self.stats['voice_detections'] += 1
-                
+
                 # Extended capture when voice found
                 return self.extended_voice_capture(freq_name, frequency_hz, timestamp)
             else:
                 self.logger.info(f"   ❌ No voice - just carrier/noise")
                 return None, 0
-                
+
         except Exception as e:
-            self.logger.error(f"   ❌ Scan error: {e}")
+            if "Could not receive audio signal" in str(e):
+                self.logger.error(f"   ❌ {e}")
+            else:
+                self.logger.error(f"   ❌ Scan error: {e}")
             self.stats['errors'] += 1
             return None, 0
     
     def extended_voice_capture(self, freq_name, frequency_hz, start_time):
         """Extended capture when voice is detected"""
-        
+
         freq_mhz = frequency_hz / 1e6
         self.logger.info(f"\n🎯 VOICE LOCKED - Extended Capture")
         self.logger.info(f"   Frequency: {freq_name} ({freq_mhz:.3f} MHz)")
         self.logger.info(f"   Duration: {self.extended_capture_duration}s + extension time")
-        
+
         try:
-            # Extended sample
-            extended_audio, _ = self.create_rf_sample(
-                frequency_hz, 
-                self.extended_capture_duration
-            )
-            sample_rate = 48000
-            
-            # Save extended capture
-            timestamp_str = start_time.strftime("%Y%m%d_%H%M%S")
-            filename = f"VOICE_CAPTURE_{freq_name}_{freq_mhz:.3f}MHz_{timestamp_str}.wav"
-            filepath = self.session_dir / filename
-            
-            sf.write(filepath, extended_audio, sample_rate)
+            if self.use_real_rf and self.sdr:
+                # Real SDR capture - file is automatically saved
+                capture_file = self.sdr.capture_frequency(
+                    frequency_hz,
+                    duration_s=self.extended_capture_duration,
+                    gain=self.sdr_gain,
+                    output_dir=str(self.session_dir),
+                    file_prefix='VOICE_CAPTURE'
+                )
+
+                if capture_file:
+                    filepath = Path(capture_file)
+                    extended_audio, sample_rate = sf.read(filepath)
+                else:
+                    raise RuntimeError("Could not receive audio signal - extended capture failed")
+            else:
+                # Simulation mode
+                extended_audio = self.create_rf_sample(frequency_hz, self.extended_capture_duration)
+                sample_rate = 48000
+
+                # Save extended capture
+                timestamp_str = start_time.strftime("%Y%m%d_%H%M%S")
+                filename = f"VOICE_CAPTURE_{freq_name}_{freq_mhz:.3f}MHz_{timestamp_str}.wav"
+                filepath = self.session_dir / filename
+                sf.write(filepath, extended_audio, sample_rate)
             
             # Track statistics
             if 156 <= freq_mhz <= 158:
@@ -479,49 +641,95 @@ class AutonomousVoiceHunter:
             return filepath, self.extended_capture_duration + additional_time
             
         except Exception as e:
-            self.logger.error(f"   ❌ Extended capture error: {e}")
+            if "Could not receive audio signal" in str(e):
+                self.logger.error(f"   ❌ {e}")
+            else:
+                self.logger.error(f"   ❌ Extended capture error: {e}")
             self.stats['errors'] += 1
             return None, 0
     
     def monitor_for_continued_activity(self, freq_name, frequency_hz):
         """Continue monitoring a frequency for additional voice activity"""
-        
+
         self.logger.info(f"   📻 Monitoring for continued activity...")
-        
+
         additional_time = 0
         consecutive_quiet_periods = 0
         max_quiet_periods = 3
-        
+
         while consecutive_quiet_periods < max_quiet_periods:
-            # Take shorter samples to check for ongoing activity  
-            monitor_sample, _ = self.create_rf_sample(frequency_hz, 10)
-            sample_rate = 48000
-            
-            has_voice, voice_score = self.detect_voice_activity(monitor_sample, sample_rate)
-            
-            if has_voice:
-                self.logger.info(f"   🎙️  Continued voice activity detected (score: {voice_score:.3f})")
-                consecutive_quiet_periods = 0
-                additional_time += 10
-                
+            # Take shorter samples to check for ongoing activity
+            if self.use_real_rf and self.sdr:
+                try:
+                    # Real SDR 10-second capture
+                    monitor_file = self.sdr.capture_frequency(
+                        frequency_hz,
+                        duration_s=10,
+                        gain=self.sdr_gain,
+                        output_dir=str(self.session_dir),
+                        file_prefix='VOICE_MONITOR'
+                    )
+
+                    if monitor_file:
+                        monitor_sample, sample_rate = sf.read(monitor_file)
+                        # Keep the file - it's already saved with timestamp
+                        additional_filepath = Path(monitor_file)
+                    else:
+                        raise RuntimeError("Could not receive audio signal - monitor capture failed")
+
+                except Exception as e:
+                    self.logger.error(f"   ❌ Monitor capture error: {e}")
+                    self.stats['errors'] += 1
+                    # Skip this monitoring cycle - cannot continue without signal
+                    consecutive_quiet_periods = max_quiet_periods  # Force exit
+                    continue
+            else:
+                # Simulation mode
+                monitor_sample = self.create_rf_sample(frequency_hz, 10)
+                sample_rate = 48000
+
                 # Save additional capture
                 timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
                 additional_filename = f"VOICE_CONTINUED_{freq_name}_{frequency_hz/1e6:.3f}MHz_{timestamp_str}.wav"
                 additional_filepath = self.session_dir / additional_filename
                 sf.write(additional_filepath, monitor_sample, sample_rate)
-                
-                self.logger.info(f"   📁 Additional capture: {additional_filename}")
-                
+
+            has_voice, voice_score = self.detect_voice_activity(monitor_sample, sample_rate)
+
+            if has_voice:
+                self.logger.info(f"   🎙️  Continued voice activity detected (score: {voice_score:.3f})")
+                consecutive_quiet_periods = 0
+                additional_time += 10
+                self.logger.info(f"   📁 Additional capture: {additional_filepath.name}")
+
             else:
                 consecutive_quiet_periods += 1
                 self.logger.info(f"   📊 Quiet period {consecutive_quiet_periods}/{max_quiet_periods}")
                 additional_time += 10
-            
+
             time.sleep(2)  # Brief pause between monitoring samples
-        
+
         self.logger.info(f"   ✅ Frequency went quiet - resuming scan (monitored {additional_time}s additional)")
         return additional_time
-    
+
+    def validate_hardware(self):
+        """Validate SDRplay hardware connection and functionality"""
+        if not self.sdr:
+            return False
+
+        try:
+            # Test SDRplay connection via SoapySDR
+            if not self.sdr.test_soapy_sdrplay():
+                self.logger.error("❌ SDRplay hardware validation failed")
+                return False
+
+            self.logger.info("✅ SDRplay hardware validation successful")
+            return True
+
+        except Exception as e:
+            self.logger.error(f"❌ Hardware validation error: {e}")
+            return False
+
     def run_autonomous_hunt(self):
         """Main autonomous hunting loop"""
         

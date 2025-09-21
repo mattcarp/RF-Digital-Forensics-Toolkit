@@ -15,11 +15,37 @@ echo " RF Digital Forensics Toolkit - Mac Mini Setup"
 echo "============================================================"
 echo "Project root: $ROOT_DIR"
 
-# 1) Python dependencies
-echo "\n[1/4] Installing Python dependencies (requirements.txt) ..."
+# 1) Python dependencies - Interactive installation
+echo "\n[1/4] Installing Python dependencies - Choose installation profile ..."
 if command -v python3 >/dev/null 2>&1; then
   python3 -m pip install --upgrade pip
-  python3 -m pip install -r requirements.txt
+
+  echo "Select Python dependencies to install:"
+  echo "1) Core only -> Essential packages for basic functionality"
+  echo "2) Core + Hardware -> Core + SDR hardware support"
+  echo "3) Core + ML -> Core + Machine learning capabilities"
+  echo "4) Full -> All dependencies (default)"
+  read -p "Enter your choice (1-4) [4]: " -n 1 -r; echo
+  REPLY=${REPLY:-4}
+
+  case $REPLY in
+    1)
+      echo "Installing core dependencies only..."
+      python3 -m pip install -r requirements-core.txt
+      ;;
+    2)
+      echo "Installing core + hardware dependencies..."
+      python3 -m pip install -r requirements-core.txt -r requirements-hw.txt
+      ;;
+    3)
+      echo "Installing core + ML dependencies..."
+      python3 -m pip install -r requirements-core.txt -r requirements-ml.txt
+      ;;
+    *)
+      echo "Installing full dependencies..."
+      python3 -m pip install -r requirements.txt
+      ;;
+  esac
 else
   echo "ERROR: python3 not found. Please install Python 3 and re-run."
   exit 1
@@ -71,6 +97,12 @@ fi
 
 cat <<EOM
 \nSetup completed.
+
+To add more components later:
+- Add ML support:      pip3 install -r requirements-ml.txt
+- Add hardware support: pip3 install -r requirements-hw.txt
+- Add dev tools:       pip3 install -r requirements-dev.txt
+
 Next steps:
 - Start the API server:   ./start_api.sh
 - Start the frontend:     ./scripts/start_frontend.sh

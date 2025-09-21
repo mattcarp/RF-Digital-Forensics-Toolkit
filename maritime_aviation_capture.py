@@ -14,10 +14,27 @@ from datetime import datetime
 import subprocess
 import threading
 import queue
+from scipy import signal
 
 sys.path.insert(0, 'src')
-from audio_preprocessor import AudioPreprocessor
-from elevenlabs_rf_processor import ElevenLabsRFProcessor
+
+# Import with fallback handling
+try:
+    from audio_preprocessor import AudioPreprocessor
+except ImportError:
+    # Fallback to src directory
+    try:
+        from src.audio_processor import RFAudioProcessor as AudioPreprocessor
+    except ImportError:
+        AudioPreprocessor = None
+
+try:
+    from elevenlabs_rf_processor import ElevenLabsRFProcessor
+except ImportError:
+    try:
+        from src.elevenlabs_rf_processor import ElevenLabsRFProcessor
+    except ImportError:
+        ElevenLabsRFProcessor = None
 
 class SDRPlayCapture:
     """Interface for SDRplay RSPdx/RSPduo via SoapySDR"""
@@ -44,38 +61,50 @@ class SDRPlayCapture:
             print("❌ SoapySDRUtil not found. Install SoapySDR and SDRplay module.")
             return False
             
-    def capture_frequency(self, frequency_hz, duration_s=30, gain=40):
+    def capture_frequency(self, frequency_hz, duration_s=30, gain=40, output_dir=None, file_prefix=None):
         """Capture RF from specific frequency"""
         if not self.test_soapy_sdrplay():
             return None
-            
+
+        # Handle output directory
+        if output_dir is None:
+            output_dir = Path.cwd()
+        else:
+            output_dir = Path(output_dir)
+            output_dir.mkdir(parents=True, exist_ok=True)
+
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         freq_mhz = frequency_hz / 1e6
-        output_file = f"rf_capture_{freq_mhz:.3f}MHz_{timestamp}.wav"
+
+        # Compose filename with prefix
+        prefix = file_prefix or 'rf_capture'
+        output_file = f"{prefix}_{freq_mhz:.3f}MHz_{timestamp}.wav"
+        full_output_path = output_dir / output_file
         
         print(f"📡 Capturing {freq_mhz:.3f} MHz for {duration_s}s...")
         print(f"   Sample rate: {self.sample_rate/1000:.0f} kHz")
         print(f"   Gain: {gain} dB")
-        print(f"   Output: {output_file}")
-        
+        print(f"   Output: {full_output_path}")
+
         # Use rx_sdr (part of SoapySDR tools) to capture IQ data
+        iq_temp_file = f'/tmp/{output_file.replace(".wav", ".iq")}'
         cmd = [
             'rx_sdr',
             '-d', 'driver=sdrplay',
             '-s', str(self.sample_rate),
             '-f', str(frequency_hz),
             '-g', str(gain),
+            '-F', 'CF32',
             '-n', str(int(self.sample_rate * duration_s)),
-            f'/tmp/{output_file.replace(".wav", ".iq")}'
+            iq_temp_file
         ]
         
         try:
             print(f"   Command: {' '.join(cmd)}")
             self.capture_process = subprocess.run(cmd, timeout=duration_s + 10)
-            
+
             if self.capture_process.returncode == 0:
-                iq_file = f'/tmp/{output_file.replace(".wav", ".iq")}'
-                wav_file = self._convert_iq_to_audio(iq_file, output_file, frequency_hz)
+                wav_file = self._convert_iq_to_audio(iq_temp_file, str(full_output_path), frequency_hz)
                 return wav_file
             else:
                 print(f"❌ Capture failed with return code {self.capture_process.returncode}")
@@ -88,6 +117,9 @@ class SDRPlayCapture:
             print(f"❌ Capture error: {e}")
             return None
             
+    def iq_to_audio_file(self, iq_file: str, wav_file: str, center_freq: int):
+        return self._convert_iq_to_audio(iq_file, wav_file, center_freq)
+
     def _convert_iq_to_audio(self, iq_file, wav_file, center_freq):
         """Convert IQ data to demodulated audio"""
         print(f"🔄 Converting IQ to audio...")
@@ -108,12 +140,15 @@ class SDRPlayCapture:
             
             # Differentiate to get instantaneous frequency
             audio_data = np.diff(phase)
-            
-            # Decimate to audio sample rate
-            decimation_factor = self.sample_rate // 48000  # Target 48kHz audio
-            if decimation_factor > 1:
-                audio_data = audio_data[::decimation_factor]
-                audio_sr = 48000
+
+            # Resample to exactly 48000 Hz using proper signal processing
+            target_sr = 48000
+            if self.sample_rate != target_sr:
+                # Calculate resampling parameters
+                up_factor = target_sr // 1000  # 48
+                down_factor = self.sample_rate // 1000  # 250
+                audio_data = signal.resample_poly(audio_data, up=up_factor, down=down_factor)
+                audio_sr = target_sr
             else:
                 audio_sr = self.sample_rate
                 
@@ -137,6 +172,88 @@ class SDRPlayCapture:
             print(f"❌ IQ conversion failed: {e}")
             return None
 
+    def validate_hardware_setup(self):
+        """Validate SDRplay hardware setup and connection"""
+        try:
+            # Check if SoapySDRUtil is available
+            result = subprocess.run(['SoapySDRUtil', '--find'],
+                                  capture_output=True, text=True, timeout=10)
+
+            if result.returncode != 0:
+                return False, "SoapySDRUtil failed to execute"
+
+            if 'sdrplay' not in result.stdout.lower():
+                return False, f"SDRplay not detected. Available devices: {result.stdout}"
+
+            # Check for specific SDRplay device info
+            probe_result = subprocess.run(['SoapySDRUtil', '--probe="driver=sdrplay"'],
+                                        capture_output=True, text=True, timeout=10)
+
+            if probe_result.returncode != 0:
+                return False, "Failed to probe SDRplay device"
+
+            return True, "SDRplay hardware validation successful"
+
+        except subprocess.TimeoutExpired:
+            return False, "Hardware validation timed out"
+        except FileNotFoundError:
+            return False, "SoapySDRUtil not found. Install SoapySDR and SDRplay module."
+        except Exception as e:
+            return False, f"Hardware validation error: {e}"
+
+    def quick_capture(self, frequency_hz, duration_s=8, gain=40, output_dir=None, file_prefix=None):
+        """Quick capture wrapper - shorter duration for scanning"""
+        return self.capture_frequency(frequency_hz, duration_s, gain, output_dir, file_prefix)
+
+    def extended_capture(self, frequency_hz, duration_s=60, gain=40, output_dir=None, file_prefix=None):
+        """Extended capture wrapper - longer duration for detailed analysis"""
+        return self.capture_frequency(frequency_hz, duration_s, gain, output_dir, file_prefix)
+
+    def batch_capture(self, frequency_list, duration_s=8, gain=40, output_dir=None, file_prefix=None):
+        """Batch capture multiple frequencies and return paths and metadata"""
+        results = []
+
+        for i, freq_data in enumerate(frequency_list):
+            if isinstance(freq_data, dict):
+                freq_hz = freq_data.get('frequency')
+                freq_name = freq_data.get('name', f'freq_{i}')
+            else:
+                freq_hz = freq_data
+                freq_name = f'freq_{i}'
+
+            if freq_hz is None:
+                results.append({
+                    'name': freq_name,
+                    'frequency': None,
+                    'file_path': None,
+                    'success': False,
+                    'error': 'Invalid frequency data'
+                })
+                continue
+
+            try:
+                batch_prefix = f"{file_prefix}_{freq_name}" if file_prefix else f"batch_{freq_name}"
+                capture_file = self.capture_frequency(freq_hz, duration_s, gain, output_dir, batch_prefix)
+
+                results.append({
+                    'name': freq_name,
+                    'frequency': freq_hz,
+                    'file_path': capture_file,
+                    'success': capture_file is not None,
+                    'error': None if capture_file else 'Capture failed'
+                })
+
+            except Exception as e:
+                results.append({
+                    'name': freq_name,
+                    'frequency': freq_hz,
+                    'file_path': None,
+                    'success': False,
+                    'error': str(e)
+                })
+
+        return results
+
 class MaritimeAviationScanner:
     """Scanner for maritime and aviation frequencies with voice isolation"""
     
@@ -144,13 +261,31 @@ class MaritimeAviationScanner:
         self.sdr = SDRPlayCapture()
         self.processor = None  # Will initialize if API key available
         
-        # Initialize ElevenLabs processor if API key available
-        try:
-            self.processor = ElevenLabsRFProcessor()
-            print("✅ ElevenLabs processor initialized")
-        except ValueError:
-            print("⚠️  No ElevenLabs API key - preprocessing only")
-            self.preprocessor = AudioPreprocessor()
+        # Initialize audio processing with fallback hierarchy
+        self.processor = None
+        self.preprocessor = None
+
+        # Try ElevenLabs processor first (if available and API key provided)
+        if ElevenLabsRFProcessor:
+            try:
+                self.processor = ElevenLabsRFProcessor()
+                print("✅ ElevenLabs processor initialized")
+            except ValueError:
+                print("⚠️  No ElevenLabs API key - trying local preprocessing")
+            except Exception as e:
+                print(f"⚠️  ElevenLabs processor failed: {e}")
+
+        # Fallback to AudioPreprocessor if ElevenLabs not available
+        if not self.processor and AudioPreprocessor:
+            try:
+                self.preprocessor = AudioPreprocessor()
+                print("✅ Local audio preprocessor initialized")
+            except Exception as e:
+                print(f"⚠️  Audio preprocessor failed: {e}")
+
+        # Final fallback - no processing
+        if not self.processor and not self.preprocessor:
+            print("⚠️  No audio processing available - using raw captures")
         
         # Key frequencies for maritime and aviation
         self.frequencies = {
@@ -209,16 +344,24 @@ class MaritimeAviationScanner:
                     print("   Playing PROCESSED (voice isolated)...")
                     subprocess.run(['python3', 'play_audio.py', str(processed_file)])
                     
+            elif self.preprocessor:
+                # Local preprocessing only
+                print("🔧 Processing through local audio preprocessor...")
+                processed_file = self.preprocessor.process_file(Path(rf_file))
+                results['processed_file'] = str(processed_file)
+                print(f"✅ Local preprocessing complete: {processed_file}")
+
+                # Play processed version
+                subprocess.run(['python3', 'play_audio.py', str(processed_file)])
+
             else:
-                # Preprocessing only
-                print("🔧 Processing through audio preprocessor only...")
-                processed_file = self.preprocessor.process_file(rf_file)
-                results['processed_file'] = processed_file
-                print(f"✅ Preprocessing complete: {processed_file}")
+                # No processing available
+                print("⚠️  No audio processing available - using raw capture")
+                results['processed_file'] = rf_file
+                subprocess.run(['python3', 'play_audio.py', str(rf_file)])
                 
         except Exception as e:
             print(f"❌ Processing failed: {e}")
-        
         return results
     
     def maritime_scan(self, duration_per_freq=20):
@@ -281,6 +424,16 @@ class MaritimeAviationScanner:
         
         return results
 
+# Backward compatibility alias for older API modules
+class MaritimeAviationCapture(MaritimeAviationScanner):
+    """Alias to maintain compatibility with legacy imports.
+
+    Older code references `MaritimeAviationCapture`; the implementation is now
+    provided by `MaritimeAviationScanner`. This subclass preserves the expected
+    name without changing behavior.
+    """
+    pass
+
 def main():
     """Main demo interface"""
     scanner = MaritimeAviationScanner()
@@ -294,7 +447,7 @@ def main():
         print("\n❌ SDRplay not detected. Please:")
         print("   1. Connect SDRplay RSPdx/RSPduo via USB")
         print("   2. Verify SoapySDR installation: brew install soapysdr")
-        print("   3. Install SDRplay module: brew install soapysdrplay")
+        print("   3. Install SDRplay module: brew install soapysdrplay3")
         return False
     
     print(f"\n🎯 Select scan type:")

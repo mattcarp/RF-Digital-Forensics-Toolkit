@@ -13,16 +13,35 @@ def test_sdrplay_capture():
     print("🎯 Simple SDRplay Live RF Test")
     print("=" * 50)
     
-    # Check if SoapySDR sees the device
+    # Check if SoapySDR sees the device with targeted filtering
     try:
-        result = subprocess.run(['SoapySDRUtil', '--find'], 
+        result = subprocess.run(['SoapySDRUtil', '--find=driver=sdrplay'],
                               capture_output=True, text=True, timeout=10)
-        if 'sdrplay' in result.stdout:
+
+        # Check for SDRplay detection with case-insensitive matching
+        stdout_lower = result.stdout.lower()
+        sdrplay_found = ('sdrplay' in stdout_lower) or ('driver = sdrplay' in result.stdout)
+
+        if sdrplay_found:
             print("✅ SDRplay detected by SoapySDR")
+            print(f"Device info: {result.stdout.strip()}")
         else:
             print("❌ SDRplay not detected")
             print("SoapySDR output:", result.stdout)
+
+            # Surface stderr if command failed
+            if result.stderr:
+                print("SoapySDR errors:", result.stderr)
+
             return False
+
+    except subprocess.TimeoutExpired:
+        print("❌ SoapySDR command timed out")
+        return False
+    except FileNotFoundError:
+        print("❌ SoapySDRUtil not found - install SoapySDR first")
+        print("Run: brew install soapysdr soapysdrplay3")
+        return False
     except Exception as e:
         print(f"❌ SoapySDR test failed: {e}")
         return False

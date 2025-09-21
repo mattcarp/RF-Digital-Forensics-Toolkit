@@ -1,13 +1,18 @@
 # Kenneth - RF Forensics Configuration for Malta
 # OpenWebRX+ Configuration
-# Mission: Catching Bad Guys | Saving Lives
+# Mission: Catching Bad Actors | Helping Those in Distress
+
+from kenneth_waterfall_colors import KENNETH_EMERGENCY
 
 receivers = {
     "Kenneth_Malta_HackRF": {
         "type": "hackrf",
         "ppm": 0,
-        "device": "0",  # First HackRF device
-        "services": ["ais", "packet", "pocsag"],
+        "device": "driver=hackrf,serial=0000000000000000457863c82e2a5353",  # Specific HackRF serial
+        "rf_gain": 20,  # HackRF RF gain (0-40)
+        "if_gain": 20,  # HackRF IF gain (0-40)
+        "bb_gain": 20,  # HackRF baseband gain (0-62)
+        "services": ["ais", "pocsag", "dsc"],  # Aligned with OpenWebRX+ supported modules
         "profiles": {
             "Marine_Emergency": {
                 "name": "Marine VHF Emergency",
@@ -36,10 +41,12 @@ receivers = {
             "Wide_Scan": {
                 "name": "Wide Band Scan",
                 "center_freq": 145000000,
-                "samp_rate": 20000000,  # Max for HackRF
+                "samp_rate": 10000000,  # Practical default (10MHz) for stable operation
                 "start_freq": 145000000,
                 "start_mod": "usb",
                 "waterfall_auto_level_margin": 10
+                # Note: Maximum HackRF rate is 20MHz but may cause USB bandwidth issues
+                # Use --max-rate flag in launcher for 20MHz when specifically needed
             }
         }
     }
@@ -56,8 +63,22 @@ general_settings = {
     "photo_description": "RF Digital Forensics Platform"
 }
 
-# Waterfall settings
-waterfall_scheme = "GoogleTurboWaterfall"  # Good visibility for signals
+# Recording settings for forensic evidence capture
+recording_enabled = True
+recording_dir = "/Users/matt/Documents/projects/RF-Digital-Forensics-Toolkit/captures"
+recording_format = "cf32"  # Complex float32 for IQ data
+recording_metadata = True  # Include timestamp and frequency metadata
+recording_compression = "gzip"  # Compress recordings to save space
+
+# Advanced recording settings
+recording_auto_level = True  # Automatic gain control for recordings
+recording_quality = "high"  # High quality for forensic evidence
+recording_max_file_size = "100M"  # Split large recordings
+recording_retention_days = 30  # Keep recordings for 30 days
+recording_naming_scheme = "kenneth_%Y%m%d_%H%M%S_%freq"  # Timestamp + frequency
+
+# Waterfall settings with Kenneth mission-aware colors
+waterfall_scheme = KENNETH_EMERGENCY  # Kenneth emergency detection colors
 waterfall_min_level = -120
 waterfall_max_level = -20
 waterfall_auto_level_default_mode = "continuous"

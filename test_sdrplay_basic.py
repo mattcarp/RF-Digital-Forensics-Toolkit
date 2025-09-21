@@ -7,6 +7,30 @@ Tests if your SDRplay device is properly connected and recognized
 import subprocess
 import sys
 import os
+import glob
+
+def find_sdrplay_service_path():
+    """Find the correct path to sdrplay_apiService"""
+    # Check common paths in order of preference
+    potential_paths = [
+        # Library paths (newer installations)
+        "/Library/SDRplayAPI/*/bin/sdrplay_apiService",
+        # Legacy paths
+        "/usr/local/bin/sdrplay_apiService"
+    ]
+
+    for path_pattern in potential_paths:
+        if '*' in path_pattern:
+            # Handle wildcard paths
+            matches = glob.glob(path_pattern)
+            if matches:
+                return matches[0]  # Return first match
+        else:
+            # Direct path check
+            if os.path.exists(path_pattern):
+                return path_pattern
+
+    return None
 
 def test_sdrplay_connection():
     print("🔍 Testing SDRplay Connection...")
@@ -20,7 +44,12 @@ def test_sdrplay_connection():
             print("✅ SDRplay API Service is running (PID: {})".format(result.stdout.strip()))
         else:
             print("❌ SDRplay API Service is NOT running")
-            print("   Try: sudo /Library/SDRplayAPI/3.15.1/bin/sdrplay_apiService &")
+            service_path = find_sdrplay_service_path()
+            if service_path:
+                print(f"   Try: sudo {service_path} &")
+            else:
+                print("   Try: sudo /Library/SDRplayAPI/*/bin/sdrplay_apiService &")
+                print("        or /usr/local/bin/sdrplay_apiService &")
             return False
     except Exception as e:
         print(f"❌ Error checking API service: {e}")

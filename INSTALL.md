@@ -1,6 +1,6 @@
 # RF Digital Forensics Toolkit - Installation Guide
 
-Complete setup guide for Mac Mini and other macOS systems.
+Complete setup guide for Mac Mini and other macOS systems with modular installation options.
 
 ## 1. Clone the Repository
 ```bash
@@ -10,23 +10,70 @@ cd RF-Digital-Forensics-Toolkit
 
 ## 2. Install Dependencies
 
-### Python Dependencies
-```bash
-# Install Python packages
-pip3 install -r requirements.txt
-```
+### System Package Prerequisites
 
-### Hardware Dependencies (macOS)
+#### macOS (Homebrew)
 ```bash
 # Install Homebrew if not already installed
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# Install HackRF tools
-brew install hackrf
+# Install SDR hardware support and signal processing tools
+brew install hackrf soapysdr soapysdrplay3 csdr gnuradio sox
+```
 
-# Install additional RF tools
-brew install gnuradio
-brew install sox  # For audio processing
+#### Ubuntu/Debian
+```bash
+# Install SDR hardware support and signal processing tools
+sudo apt-get update
+sudo apt-get install hackrf libhackrf-dev soapysdr-tools libsoapysdr-dev soapysdr-module-rtlsdr csdr gnuradio sox
+```
+
+### Python Dependencies - Installation Options
+
+#### Option A: Full Installation (Recommended)
+Install all dependencies for complete functionality:
+```bash
+pip3 install -r requirements.txt
+```
+
+#### Option B: Modular Installation
+Choose specific component sets based on your needs:
+
+**Core Only** (Essential packages for basic functionality):
+```bash
+pip3 install -r requirements-core.txt
+```
+
+**Core + Machine Learning** (Core + AI/ML signal analysis):
+```bash
+pip3 install -r requirements-core.txt -r requirements-ml.txt
+```
+
+**Core + Hardware** (Core + SDR hardware support):
+```bash
+pip3 install -r requirements-core.txt -r requirements-hw.txt
+```
+
+**Core + Development Tools** (Core + testing and code quality):
+```bash
+pip3 install -r requirements-core.txt -r requirements-dev.txt
+```
+
+#### Option C: Common Combinations
+
+**RF Analysis Setup** (Core + Hardware + ML):
+```bash
+pip3 install -r requirements-core.txt -r requirements-hw.txt -r requirements-ml.txt
+```
+
+**Development Setup** (Core + Hardware + Development):
+```bash
+pip3 install -r requirements-core.txt -r requirements-hw.txt -r requirements-dev.txt
+```
+
+**Research Setup** (Core + ML + Development):
+```bash
+pip3 install -r requirements-core.txt -r requirements-ml.txt -r requirements-dev.txt
 ```
 
 ## 3. Frontend Setup (Kenneth WebSDR)

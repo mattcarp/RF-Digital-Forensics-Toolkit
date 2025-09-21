@@ -16,7 +16,7 @@ from fastapi import (
     UploadFile,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator, ConfigDict
 from typing import Optional, List, Dict, Any
 from enum import Enum
 import asyncio
@@ -167,25 +167,15 @@ class CaptureRequest(BaseModel):
         default=False, description="Enable antenna power (bias-tee)"
     )
 
-    @validator("frequency")
-    def validate_frequency(cls, v):
+    @field_validator("frequency")
+    def validate_frequency(cls, v: float) -> float:
         if v < 1e6 or v > 6e9:
             raise ValueError(
                 f"Frequency {v/1e6:.1f} MHz outside HackRF range (1-6000 MHz)"
             )
         return v
 
-    class Config:
-        schema_extra = {
-            "example": {
-                "frequency": 103.7e6,
-                "sample_rate": 2e6,
-                "duration": 5.0,
-                "gain": 30,
-                "amp_enable": True,
-                "antenna_power": False,
-            }
-        }
+    model_config = ConfigDict(json_schema_extra={"example": {"frequency": 103.7e6, "sample_rate": 2e6, "duration": 5.0, "gain": 30, "amp_enable": True, "antenna_power": False}})
 
 
 class SpectrumScanRequest(BaseModel):
@@ -196,9 +186,9 @@ class SpectrumScanRequest(BaseModel):
     bin_width: float = Field(default=1e6, ge=1e5, le=10e6, description="FFT bin width")
     sweeps: int = Field(default=1, ge=1, le=100, description="Number of sweeps")
 
-    @validator("stop_freq")
-    def validate_range(cls, v, values):
-        if "start_freq" in values and v <= values["start_freq"]:
+    @field_validator("stop_freq")
+    def validate_range(cls, v: float, info) -> float:
+        if "start_freq" in info.data and v <= info.data["start_freq"]:
             raise ValueError("Stop frequency must be greater than start frequency")
         return v
 
@@ -710,14 +700,56 @@ class SDRTuneRequest(BaseModel):
     antenna: Optional[str] = Field(None, description="Antenna selection: A, B, or C")
 
 class SDRStatus(BaseModel):
-    """Current SDR configuration status"""
+    """Current SDR configuration status (enhanced for SDRplay enumeration)"""
     frequency: float
     gain: int
     sample_rate: int
     bandwidth: int
-    device: str
-    connected: bool
-    antenna: str
+    device: str = "Unknown"
+    connected: bool = False
+    hardware_connected: bool = False  # Added for frontend compatibility
+    antenna: str = "A"
+    device_model: Optional[str] = None
+    serial: Optional[str] = None
+    driver: Optional[str] = None
+    detected_devices: Optional[List[Dict[str, Any]]] = None
+
+
+def enumerate_sdr_devices():
+    """Enumerate SDR devices via SoapySDR (if available).
+
+    Returns:
+        devices: list of raw device info dicts
+        summary: aggregate counts (total / sdrplay / rspdx)
+        errors: list of error/note strings (empty if none)
+    """
+    devices: List[Dict[str, Any]] = []
+    errors: List[str] = []
+    sdrplay_count = 0
+    rspdx_count = 0
+    try:
+        import SoapySDR  # type: ignore
+        try:
+            devs = SoapySDR.Device.enumerate()
+            for d in devs:
+                info = {k: v for k, v in d.items()}
+                hw = (info.get('hardware', '') + info.get('label', '')).lower()
+                if 'sdrplay' in hw:
+                    sdrplay_count += 1
+                if 'rspdx' in hw:
+                    rspdx_count += 1
+                devices.append(info)
+        except Exception as e:  # Broad to capture Soapy internal errors
+            errors.append(f"enumeration_failure: {e}")
+    except ImportError:
+        errors.append("SoapySDR not installed")
+
+    summary = {
+        "total": len(devices),
+        "sdrplay": sdrplay_count,
+        "rspdx": rspdx_count
+    }
+    return devices, summary, errors
 
 @app.post("/sdr/tune", tags=["control"], response_model=Dict[str, Any])
 async def tune_sdr(request: SDRTuneRequest):
@@ -778,16 +810,53 @@ async def tune_sdr(request: SDRTuneRequest):
 
 @app.get("/sdr/status", tags=["control"], response_model=SDRStatus)
 async def get_sdr_status():
-    """Get current SDR configuration and status"""
-    # In production, this would query actual SDRplay device
+    """Get current SDR configuration and status with best-effort hardware detection.
+
+    Attempts to enumerate SDR hardware using SoapySDR if installed. Falls back
+    to static defaults if enumeration not possible. Provides a `hardware_connected`
+    field for the frontend plus a list of detected devices for diagnostics.
+    """
+    detected_devices, summary, errors = enumerate_sdr_devices()
+    device_model = None
+    serial = None
+    driver = None
+    hardware_connected = False
+    sdr_name = "Unknown"
+
+    # Heuristic selection of primary device (prefer SDRplay/RSPdx)
+    for info in detected_devices:
+        hw = (str(info.get('hardware', '')) + str(info.get('label', ''))).lower()
+        if 'rspdx' in hw or 'sdrplay' in hw:
+            hardware_connected = True
+            device_model = info.get('hardware') or info.get('label')
+            serial = info.get('serial') or info.get('serialNumber')
+            driver = info.get('driver')
+            sdr_name = device_model or 'SDRplay RSPdx'
+            break
+
+    if not hardware_connected and detected_devices:
+        first = detected_devices[0]
+        sdr_name = first.get('hardware', first.get('label', 'SDR Device'))
+        driver = first.get('driver')
+        hardware_connected = True
+
+    # Attach any enumeration errors as synthetic device entries for transparency
+    if errors and not detected_devices:
+        detected_devices = [{"enumeration_errors": errors}]
+
     return SDRStatus(
-        frequency=156.8e6,  # Marine CH16 default
+        frequency=156.8e6,
         gain=32,
         sample_rate=2000000,
         bandwidth=200000,
-        device="SDRplay RSPdx",
-        connected=True,
-        antenna="A"  # Default antenna
+        device=sdr_name,
+        connected=hardware_connected,
+        hardware_connected=hardware_connected,
+        antenna="A",
+        device_model=device_model,
+        serial=serial,
+        driver=driver,
+        detected_devices=detected_devices or None
     )
 
 @app.get("/sdr/antennas", tags=["control"])
@@ -854,6 +923,21 @@ async def get_malta_presets():
             {"name": "Calypso Radio", "freq": 91.0e6, "mode": "WFM", "priority": "low"},
             {"name": "Radio Malta", "freq": 89.7e6, "mode": "WFM", "priority": "low"}
         ]
+    }
+
+@app.get("/sdr/devices", tags=["control"])
+async def list_sdr_devices():
+    """Enumerate SDR devices and provide diagnostic summary.
+
+    Useful for frontend diagnostics so the user can transparently see what
+    SoapySDR reports without overloading the status endpoint.
+    """
+    devices, summary, errors = enumerate_sdr_devices()
+    return {
+        "devices": devices,
+        "summary": summary,
+        "errors": errors or None,
+        "timestamp": datetime.now().isoformat()
     }
 
 @app.get("/", include_in_schema=False)

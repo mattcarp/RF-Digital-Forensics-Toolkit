@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -13,15 +13,17 @@ import { Input } from '@/components/ui/input';
 import FrequencyControl from '@/components/FrequencyControl';
 import SpectrumVisualizer from '@/components/SpectrumVisualizer';
 import WaterfallDisplay from '@/components/WaterfallDisplay';
+import EmergencyAlertPanel from '@/components/EmergencyAlertPanel';
+import MaritimeFrequencyPresets from '@/components/MaritimeFrequencyPresets';
+import { useMaritimeMonitoring } from '@/hooks/useMaritimeMonitoring';
 import {
   Activity, Radio, Settings, Volume2,
-  Play, Square, MoreVertical, Cpu,
-  Shield, Mic, Headphones, Speaker,
-  Filter, BarChart3, Zap
+  Play, Square, MoreVertical, Cpu
 } from 'lucide-react'
 
 export default function Home() {
   const [status, setStatus] = useState('Checking...');
+  const [deviceInfo, setDeviceInfo] = useState<{model?: string; serial?: string; driver?: string; hardware_connected?: boolean; device?: string}>({});
   const [rfGain, setRfGain] = useState([32.8]);
   const [frequency, setFrequency] = useState(156.8); // Marine CH16 default
   const [selectedChannel, setSelectedChannel] = useState('marine-ch16');
@@ -57,38 +59,45 @@ export default function Home() {
     { label: 'FREQUENCY ERROR', value: '+25', unit: 'Hz', trend: null },
   ];
 
-  // API functions for SDR control
-  const tuneSDR = async (newFreq: number, newGain?: number, newAntenna?: string) => {
+  // API function for SDR control (memoized)
+  const tuneSDR = useCallback(async (newFreq: number, newGain?: number, newAntenna?: string) => {
     try {
       const response = await fetch('http://localhost:8000/sdr/tune', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          frequency: newFreq * 1e6, // Convert MHz to Hz
+          frequency: newFreq * 1e6,
           gain: newGain || rfGain[0],
           antenna: newAntenna || antenna
         })
       });
-
       if (response.ok) {
-        const result = await response.json();
-        console.log('SDR tuned:', result);
         setStatus('Connected');
       } else {
-        console.error('Tune failed:', response.statusText);
         setStatus('Error');
       }
-    } catch (error) {
-      console.error('API error:', error);
+    } catch {
       setStatus('Disconnected');
     }
-  };
+  }, [rfGain, antenna]);
 
-  // Handle frequency changes
-  const handleFrequencyChange = (newFreq: number) => {
+  // Maritime monitoring integration
+  const {
+    channel16Monitoring,
+    lastAudioLevel,
+    activeEvent,
+    eventHistory,
+    monitoringStatus,
+    dscActivity,
+    activityMap,
+  acknowledgeEvent,
+  } = useMaritimeMonitoring({ simulate: true });
+
+  // Handle frequency changes (centralize SDR tuning)
+  const handleFrequencyChange = useCallback((newFreq: number) => {
     setFrequency(newFreq);
     tuneSDR(newFreq);
-  };
+  }, [tuneSDR]);
 
   // Handle gain changes
   const handleGainChange = (newGain: number[]) => {
@@ -105,13 +114,16 @@ export default function Home() {
   // Check initial connection status
   const checkConnection = async () => {
     try {
-      const response = await fetch('http://localhost:8000/sdr/status', {
-        method: 'GET',
-        timeout: 5000
-      } as any);
-
+      const response = await fetch('http://localhost:8000/sdr/status');
       if (response.ok) {
         const result = await response.json();
+        setDeviceInfo({
+          model: result.device_model || result.device,
+            serial: result.serial,
+            driver: result.driver,
+            hardware_connected: result.hardware_connected,
+            device: result.device
+        });
         if (result.hardware_connected) {
           setStatus('Connected');
         } else {
@@ -120,7 +132,7 @@ export default function Home() {
       } else {
         setStatus('API Error');
       }
-    } catch (error) {
+    } catch {
       setStatus('Disconnected');
     }
   };
@@ -133,17 +145,56 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
+  // Keyboard shortcuts for emergency quick tuning
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'F1') { e.preventDefault(); handleFrequencyChange(156.8); }
+      if (e.key === 'F2') { e.preventDefault(); handleFrequencyChange(156.525); }
+      if (e.key === 'F3') { e.preventDefault(); handleFrequencyChange(156.3); }
+      if (e.key === 'F4') { e.preventDefault(); handleFrequencyChange(156.7); }
+      if (e.key === 'F5') { e.preventDefault(); handleFrequencyChange(161.975); }
+      if (e.key === 'F6') { e.preventDefault(); handleFrequencyChange(162.025); }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [handleFrequencyChange]);
+
+  // When an emergency event requests tuning
+  useEffect(() => {
+    if (activeEvent) {
+      // Auto tune only for high priority mayday/pan-pan if not already near the frequency
+      if ((activeEvent.type === 'MAYDAY' || activeEvent.type === 'PAN-PAN') && Math.abs(frequency - activeEvent.frequencyMHz) > 0.002) {
+        handleFrequencyChange(activeEvent.frequencyMHz);
+      }
+    }
+  }, [activeEvent, frequency, handleFrequencyChange]);
+
 
   return (
     <div className="min-h-screen bg-slate-950">
       {/* Header */}
       <header className="border-b border-slate-800 bg-slate-900/50 backdrop-blur">
         <div className="flex items-center justify-between px-4 h-14">
-          <div className="flex items-center gap-3">
-            <h1 className="text-xl font-bold text-white">Kenneth SDR</h1>
-            <Badge variant="outline" className="text-xs">
-              OpenWebRX+ v2.1
-            </Badge>
+          <div className="flex items-center gap-3 min-w-0">
+            <h1 className="text-xl font-bold text-white whitespace-nowrap">Kenneth SDR</h1>
+            <div className="flex items-center gap-2 flex-wrap">
+              <Badge variant="outline" className="text-xs">OpenWebRX+ v2.1</Badge>
+              {deviceInfo.model && (
+                <Badge variant="outline" className="text-[10px] font-mono">
+                  {deviceInfo.model}
+                </Badge>
+              )}
+              {deviceInfo.serial && (
+                <Badge variant="outline" className="text-[10px] font-mono">
+                  SN:{deviceInfo.serial}
+                </Badge>
+              )}
+              {deviceInfo.driver && (
+                <Badge variant="outline" className="text-[10px] font-mono">
+                  {deviceInfo.driver}
+                </Badge>
+              )}
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <Badge className={
@@ -175,7 +226,7 @@ export default function Home() {
 
       <div className="flex h-[calc(100vh-3.5rem)]">
         {/* Left Sidebar */}
-        <div className="w-72 border-r border-slate-800 bg-slate-900/30 p-4 space-y-4 overflow-y-auto">
+  <div className="w-72 border-r border-slate-800 bg-slate-900/30 p-4 space-y-4 overflow-y-auto">
           
           {/* Channel Manager */}
           <Card className="bg-slate-900/50 border-slate-800">
@@ -278,6 +329,13 @@ export default function Home() {
             step={0.01}
           />
 
+          {/* Malta Maritime Presets (new) */}
+          <MaritimeFrequencyPresets
+            currentFrequency={frequency}
+            onTune={handleFrequencyChange}
+            activityMap={activityMap}
+          />
+
           {/* Decoders */}
           <Card className="bg-slate-900/50 border-slate-800">
             <CardHeader className="pb-3">
@@ -308,7 +366,7 @@ export default function Home() {
         <div className="flex-1 flex flex-col">
           {/* Top Controls */}
           <div className="border-b border-slate-800 bg-slate-900/30 p-4">
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-4 gap-4">
               {/* Active Demodulators */}
               <Card className="bg-slate-900/50 border-slate-800">
                 <CardHeader className="pb-3">
@@ -392,6 +450,18 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Maritime Emergency Alert Panel */}
+              <EmergencyAlertPanel
+                channel16Monitoring={channel16Monitoring}
+                lastAudioLevel={lastAudioLevel}
+                activeEvent={activeEvent}
+                eventHistory={eventHistory}
+                onAcknowledge={acknowledgeEvent}
+                onTune={handleFrequencyChange}
+                monitoringStatus={monitoringStatus}
+                dscActivity={dscActivity}
+              />
             </div>
           </div>
 

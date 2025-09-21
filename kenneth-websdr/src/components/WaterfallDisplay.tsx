@@ -44,16 +44,33 @@ export default function WaterfallDisplay({
     }
   };
 
-  // Generate realistic spectrum line for waterfall
+  // Generate realistic spectrum line for waterfall with Malta maritime enhancements
   const generateSpectrumLine = (centerFreq: number): number[] => {
     const bins = width;
     const freqSpan = sampleRate; // MHz
     const startFreq = centerFreq - freqSpan / 2;
     const spectrumLine: number[] = new Array(bins).fill(-115); // Noise floor
 
+    // Diurnal variation: slightly better propagation / lower noise at night
+    const hours = new Date().getHours();
+    const nightFactor = (hours >= 20 || hours < 6) ? 1.5 : 1.0;
+
+    // Simulated weather effect (randomized per minute) influencing noise and signal strength
+    const weatherSeed = Math.floor(Date.now() / 60000); // changes each minute
+    const weatherTypeIndex = weatherSeed % 5; // 5 pseudo states
+    // Map to conditions
+    const weatherProfiles = [
+      { name: 'Calm', noiseDelta: 0, signalBoost: 0 },
+      { name: 'Windy', noiseDelta: 2, signalBoost: -2 },
+      { name: 'Haze', noiseDelta: 1, signalBoost: 1 },
+      { name: 'Storm', noiseDelta: 4, signalBoost: 3 },
+      { name: 'Clear', noiseDelta: -2, signalBoost: 2 }
+    ];
+    const weather = weatherProfiles[weatherTypeIndex];
+
     // Add noise variations
     for (let i = 0; i < bins; i++) {
-      spectrumLine[i] += (Math.random() - 0.5) * 8; // ±4dB noise
+      spectrumLine[i] += (Math.random() - 0.5) * 8 + weather.noiseDelta; // ±4dB noise + weather
     }
 
     // Malta FM stations (if in range)
@@ -84,29 +101,59 @@ export default function WaterfallDisplay({
       });
     }
 
-    // Marine VHF signals
-    if (centerFreq >= 156 && centerFreq <= 162) {
+    // Marine VHF signals with Malta-specific modeling
+    if (centerFreq >= 156 && centerFreq <= 163) {
+      // Core monitored channels
       const marineChannels = [
-        { freq: 156.8, strength: -65, active: Math.random() > 0.7 }, // CH16 sometimes active
-        { freq: 156.525, strength: -72, active: Math.random() > 0.95 }, // DSC rarely active
+        { freq: 156.8, base: -70, activity: 0.55, bandwidth: 0.025 },   // CH16 Distress
+        { freq: 156.525, base: -80, activity: 0.08, bandwidth: 0.01 },  // DSC CH70 narrow bursts
+        { freq: 156.3, base: -78, activity: 0.18, bandwidth: 0.025 },   // SAR / Working
+        { freq: 156.7, base: -76, activity: 0.22, bandwidth: 0.025 },   // Coast Guard
+        { freq: 156.75, base: -74, activity: 0.25, bandwidth: 0.025 },  // Grand Harbour VTS
+        { freq: 156.85, base: -79, activity: 0.15, bandwidth: 0.025 },  // Ferry Ops
+        { freq: 161.975, base: -82, activity: 0.4, bandwidth: 0.010 },  // AIS 1 (digital bursts)
+        { freq: 162.025, base: -82, activity: 0.4, bandwidth: 0.010 }   // AIS 2
       ];
 
-      marineChannels.forEach(channel => {
-        if (!channel.active) return;
-
-        const freqBin = Math.round(((channel.freq - startFreq) / freqSpan) * bins);
-        if (freqBin >= 0 && freqBin < bins) {
-          const bandwidthBins = Math.round((0.025 / freqSpan) * bins); // 25kHz
-          const strength = channel.strength + (Math.random() - 0.5) * 10;
+      marineChannels.forEach(ch => {
+        // Activity influenced by day/night (slightly more traffic daytime except DSC/AIS constant)
+        const diurnalFactor = (hours >= 7 && hours <= 19) ? 1.0 : 0.8;
+        const effectiveActivity = ch.activity * diurnalFactor * (ch.freq === 156.8 ? 1.2 : 1.0);
+        if (Math.random() < effectiveActivity) {
+          const freqBin = Math.round(((ch.freq - startFreq) / freqSpan) * bins);
+          const bandwidthBins = Math.max(2, Math.round((ch.bandwidth / freqSpan) * bins));
+          const peakStrength = (ch.base + weather.signalBoost + (Math.random() * 6 - 3)) / (1/nightFactor);
 
           for (let i = -bandwidthBins/2; i <= bandwidthBins/2; i++) {
             const bin = freqBin + i;
             if (bin >= 0 && bin < bins) {
-              spectrumLine[bin] = Math.max(spectrumLine[bin], strength);
+              const distance = Math.abs(i) / (bandwidthBins/2);
+              const shaping = ch.bandwidth < 0.015 ? Math.pow(distance, 2.2) * 20 : Math.pow(distance, 1.4) * 30;
+              const level = peakStrength - shaping;
+              spectrumLine[bin] = Math.max(spectrumLine[bin], level);
+            }
+          }
+
+          // Add DSC/AIS burst spikes (short, strong narrow lines)
+          if (ch.freq === 156.525 || ch.freq === 161.975 || ch.freq === 162.025) {
+            if (Math.random() > 0.7) {
+              const spikeOffset = Math.round(Math.random() * 2 - 1);
+              const spikeBin = freqBin + spikeOffset;
+              if (spikeBin >= 0 && spikeBin < bins) {
+                spectrumLine[spikeBin] = Math.max(spectrumLine[spikeBin], peakStrength + 8);
+              }
             }
           }
         }
       });
+
+      // Rare emergency flares: sudden strong Channel 16 or SAR spikes (visual highlight)
+      if (Math.random() > 0.995) {
+        const ch16Bin = Math.round(((156.8 - startFreq) / freqSpan) * bins);
+        if (ch16Bin >= 0 && ch16Bin < bins) {
+          spectrumLine[ch16Bin] = -40 + (Math.random() * 5 - 2.5); // Very strong
+        }
+      }
     }
 
     // Aviation band
@@ -128,13 +175,13 @@ export default function WaterfallDisplay({
       }
     }
 
-    // Add occasional weak digital signals
-    if (Math.random() > 0.9) {
+    // Add occasional weak digital or beacon signals (EPIRB test, etc.)
+    if (Math.random() > 0.93) {
       const digitalFreq = startFreq + Math.random() * freqSpan;
       const freqBin = Math.round(((digitalFreq - startFreq) / freqSpan) * bins);
       if (freqBin >= 0 && freqBin < bins) {
-        const strength = -90 + Math.random() * 15;
-        const bandwidthBins = 3; // Narrow digital signal
+        const strength = -95 + Math.random() * 20;
+        const bandwidthBins = 2 + Math.round(Math.random() * 2); // Very narrow
 
         for (let i = -bandwidthBins; i <= bandwidthBins; i++) {
           const bin = freqBin + i;
@@ -189,9 +236,9 @@ export default function WaterfallDisplay({
       ctx.putImageData(lineData, 0, index);
     });
 
-    // Draw frequency markers at bottom
-    ctx.fillStyle = '#64748b';
-    ctx.font = '10px monospace';
+  // Draw frequency markers at bottom
+  ctx.fillStyle = '#64748b';
+  ctx.font = '10px monospace';
 
     const freqSpan = sampleRate;
     const startFreq = frequency - freqSpan / 2;
@@ -202,6 +249,29 @@ export default function WaterfallDisplay({
       const freq = startFreq + (i / freqMarkers) * freqSpan;
       ctx.fillText(`${freq.toFixed(1)}`, x - 15, height - 2);
     }
+
+    // Highlight Channel 16 & DSC if visible
+    const highlightFreqs: { freq: number; color: string; label: string }[] = [
+      { freq: 156.8, color: '#ef4444', label: 'CH16' },
+      { freq: 156.525, color: '#3b82f6', label: 'CH70' },
+      { freq: 161.975, color: '#8b5cf6', label: 'AIS1' },
+      { freq: 162.025, color: '#8b5cf6', label: 'AIS2' }
+    ];
+
+    highlightFreqs.forEach(hf => {
+      if (hf.freq >= startFreq && hf.freq <= startFreq + freqSpan) {
+        const x = ((hf.freq - startFreq) / freqSpan) * width;
+        ctx.strokeStyle = hf.color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+        ctx.fillStyle = hf.color;
+        ctx.font = '9px monospace';
+        ctx.fillText(hf.label, x + 2, 10);
+      }
+    });
 
     // Draw time markers on right side
     const timeMarkers = [0, 30, 60, 90]; // seconds
