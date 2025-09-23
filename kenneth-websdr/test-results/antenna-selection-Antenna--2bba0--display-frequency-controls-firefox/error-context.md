@@ -1,219 +1,477 @@
 # Page snapshot
 
 ```yaml
-- generic [ref=e2]:
-  - banner [ref=e3]:
-    - generic [ref=e4]:
-      - generic [ref=e5]:
-        - heading "Kenneth SDR" [level=1] [ref=e6]
-        - generic [ref=e7]: OpenWebRX+ v2.1
-      - generic [ref=e8]:
-        - generic [ref=e9]: Connected
-        - button [ref=e10]:
-          - img [ref=e11]
-  - generic [ref=e14]:
-    - generic [ref=e15]:
-      - generic [ref=e16]:
-        - heading "Channel Manager" [level=3] [ref=e18]:
-          - img [ref=e19]
-          - text: Channel Manager
-        - generic [ref=e26]:
-          - tablist [ref=e27]:
-            - tab "Bookmarks" [selected] [ref=e28]
-            - tab "Tags" [ref=e29]
-            - tab "History" [ref=e30]
-          - tabpanel "Bookmarks" [ref=e31]:
-            - generic [ref=e32] [cursor=pointer]:
-              - generic [ref=e33] [cursor=pointer]:
-                - generic [ref=e34] [cursor=pointer]: Marine CH16
-                - generic [ref=e35] [cursor=pointer]: 156.36 MHz
-              - generic [ref=e36] [cursor=pointer]: VHF
-            - generic [ref=e37] [cursor=pointer]:
-              - generic [ref=e38] [cursor=pointer]:
-                - generic [ref=e39] [cursor=pointer]: Aviation Guard
-                - generic [ref=e40] [cursor=pointer]: 121.50 MHz
-              - generic [ref=e41] [cursor=pointer]: Emergency
-            - generic [ref=e42] [cursor=pointer]:
-              - generic [ref=e43] [cursor=pointer]:
-                - generic [ref=e44] [cursor=pointer]: Local Repeater
-                - generic [ref=e45] [cursor=pointer]: 145.290 MHz
-              - generic [ref=e46] [cursor=pointer]: NFM
-            - generic [ref=e47] [cursor=pointer]:
-              - generic [ref=e48] [cursor=pointer]:
-                - generic [ref=e49] [cursor=pointer]: NOAA Weather
-                - generic [ref=e50] [cursor=pointer]: 162.550 MHz
-              - generic [ref=e51] [cursor=pointer]: WX
-            - generic [ref=e52] [cursor=pointer]:
-              - generic [ref=e53] [cursor=pointer]:
-                - generic [ref=e54] [cursor=pointer]: DMR TG 1
-                - generic [ref=e55] [cursor=pointer]: 450.125 MHz
-              - generic [ref=e56] [cursor=pointer]: DMR
-      - generic [ref=e57]:
-        - heading "I/O & Gain" [level=3] [ref=e59]:
-          - img [ref=e60]
-          - text: I/O & Gain
-        - generic [ref=e64]:
-          - generic [ref=e65]:
-            - generic [ref=e66]: Input Device
-            - combobox [ref=e67]:
-              - img [ref=e68]
-            - combobox [ref=e70]
-          - generic [ref=e72]:
-            - generic [ref=e73]: RF Gain
-            - generic [ref=e74]: 32.8 dB
-          - generic [ref=e75]:
-            - generic [ref=e76]: AGC
-            - switch "AGC" [ref=e77] [cursor=pointer]
-            - checkbox
-      - generic [ref=e78]:
-        - heading "Frequency Control" [level=3] [ref=e80]:
-          - img [ref=e81]
-          - text: Frequency Control
-        - generic [ref=e87]:
-          - generic [ref=e88]:
-            - generic [ref=e89]:
-              - textbox [ref=e90]: "156.8"
-              - generic [ref=e91]: MHz
-            - generic [ref=e92]:
-              - button "-1" [ref=e93]
-              - button "-0.1" [ref=e94]
-              - button "+0.1" [ref=e95]
-              - button "+1" [ref=e96]
-          - generic [ref=e97]:
-            - heading "SDRplay Antenna Input" [level=4] [ref=e98]:
-              - img [ref=e99]
-              - text: SDRplay Antenna Input
-            - combobox [ref=e106]:
-              - img [ref=e107]
-            - combobox [ref=e109]
-          - generic [ref=e110]:
-            - heading "Malta Mission Frequencies" [level=4] [ref=e111]
-            - generic [ref=e112]:
-              - button "Magic Malta FM 103.7 MHz" [ref=e113]:
-                - generic [ref=e114]:
-                  - generic [ref=e115]:
-                    - generic [ref=e116]: Magic Malta
-                    - generic [ref=e117]: FM
-                  - generic [ref=e118]: 103.7 MHz
-              - button "Calypso Radio FM 91 MHz" [ref=e119]:
-                - generic [ref=e120]:
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - heading "Kenneth SDR" [level=1] [ref=e6]
+          - generic [ref=e8]: OpenWebRX+ v2.1
+        - generic [ref=e9]:
+          - generic [ref=e10]: Disconnected
+          - button [ref=e12]:
+            - img [ref=e13]
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - heading "Channel Manager" [level=3] [ref=e20]:
+            - img [ref=e21]
+            - text: Channel Manager
+          - generic [ref=e28]:
+            - tablist [ref=e29]:
+              - tab "Bookmarks" [selected] [ref=e30]
+              - tab "Tags" [ref=e31]
+              - tab "History" [ref=e32]
+            - tabpanel "Bookmarks" [ref=e33]:
+              - generic [ref=e34] [cursor=pointer]:
+                - generic [ref=e35] [cursor=pointer]:
+                  - generic [ref=e36] [cursor=pointer]: Marine CH16
+                  - generic [ref=e37] [cursor=pointer]: 156.36 MHz
+                - generic [ref=e38] [cursor=pointer]: VHF
+              - generic [ref=e39] [cursor=pointer]:
+                - generic [ref=e40] [cursor=pointer]:
+                  - generic [ref=e41] [cursor=pointer]: Aviation Guard
+                  - generic [ref=e42] [cursor=pointer]: 121.50 MHz
+                - generic [ref=e43] [cursor=pointer]: Emergency
+              - generic [ref=e44] [cursor=pointer]:
+                - generic [ref=e45] [cursor=pointer]:
+                  - generic [ref=e46] [cursor=pointer]: Local Repeater
+                  - generic [ref=e47] [cursor=pointer]: 145.290 MHz
+                - generic [ref=e48] [cursor=pointer]: NFM
+              - generic [ref=e49] [cursor=pointer]:
+                - generic [ref=e50] [cursor=pointer]:
+                  - generic [ref=e51] [cursor=pointer]: NOAA Weather
+                  - generic [ref=e52] [cursor=pointer]: 162.550 MHz
+                - generic [ref=e53] [cursor=pointer]: WX
+              - generic [ref=e54] [cursor=pointer]:
+                - generic [ref=e55] [cursor=pointer]:
+                  - generic [ref=e56] [cursor=pointer]: DMR TG 1
+                  - generic [ref=e57] [cursor=pointer]: 450.125 MHz
+                - generic [ref=e58] [cursor=pointer]: DMR
+        - generic [ref=e59]:
+          - heading "I/O & Gain" [level=3] [ref=e61]:
+            - img [ref=e62]
+            - text: I/O & Gain
+          - generic [ref=e66]:
+            - generic [ref=e67]:
+              - generic [ref=e68]: Input Device
+              - combobox [ref=e69]:
+                - generic: RTL-SDR V3 (0)
+                - img [ref=e70]
+            - generic [ref=e72]:
+              - generic [ref=e73]:
+                - generic [ref=e74]: RF Gain
+                - generic [ref=e75]: 32.8 dB
+              - slider [ref=e80]
+            - generic [ref=e81]:
+              - generic [ref=e82]: AGC
+              - switch "AGC" [ref=e83] [cursor=pointer]
+        - generic [ref=e84]:
+          - heading "Frequency Control" [level=3] [ref=e86]:
+            - img [ref=e87]
+            - text: Frequency Control
+          - generic [ref=e93]:
+            - generic [ref=e94]:
+              - generic [ref=e95]:
+                - textbox [ref=e96]: "156.8"
+                - generic [ref=e97]: MHz
+              - generic [ref=e98]:
+                - button "-1" [ref=e99]
+                - button "-0.1" [ref=e100]
+                - button "+0.1" [ref=e101]
+                - button "+1" [ref=e102]
+            - generic [ref=e103]:
+              - heading "SDRplay Antenna Input" [level=4] [ref=e104]:
+                - img [ref=e105]
+                - text: SDRplay Antenna Input
+              - combobox [ref=e112]:
+                - generic:
+                  - generic:
+                    - generic: Antenna A
+                    - generic: Primary
+                - img [ref=e113]
+            - generic [ref=e115]:
+              - heading "Malta Maritime & Mission Frequencies 15" [level=4] [ref=e116]:
+                - generic [ref=e117]: Malta Maritime & Mission Frequencies
+                - generic [ref=e118]: "15"
+              - generic [ref=e119]:
+                - button "Channel 16 Distress PRIORITY 156.800 MHz International Distress & Calling" [ref=e120]:
                   - generic [ref=e121]:
-                    - generic [ref=e122]: Calypso Radio
-                    - generic [ref=e123]: FM
-                  - generic [ref=e124]: 91 MHz
-              - button "Radio Malta FM 89.7 MHz" [ref=e125]:
-                - generic [ref=e126]:
-                  - generic [ref=e127]:
-                    - generic [ref=e128]: Radio Malta
-                    - generic [ref=e129]: FM
-                  - generic [ref=e130]: 89.7 MHz
-              - button "Marine CH16 Emergency 156.8 MHz" [ref=e131]:
-                - generic [ref=e132]:
-                  - generic [ref=e133]:
-                    - generic [ref=e134]: Marine CH16
-                    - generic [ref=e135]: Emergency
-                  - generic [ref=e136]: 156.8 MHz
-              - button "Aviation Guard Emergency 121.5 MHz" [ref=e137]:
-                - generic [ref=e138]:
+                    - generic [ref=e122]:
+                      - generic [ref=e123]: Channel 16
+                      - generic [ref=e124]: Distress
+                      - generic [ref=e125]: PRIORITY
+                    - generic [ref=e126]:
+                      - generic [ref=e127]: 156.800 MHz
+                      - generic [ref=e128]: International Distress & Calling
+                - button "Channel 70 (DSC) DSC PRIORITY 156.525 MHz Digital Selective Calling Distress" [ref=e129]:
+                  - generic [ref=e130]:
+                    - generic [ref=e131]:
+                      - generic [ref=e132]: Channel 70 (DSC)
+                      - generic [ref=e133]: DSC
+                      - generic [ref=e134]: PRIORITY
+                    - generic [ref=e135]:
+                      - generic [ref=e136]: 156.525 MHz
+                      - generic [ref=e137]: Digital Selective Calling Distress
+                - button "SAR Ops SAR PRIORITY 156.300 MHz Search & Rescue Operations" [ref=e138]:
                   - generic [ref=e139]:
-                    - generic [ref=e140]: Aviation Guard
-                    - generic [ref=e141]: Emergency
-                  - generic [ref=e142]: 121.5 MHz
-              - button "DSC CH70 Digital 156.525 MHz" [ref=e143]:
-                - generic [ref=e144]:
-                  - generic [ref=e145]:
-                    - generic [ref=e146]: DSC CH70
-                    - generic [ref=e147]: Digital
-                  - generic [ref=e148]: 156.525 MHz
-      - generic [ref=e149]:
-        - heading "Decoders" [level=3] [ref=e151]:
-          - img [ref=e152]
-          - text: Decoders
-        - generic [ref=e168]:
-          - button "FT8/FT4" [ref=e169]
-          - button "Packet" [ref=e170]
-          - button "Pocsag" [ref=e171]
-          - button "AIS" [ref=e172]
-          - button "JS8" [ref=e173]
-    - generic [ref=e174]:
-      - generic [ref=e176]:
-        - generic [ref=e177]:
-          - heading "Active Demodulators" [level=3] [ref=e179]
-          - generic [ref=e181]:
-            - generic [ref=e182]:
-              - generic [ref=e184]:
-                - generic [ref=e185]: 156.36 MHz
-                - generic [ref=e186]: NFM • 12.5 kHz
-              - button [ref=e187]:
-                - img [ref=e188]
-            - generic [ref=e192]:
-              - generic [ref=e194]:
-                - generic [ref=e195]: 340.12 MHz
-                - generic [ref=e196]: DMR • 12.5 kHz
-              - button [ref=e197]:
-                - img [ref=e198]
-            - generic [ref=e202]:
-              - generic [ref=e204]:
-                - generic [ref=e205]: 108.30 MHz
-                - generic [ref=e206]: NFM • 6.0 kHz
-              - button [ref=e207]:
-                - img [ref=e208]
-            - generic [ref=e212]:
-              - generic [ref=e214]:
-                - generic [ref=e215]: 450.23 MHz
-                - generic [ref=e216]: AM • 12.5 kHz
-              - button [ref=e217]:
-                - img [ref=e218]
-        - generic [ref=e222]:
-          - heading "Advanced Filtering" [level=3] [ref=e224]
-          - generic [ref=e225]:
-            - generic [ref=e226]:
-              - generic [ref=e227]: Bandpass
-              - generic [ref=e228]:
-                - textbox "300" [ref=e229]
-                - textbox "3000" [ref=e230]
-            - generic [ref=e231]:
-              - generic [ref=e232]: Notch Filter
-              - switch [ref=e233] [cursor=pointer]
-              - checkbox
-            - generic [ref=e234]:
-              - generic [ref=e235]: Noise Reduction
-              - combobox [ref=e236]:
-                - img [ref=e237]
-              - combobox [ref=e239]
-        - generic [ref=e240]:
-          - heading "Signal Statistics" [level=3] [ref=e242]
-          - generic [ref=e244]:
-            - generic [ref=e245]:
-              - generic [ref=e246]: STRENGTH
-              - generic [ref=e247]:
-                - generic [ref=e248]: "-92.5"
-                - generic [ref=e249]: dBm
-              - generic [ref=e250]: +12.3 dB
+                    - generic [ref=e140]:
+                      - generic [ref=e141]: SAR Ops
+                      - generic [ref=e142]: SAR
+                      - generic [ref=e143]: PRIORITY
+                    - generic [ref=e144]:
+                      - generic [ref=e145]: 156.300 MHz
+                      - generic [ref=e146]: Search & Rescue Operations
+                - button "Coast Guard Coast PRIORITY 156.700 MHz Malta Coast Guard Ops" [ref=e147]:
+                  - generic [ref=e148]:
+                    - generic [ref=e149]:
+                      - generic [ref=e150]: Coast Guard
+                      - generic [ref=e151]: Coast
+                      - generic [ref=e152]: PRIORITY
+                    - generic [ref=e153]:
+                      - generic [ref=e154]: 156.700 MHz
+                      - generic [ref=e155]: Malta Coast Guard Ops
+                - button "AIS 1 AIS 161.975 MHz Ship Tracking Primary" [ref=e156]:
+                  - generic [ref=e157]:
+                    - generic [ref=e158]:
+                      - generic [ref=e159]: AIS 1
+                      - generic [ref=e160]: AIS
+                    - generic [ref=e161]:
+                      - generic [ref=e162]: 161.975 MHz
+                      - generic [ref=e163]: Ship Tracking Primary
+                - button "AIS 2 AIS 162.025 MHz Ship Tracking Secondary" [ref=e164]:
+                  - generic [ref=e165]:
+                    - generic [ref=e166]:
+                      - generic [ref=e167]: AIS 2
+                      - generic [ref=e168]: AIS
+                    - generic [ref=e169]:
+                      - generic [ref=e170]: 162.025 MHz
+                      - generic [ref=e171]: Ship Tracking Secondary
+                - button "Grand Harbour VTS Port 156.750 MHz Vessel Traffic Service" [ref=e172]:
+                  - generic [ref=e173]:
+                    - generic [ref=e174]:
+                      - generic [ref=e175]: Grand Harbour VTS
+                      - generic [ref=e176]: Port
+                    - generic [ref=e177]:
+                      - generic [ref=e178]: 156.750 MHz
+                      - generic [ref=e179]: Vessel Traffic Service
+                - button "Ferry Ops Port 156.850 MHz Local Ferry Coordination" [ref=e180]:
+                  - generic [ref=e181]:
+                    - generic [ref=e182]:
+                      - generic [ref=e183]: Ferry Ops
+                      - generic [ref=e184]: Port
+                    - generic [ref=e185]:
+                      - generic [ref=e186]: 156.850 MHz
+                      - generic [ref=e187]: Local Ferry Coordination
+                - button "Port Services Port 156.600 MHz Support & Logistics" [ref=e188]:
+                  - generic [ref=e189]:
+                    - generic [ref=e190]:
+                      - generic [ref=e191]: Port Services
+                      - generic [ref=e192]: Port
+                    - generic [ref=e193]:
+                      - generic [ref=e194]: 156.600 MHz
+                      - generic [ref=e195]: Support & Logistics
+                - button "Working Ch 08 Working 156.400 MHz Port / Ship Ops" [ref=e196]:
+                  - generic [ref=e197]:
+                    - generic [ref=e198]:
+                      - generic [ref=e199]: Working Ch 08
+                      - generic [ref=e200]: Working
+                    - generic [ref=e201]:
+                      - generic [ref=e202]: 156.400 MHz
+                      - generic [ref=e203]: Port / Ship Ops
+                - button "Working Ch 72 Working 156.625 MHz Ship-to-Ship" [ref=e204]:
+                  - generic [ref=e205]:
+                    - generic [ref=e206]:
+                      - generic [ref=e207]: Working Ch 72
+                      - generic [ref=e208]: Working
+                    - generic [ref=e209]:
+                      - generic [ref=e210]: 156.625 MHz
+                      - generic [ref=e211]: Ship-to-Ship
+                - button "Aviation Guard Aviation 121.500 MHz International Aviation Emergency" [ref=e212]:
+                  - generic [ref=e213]:
+                    - generic [ref=e214]:
+                      - generic [ref=e215]: Aviation Guard
+                      - generic [ref=e216]: Aviation
+                    - generic [ref=e217]:
+                      - generic [ref=e218]: 121.500 MHz
+                      - generic [ref=e219]: International Aviation Emergency
+                - button "Magic Malta FM 103.700 MHz" [ref=e220]:
+                  - generic [ref=e221]:
+                    - generic [ref=e222]:
+                      - generic [ref=e223]: Magic Malta
+                      - generic [ref=e224]: FM
+                    - generic [ref=e226]: 103.700 MHz
+                - button "Calypso Radio FM 91.000 MHz" [ref=e227]:
+                  - generic [ref=e228]:
+                    - generic [ref=e229]:
+                      - generic [ref=e230]: Calypso Radio
+                      - generic [ref=e231]: FM
+                    - generic [ref=e233]: 91.000 MHz
+                - button "Radio Malta FM 89.700 MHz" [ref=e234]:
+                  - generic [ref=e235]:
+                    - generic [ref=e236]:
+                      - generic [ref=e237]: Radio Malta
+                      - generic [ref=e238]: FM
+                    - generic [ref=e240]: 89.700 MHz
+        - generic [ref=e241]:
+          - heading "Malta Maritime Frequencies" [level=3] [ref=e243]:
+            - img [ref=e244]
+            - text: Malta Maritime Frequencies
+          - generic [ref=e250]:
             - generic [ref=e251]:
-              - generic [ref=e252]: SNR
-              - generic [ref=e253]:
-                - generic [ref=e254]: "12.5"
-                - generic [ref=e255]: dB
-            - generic [ref=e256]:
-              - generic [ref=e257]: BANDWIDTH
-              - generic [ref=e258]:
-                - generic [ref=e259]: "12.5"
-                - generic [ref=e260]: kHz
-            - generic [ref=e261]:
-              - generic [ref=e262]: FREQUENCY ERROR
-              - generic [ref=e263]:
-                - generic [ref=e264]: "+25"
-                - generic [ref=e265]: Hz
-      - generic [ref=e269]:
-        - heading "RF Spectrum & Waterfall" [level=3] [ref=e270]:
-          - img [ref=e271]
-          - text: RF Spectrum & Waterfall
-        - generic [ref=e273]:
-          - button "Record" [ref=e274]:
-            - img [ref=e275]
-            - text: Record
-          - button "Stop" [ref=e277]:
-            - img [ref=e278]
-            - text: Stop
+              - generic [ref=e252]:
+                - generic [ref=e253]:
+                  - img [ref=e254]
+                  - generic [ref=e261]:
+                    - generic [ref=e262]: Emergency & Distress
+                    - generic [ref=e263]: International emergency and distress frequencies
+                - generic [ref=e264]: "3"
+              - generic [ref=e265]:
+                - button "Channel 16 PRIORITY 156.800 MHz Distress & Calling" [ref=e266]:
+                  - generic [ref=e267]:
+                    - generic [ref=e268]: Channel 16
+                    - generic [ref=e269]: PRIORITY
+                  - generic [ref=e271]: 156.800 MHz
+                  - generic [ref=e272]: Distress & Calling
+                - button "Channel 70 PRIORITY 156.525 MHz DSC Distress Digital" [ref=e275]:
+                  - generic [ref=e276]:
+                    - generic [ref=e277]: Channel 70
+                    - generic [ref=e278]: PRIORITY
+                  - generic [ref=e279]: 156.525 MHz
+                  - generic [ref=e280]: DSC Distress Digital
+                - button "121.500 MHz 121.500 MHz Aviation Emergency Guard" [ref=e281]:
+                  - generic [ref=e283]: 121.500 MHz
+                  - generic [ref=e284]: 121.500 MHz
+                  - generic [ref=e285]: Aviation Emergency Guard
+            - generic [ref=e288]:
+              - generic [ref=e289]:
+                - generic [ref=e290]:
+                  - img [ref=e291]
+                  - generic [ref=e293]:
+                    - generic [ref=e294]: Malta Coast Guard & SAR
+                    - generic [ref=e295]: National coordination & rescue operations
+                - generic [ref=e296]: "2"
+              - generic [ref=e297]:
+                - button "SAR PRIORITY 156.300 MHz Search & Rescue Ops" [ref=e298]:
+                  - generic [ref=e299]:
+                    - generic [ref=e300]: SAR
+                    - generic [ref=e301]: PRIORITY
+                  - generic [ref=e302]: 156.300 MHz
+                  - generic [ref=e303]: Search & Rescue Ops
+                - button "Coast Guard PRIORITY 156.700 MHz Malta Coast Guard Operations" [ref=e304]:
+                  - generic [ref=e305]:
+                    - generic [ref=e306]: Coast Guard
+                    - generic [ref=e307]: PRIORITY
+                  - generic [ref=e308]: 156.700 MHz
+                  - generic [ref=e309]: Malta Coast Guard Operations
+            - generic [ref=e312]:
+              - generic [ref=e313]:
+                - generic [ref=e314]:
+                  - img [ref=e315]
+                  - generic [ref=e321]:
+                    - generic [ref=e322]: AIS Ship Tracking
+                    - generic [ref=e323]: Automatic Identification System channels
+                - generic [ref=e324]: "2"
+              - generic [ref=e325]:
+                - button "AIS 1 161.975 MHz Primary AIS Data" [ref=e326]:
+                  - generic [ref=e328]: AIS 1
+                  - generic [ref=e329]: 161.975 MHz
+                  - generic [ref=e330]: Primary AIS Data
+                - button "AIS 2 162.025 MHz Secondary AIS Data" [ref=e331]:
+                  - generic [ref=e333]: AIS 2
+                  - generic [ref=e334]: 162.025 MHz
+                  - generic [ref=e335]: Secondary AIS Data
+            - generic [ref=e338]:
+              - generic [ref=e339]:
+                - generic [ref=e340]:
+                  - img [ref=e341]
+                  - generic [ref=e345]:
+                    - generic [ref=e346]: Port & Harbour Operations
+                    - generic [ref=e347]: Grand Harbour & Valletta traffic
+                - generic [ref=e348]: "3"
+              - generic [ref=e349]:
+                - button "Grand Harbour VTS 156.750 MHz Vessel Traffic Service" [ref=e350]:
+                  - generic [ref=e352]: Grand Harbour VTS
+                  - generic [ref=e353]: 156.750 MHz
+                  - generic [ref=e354]: Vessel Traffic Service
+                - button "Ferry Ops 156.850 MHz Local Ferry Coordination" [ref=e355]:
+                  - generic [ref=e357]: Ferry Ops
+                  - generic [ref=e358]: 156.850 MHz
+                  - generic [ref=e359]: Local Ferry Coordination
+                - button "Port Services 156.600 MHz Support & Services" [ref=e360]:
+                  - generic [ref=e362]: Port Services
+                  - generic [ref=e363]: 156.600 MHz
+                  - generic [ref=e364]: Support & Services
+            - generic [ref=e365]:
+              - generic [ref=e366]:
+                - generic [ref=e367]:
+                  - img [ref=e368]
+                  - generic [ref=e372]:
+                    - generic [ref=e373]: Mediterranean Shipping Lanes
+                    - generic [ref=e374]: High traffic maritime corridors
+                - generic [ref=e375]: "3"
+              - generic [ref=e376]:
+                - button "Working CH 06 156.300 MHz SAR / Working" [ref=e377]:
+                  - generic [ref=e379]: Working CH 06
+                  - generic [ref=e380]: 156.300 MHz
+                  - generic [ref=e381]: SAR / Working
+                - button "Working CH 08 156.400 MHz Port Ops" [ref=e382]:
+                  - generic [ref=e384]: Working CH 08
+                  - generic [ref=e385]: 156.400 MHz
+                  - generic [ref=e386]: Port Ops
+                - button "Working CH 72 156.625 MHz Ship-to-Ship" [ref=e387]:
+                  - generic [ref=e389]: Working CH 72
+                  - generic [ref=e390]: 156.625 MHz
+                  - generic [ref=e391]: Ship-to-Ship
+        - generic [ref=e392]:
+          - heading "Decoders" [level=3] [ref=e394]:
+            - img [ref=e395]
+            - text: Decoders
+          - generic [ref=e411]:
+            - button "FT8/FT4" [ref=e412]
+            - button "Packet" [ref=e413]
+            - button "Pocsag" [ref=e414]
+            - button "AIS" [ref=e415]
+            - button "JS8" [ref=e416]
+      - generic [ref=e417]:
+        - generic [ref=e419]:
+          - generic [ref=e420]:
+            - heading "Active Demodulators" [level=3] [ref=e422]
+            - generic [ref=e424]:
+              - generic [ref=e425]:
+                - generic [ref=e428]:
+                  - generic [ref=e429]: 156.36 MHz
+                  - generic [ref=e430]: NFM • 12.5 kHz
+                - button [ref=e431]:
+                  - img [ref=e432]
+              - generic [ref=e436]:
+                - generic [ref=e439]:
+                  - generic [ref=e440]: 340.12 MHz
+                  - generic [ref=e441]: DMR • 12.5 kHz
+                - button [ref=e442]:
+                  - img [ref=e443]
+              - generic [ref=e447]:
+                - generic [ref=e450]:
+                  - generic [ref=e451]: 108.30 MHz
+                  - generic [ref=e452]: NFM • 6.0 kHz
+                - button [ref=e453]:
+                  - img [ref=e454]
+              - generic [ref=e458]:
+                - generic [ref=e461]:
+                  - generic [ref=e462]: 450.23 MHz
+                  - generic [ref=e463]: AM • 12.5 kHz
+                - button [ref=e464]:
+                  - img [ref=e465]
+          - generic [ref=e469]:
+            - heading "Advanced Filtering" [level=3] [ref=e471]
+            - generic [ref=e472]:
+              - generic [ref=e473]:
+                - generic [ref=e474]: Bandpass
+                - generic [ref=e475]:
+                  - textbox "300" [ref=e476]
+                  - textbox "3000" [ref=e477]
+              - generic [ref=e478]:
+                - generic [ref=e479]: Notch Filter
+                - switch [ref=e480] [cursor=pointer]
+              - generic [ref=e481]:
+                - generic [ref=e482]: Noise Reduction
+                - combobox [ref=e483]:
+                  - generic: Moderate
+                  - img [ref=e484]
+          - generic [ref=e486]:
+            - heading "Signal Statistics" [level=3] [ref=e488]
+            - generic [ref=e490]:
+              - generic [ref=e491]:
+                - generic [ref=e492]: STRENGTH
+                - generic [ref=e493]:
+                  - generic [ref=e494]: "-92.5"
+                  - generic [ref=e495]: dBm
+                - generic [ref=e496]: +12.3 dB
+              - generic [ref=e497]:
+                - generic [ref=e498]: SNR
+                - generic [ref=e499]:
+                  - generic [ref=e500]: "12.5"
+                  - generic [ref=e501]: dB
+              - generic [ref=e502]:
+                - generic [ref=e503]: BANDWIDTH
+                - generic [ref=e504]:
+                  - generic [ref=e505]: "12.5"
+                  - generic [ref=e506]: kHz
+              - generic [ref=e507]:
+                - generic [ref=e508]: FREQUENCY ERROR
+                - generic [ref=e509]:
+                  - generic [ref=e510]: "+25"
+                  - generic [ref=e511]: Hz
+          - generic [ref=e512]:
+            - generic [ref=e513]:
+              - heading "Maritime Emergency Monitor" [level=3] [ref=e514]:
+                - img [ref=e515]
+                - text: Maritime Emergency Monitor
+              - generic [ref=e524]: Scanning
+            - generic [ref=e525]:
+              - generic [ref=e526]:
+                - generic [ref=e527]:
+                  - img [ref=e528]
+                  - generic [ref=e534]:
+                    - generic [ref=e535]: Channel 16 (156.800 MHz)
+                    - generic [ref=e536]: Distress & Calling
+                - generic [ref=e537]: ACTIVE
+              - generic [ref=e539]:
+                - generic [ref=e540]: Voice Activity
+                - generic [ref=e541]: 9%
+              - generic [ref=e544]:
+                - generic [ref=e545]:
+                  - img [ref=e546]
+                  - generic [ref=e550]: DSC CH70 Activity
+                - generic [ref=e551]: QUIET
+              - generic [ref=e552]:
+                - generic [ref=e553]: Emergency Quick Tune
+                - generic [ref=e554]:
+                  - button "CH16 156.8" [ref=e555]:
+                    - generic [ref=e556]: CH16
+                    - generic [ref=e557]: "156.8"
+                  - button "CH70 156.525" [ref=e558]:
+                    - generic [ref=e559]: CH70
+                    - generic [ref=e560]: "156.525"
+                  - button "SAR 156.3" [ref=e561]:
+                    - generic [ref=e562]: SAR
+                    - generic [ref=e563]: "156.3"
+                  - button "CG 156.7" [ref=e564]:
+                    - generic [ref=e565]: CG
+                    - generic [ref=e566]: "156.7"
+                  - button "AIS1 161.975" [ref=e567]:
+                    - generic [ref=e568]: AIS1
+                    - generic [ref=e569]: "161.975"
+                  - button "AIS2 162.025" [ref=e570]:
+                    - generic [ref=e571]: AIS2
+                    - generic [ref=e572]: "162.025"
+              - generic [ref=e573]:
+                - generic [ref=e574]:
+                  - img [ref=e575]
+                  - text: Recent Maritime Events
+                - generic [ref=e578]: No events detected
+              - generic [ref=e579]:
+                - generic [ref=e580]:
+                  - img [ref=e581]
+                  - text: Malta SAR & Coast Guard
+                - list [ref=e588]:
+                  - listitem [ref=e589]: "Rescue Coordination Centre (RCC Malta): +356 2123 2937"
+                  - listitem [ref=e590]: "VHF Distress: CH16 (156.800 MHz)"
+                  - listitem [ref=e591]: "DSC Distress: CH70 (156.525 MHz)"
+                  - listitem [ref=e592]: EPIRB/406 MHz monitoring integrated via Cospas-Sarsat
+        - generic [ref=e596]:
+          - heading "RF Spectrum & Waterfall" [level=3] [ref=e597]:
+            - img [ref=e598]
+            - text: RF Spectrum & Waterfall
+          - generic [ref=e600]:
+            - button "Record" [ref=e601]:
+              - img [ref=e602]
+              - text: Record
+            - button "Stop" [ref=e604]:
+              - img [ref=e605]
+              - text: Stop
+  - button "Open Next.js Dev Tools" [ref=e617] [cursor=pointer]:
+    - img [ref=e618] [cursor=pointer]
+  - alert [ref=e622]: Kenneth SDR
 ```

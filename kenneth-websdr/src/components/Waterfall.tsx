@@ -18,7 +18,7 @@ export default function Waterfall({
 }: WaterfallProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isConnected, setIsConnected] = useState(false);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number>(0);
   const waterfallData = useRef<Uint8ClampedArray[]>([]);
 
   useEffect(() => {

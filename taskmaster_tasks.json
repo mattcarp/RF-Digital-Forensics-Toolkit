@@ -1,0 +1,3170 @@
+[
+  {
+    "id": "TASKMASTER_TODO.md:8",
+    "file": "TASKMASTER_TODO.md",
+    "line": 8,
+    "title": "Basic HackRF interface setup",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:9",
+    "file": "TASKMASTER_TODO.md",
+    "line": 9,
+    "title": "FM radio demodulation (88-108 MHz)",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:10",
+    "file": "TASKMASTER_TODO.md",
+    "line": 10,
+    "title": "Aviation AM demodulation (118-137 MHz)",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:11",
+    "file": "TASKMASTER_TODO.md",
+    "line": 11,
+    "title": "Signal hunter for known frequencies",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:12",
+    "file": "TASKMASTER_TODO.md",
+    "line": 12,
+    "title": "Command-line RF tools suite",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:13",
+    "file": "TASKMASTER_TODO.md",
+    "line": 13,
+    "title": "FastAPI server with OpenAPI/Swagger docs",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:14",
+    "file": "TASKMASTER_TODO.md",
+    "line": 14,
+    "title": "Comprehensive API endpoints structure",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:15",
+    "file": "TASKMASTER_TODO.md",
+    "line": 15,
+    "title": "WebSocket real-time streaming foundation",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:16",
+    "file": "TASKMASTER_TODO.md",
+    "line": 16,
+    "title": "**ELEVENLABS AUDIO ISOLATION WORKING!!! HOLY SHIT!!!**",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; ✅ COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:26",
+    "file": "TASKMASTER_TODO.md",
+    "line": 26,
+    "title": "**Live FFT spectrum analyzer** with WebGL for smooth 60fps rendering",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Real-Time Visualizations"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:27",
+    "file": "TASKMASTER_TODO.md",
+    "line": 27,
+    "title": "**Waterfall display** showing frequency over time",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Real-Time Visualizations"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:28",
+    "file": "TASKMASTER_TODO.md",
+    "line": 28,
+    "title": "**Constellation diagram** for digital signal analysis",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Real-Time Visualizations"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:29",
+    "file": "TASKMASTER_TODO.md",
+    "line": 29,
+    "title": "**Audio waveform** visualization with zoom/pan capabilities",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Real-Time Visualizations"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:30",
+    "file": "TASKMASTER_TODO.md",
+    "line": 30,
+    "title": "**Signal strength meter** with S-meter display (S1-S9+)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Real-Time Visualizations"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:31",
+    "file": "TASKMASTER_TODO.md",
+    "line": 31,
+    "title": "**Spectogram view** with adjustable color maps",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Real-Time Visualizations"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:34",
+    "file": "TASKMASTER_TODO.md",
+    "line": 34,
+    "title": "**Frequency tuning slider** with direct HackRF control",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Interactive Controls"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:35",
+    "file": "TASKMASTER_TODO.md",
+    "line": 35,
+    "title": "**Band presets** (Marine VHF, Aviation, FM Radio, etc.)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Interactive Controls"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:36",
+    "file": "TASKMASTER_TODO.md",
+    "line": 36,
+    "title": "**Gain controls** (LNA, VGA, RF gain)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Interactive Controls"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:37",
+    "file": "TASKMASTER_TODO.md",
+    "line": 37,
+    "title": "**Bandwidth selector** for different signal types",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Interactive Controls"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:38",
+    "file": "TASKMASTER_TODO.md",
+    "line": 38,
+    "title": "**Recording controls** with buffer management",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Interactive Controls"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:39",
+    "file": "TASKMASTER_TODO.md",
+    "line": 39,
+    "title": "**Demodulation mode** selector (AM/FM/SSB/CW)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Interactive Controls"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:42",
+    "file": "TASKMASTER_TODO.md",
+    "line": 42,
+    "title": "**WebSocket connection** to api_server.py for live data",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; API Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:43",
+    "file": "TASKMASTER_TODO.md",
+    "line": 43,
+    "title": "**REST endpoints** for historical signal queries",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; API Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:44",
+    "file": "TASKMASTER_TODO.md",
+    "line": 44,
+    "title": "**Authentication** with JWT tokens",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; API Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:45",
+    "file": "TASKMASTER_TODO.md",
+    "line": 45,
+    "title": "**Rate limiting** visualization",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; API Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:46",
+    "file": "TASKMASTER_TODO.md",
+    "line": 46,
+    "title": "**API health monitor** dashboard",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; API Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:49",
+    "file": "TASKMASTER_TODO.md",
+    "line": 49,
+    "title": "**AIS vessel tracker** on interactive map (Leaflet/Mapbox)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Maritime Data Display"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:50",
+    "file": "TASKMASTER_TODO.md",
+    "line": 50,
+    "title": "**Decoded message log** with filtering",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Maritime Data Display"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:51",
+    "file": "TASKMASTER_TODO.md",
+    "line": 51,
+    "title": "**MMSI database** integration for vessel details",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Maritime Data Display"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:52",
+    "file": "TASKMASTER_TODO.md",
+    "line": 52,
+    "title": "**Distance/bearing** calculations from base station",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Maritime Data Display"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:53",
+    "file": "TASKMASTER_TODO.md",
+    "line": 53,
+    "title": "**Vessel route history** with playback",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Maritime Data Display"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:54",
+    "file": "TASKMASTER_TODO.md",
+    "line": 54,
+    "title": "**Collision warning** indicators",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Maritime Data Display"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:57",
+    "file": "TASKMASTER_TODO.md",
+    "line": 57,
+    "title": "**Signal classification** confidence scores",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Signal Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:58",
+    "file": "TASKMASTER_TODO.md",
+    "line": 58,
+    "title": "**Threat level** indicators (color-coded)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Signal Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:59",
+    "file": "TASKMASTER_TODO.md",
+    "line": 59,
+    "title": "**Audio playback** with noise reduction toggle",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Signal Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:60",
+    "file": "TASKMASTER_TODO.md",
+    "line": 60,
+    "title": "**Transcription display** with confidence highlighting",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Signal Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:61",
+    "file": "TASKMASTER_TODO.md",
+    "line": 61,
+    "title": "**Language detection** results",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Signal Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:62",
+    "file": "TASKMASTER_TODO.md",
+    "line": 62,
+    "title": "**Pattern matching** alerts for keywords",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Signal Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:65",
+    "file": "TASKMASTER_TODO.md",
+    "line": 65,
+    "title": "**CPU/GPU usage** meters",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Performance Monitoring"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:66",
+    "file": "TASKMASTER_TODO.md",
+    "line": 66,
+    "title": "**Buffer status** indicators",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Performance Monitoring"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:67",
+    "file": "TASKMASTER_TODO.md",
+    "line": 67,
+    "title": "**Dropped sample** warnings",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Performance Monitoring"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:68",
+    "file": "TASKMASTER_TODO.md",
+    "line": 68,
+    "title": "**Network latency** display",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Performance Monitoring"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:69",
+    "file": "TASKMASTER_TODO.md",
+    "line": 69,
+    "title": "**API response time** graphs",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🎨 WEB UI/DEMO ENHANCEMENTS (HIGH PRIORITY - Added 2025-08-30)&#62; Performance Monitoring"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:76",
+    "file": "TASKMASTER_TODO.md",
+    "line": 76,
+    "title": "**Audio Isolation API** integration for extreme noise suppression ✅ WORKING PERFECTLY!",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:77",
+    "file": "TASKMASTER_TODO.md",
+    "line": 77,
+    "title": "**Batch processing** pipeline for captured RF audio ✅ DONE!",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:78",
+    "file": "TASKMASTER_TODO.md",
+    "line": 78,
+    "title": "**Real-time streaming** mode with buffering",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:79",
+    "file": "TASKMASTER_TODO.md",
+    "line": 79,
+    "title": "**API key management** with environment variables ✅ IMPLEMENTED!",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:80",
+    "file": "TASKMASTER_TODO.md",
+    "line": 80,
+    "title": "**Cost optimization** with local cache for processed audio",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:81",
+    "file": "TASKMASTER_TODO.md",
+    "line": 81,
+    "title": "**Quality presets** (draft/standard/high) based on signal importance",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:82",
+    "file": "TASKMASTER_TODO.md",
+    "line": 82,
+    "title": "**Fallback system** when API limits reached",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:83",
+    "file": "TASKMASTER_TODO.md",
+    "line": 83,
+    "title": "**HUGE DISCOVERY: NO PREPROCESSING NEEDED!** ElevenLabs handles raw RF audio directly!",
+    "done": true,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; ElevenLabs Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:86",
+    "file": "TASKMASTER_TODO.md",
+    "line": 86,
+    "title": "**RF-specific preprocessing** (remove carrier, intermod, power line noise)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Multi-Stage Noise Pipeline"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:87",
+    "file": "TASKMASTER_TODO.md",
+    "line": 87,
+    "title": "**Local RNNoise** for real-time low-latency processing",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Multi-Stage Noise Pipeline"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:88",
+    "file": "TASKMASTER_TODO.md",
+    "line": 88,
+    "title": "**ElevenLabs API** for critical/high-value intercepts",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Multi-Stage Noise Pipeline"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:89",
+    "file": "TASKMASTER_TODO.md",
+    "line": 89,
+    "title": "**WebRTC VAD** for voice activity detection",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Multi-Stage Noise Pipeline"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:90",
+    "file": "TASKMASTER_TODO.md",
+    "line": 90,
+    "title": "**Spectral gating** for white/pink noise reduction",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Multi-Stage Noise Pipeline"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:91",
+    "file": "TASKMASTER_TODO.md",
+    "line": 91,
+    "title": "**Adaptive filters** for specific RF interference patterns",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Multi-Stage Noise Pipeline"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:92",
+    "file": "TASKMASTER_TODO.md",
+    "line": 92,
+    "title": "**Audio normalization** post-processing",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Multi-Stage Noise Pipeline"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:95",
+    "file": "TASKMASTER_TODO.md",
+    "line": 95,
+    "title": "**OpenAI Whisper** for general transcription",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Speech-to-Text Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:96",
+    "file": "TASKMASTER_TODO.md",
+    "line": 96,
+    "title": "**OpenAI Realtime API** integration for speech-to-speech",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Speech-to-Text Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:97",
+    "file": "TASKMASTER_TODO.md",
+    "line": 97,
+    "title": "**Language detection** for Mediterranean region",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Speech-to-Text Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:98",
+    "file": "TASKMASTER_TODO.md",
+    "line": 98,
+    "title": "**Technical jargon** dictionary for aviation/maritime",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Speech-to-Text Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:99",
+    "file": "TASKMASTER_TODO.md",
+    "line": 99,
+    "title": "**Phonetic alphabet** decoder (Alpha, Bravo, Charlie)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Speech-to-Text Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:100",
+    "file": "TASKMASTER_TODO.md",
+    "line": 100,
+    "title": "**Call sign** recognition and database lookup",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Speech-to-Text Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:101",
+    "file": "TASKMASTER_TODO.md",
+    "line": 101,
+    "title": "**Timestamp alignment** with RF capture metadata",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Speech-to-Text Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:104",
+    "file": "TASKMASTER_TODO.md",
+    "line": 104,
+    "title": "**Speaker diarization** for multi-party communications",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Audio Analysis Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:105",
+    "file": "TASKMASTER_TODO.md",
+    "line": 105,
+    "title": "**Emotion detection** for threat assessment",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Audio Analysis Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:106",
+    "file": "TASKMASTER_TODO.md",
+    "line": 106,
+    "title": "**Background noise** classification (engine, wind, static)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Audio Analysis Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:107",
+    "file": "TASKMASTER_TODO.md",
+    "line": 107,
+    "title": "**Signal quality** metrics and scoring",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Audio Analysis Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:108",
+    "file": "TASKMASTER_TODO.md",
+    "line": 108,
+    "title": "**Audio fingerprinting** for repeat transmissions",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Audio Analysis Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:109",
+    "file": "TASKMASTER_TODO.md",
+    "line": 109,
+    "title": "**Accent/dialect** identification for OSINT",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🔊 AUDIO PROCESSING & NOISE SUPPRESSION (NEW - HIGH PRIORITY)&#62; Audio Analysis Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:116",
+    "file": "TASKMASTER_TODO.md",
+    "line": 116,
+    "title": "**Deploy FastAPI server** with auto-reload for development",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; API & Backend"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:117",
+    "file": "TASKMASTER_TODO.md",
+    "line": 117,
+    "title": "**Integrate Prometheus metrics** for performance monitoring- [ ] **Add Redis caching** for real-time signal data",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; API & Backend"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:118",
+    "file": "TASKMASTER_TODO.md",
+    "line": 118,
+    "title": "**PostgreSQL database** for signal fingerprints & threat intel",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; API & Backend"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:119",
+    "file": "TASKMASTER_TODO.md",
+    "line": 119,
+    "title": "**Authentication system** with API keys & JWT tokens",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; API & Backend"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:120",
+    "file": "TASKMASTER_TODO.md",
+    "line": 120,
+    "title": "**Rate limiting** to prevent API abuse",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; API & Backend"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:121",
+    "file": "TASKMASTER_TODO.md",
+    "line": 121,
+    "title": "**WebSocket improvements** for multiple concurrent streams",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; API & Backend"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:124",
+    "file": "TASKMASTER_TODO.md",
+    "line": 124,
+    "title": "**IQ data pipeline** with streaming processing",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; Signal Processing Core"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:125",
+    "file": "TASKMASTER_TODO.md",
+    "line": 125,
+    "title": "**FFT engine** with configurable window functions",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; Signal Processing Core"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:126",
+    "file": "TASKMASTER_TODO.md",
+    "line": 126,
+    "title": "**Digital filtering** (FIR/IIR filters for band selection)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; Signal Processing Core"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:127",
+    "file": "TASKMASTER_TODO.md",
+    "line": 127,
+    "title": "**Demodulation library** (AM/FM/SSB/PSK/FSK/QAM)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; Signal Processing Core"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:128",
+    "file": "TASKMASTER_TODO.md",
+    "line": 128,
+    "title": "**Protocol decoders** framework for pluggable decoders",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚀 PHASE 1: CORE INFRASTRUCTURE (Current Sprint)&#62; Signal Processing Core"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:135",
+    "file": "TASKMASTER_TODO.md",
+    "line": 135,
+    "title": "**Time signal decoder** (WWV, DCF77)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; LF/MF/HF (1-30 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:136",
+    "file": "TASKMASTER_TODO.md",
+    "line": 136,
+    "title": "**Amateur radio** (FT8, WSPR, PSK31, RTTY)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; LF/MF/HF (1-30 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:137",
+    "file": "TASKMASTER_TODO.md",
+    "line": 137,
+    "title": "**Maritime HF** (weather fax, NAVTEX)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; LF/MF/HF (1-30 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:138",
+    "file": "TASKMASTER_TODO.md",
+    "line": 138,
+    "title": "**Shortwave broadcast** station identification",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; LF/MF/HF (1-30 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:139",
+    "file": "TASKMASTER_TODO.md",
+    "line": 139,
+    "title": "**OTH radar** detection and analysis",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; LF/MF/HF (1-30 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:142",
+    "file": "TASKMASTER_TODO.md",
+    "line": 142,
+    "title": "**Marine VHF decoder** (156-162 MHz) with MMSI lookup",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:143",
+    "file": "TASKMASTER_TODO.md",
+    "line": 143,
+    "title": "**Aviation voice** recorder with ATC phraseology detection",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:144",
+    "file": "TASKMASTER_TODO.md",
+    "line": 144,
+    "title": "**APRS tracker** (144.39 MHz) for amateur radio",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:145",
+    "file": "TASKMASTER_TODO.md",
+    "line": 145,
+    "title": "**Meteor scatter** detection on 2m band",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:146",
+    "file": "TASKMASTER_TODO.md",
+    "line": 146,
+    "title": "**Emergency services** scanner with P25 detection### UHF (300-3000 MHz)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:147",
+    "file": "TASKMASTER_TODO.md",
+    "line": 147,
+    "title": "**Cellular scanner** (GSM/UMTS/LTE identification)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:148",
+    "file": "TASKMASTER_TODO.md",
+    "line": 148,
+    "title": "**WiFi/Bluetooth** presence detection (2.4 GHz)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:149",
+    "file": "TASKMASTER_TODO.md",
+    "line": 149,
+    "title": "**Satellite downlinks** (NOAA weather, amateur sats)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:150",
+    "file": "TASKMASTER_TODO.md",
+    "line": 150,
+    "title": "**ISM band** analysis (433/868/915 MHz)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:151",
+    "file": "TASKMASTER_TODO.md",
+    "line": 151,
+    "title": "**Trunked radio** system mapping",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; VHF (30-300 MHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:154",
+    "file": "TASKMASTER_TODO.md",
+    "line": 154,
+    "title": "**5G NR scanner** (3.5 GHz band)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; SHF (3-6 GHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:155",
+    "file": "TASKMASTER_TODO.md",
+    "line": 155,
+    "title": "**Weather radar** detection (5.6 GHz)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; SHF (3-6 GHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:156",
+    "file": "TASKMASTER_TODO.md",
+    "line": 156,
+    "title": "**Satellite TV** transponder identification",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; SHF (3-6 GHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:157",
+    "file": "TASKMASTER_TODO.md",
+    "line": 157,
+    "title": "**WiFi 5GHz** channel analysis",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; SHF (3-6 GHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:158",
+    "file": "TASKMASTER_TODO.md",
+    "line": 158,
+    "title": "**Amateur microwave** beacon monitoring",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 📡 PHASE 2: FREQUENCY BAND COVERAGE&#62; SHF (3-6 GHz)"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:165",
+    "file": "TASKMASTER_TODO.md",
+    "line": 165,
+    "title": "**Dual-channel AIS** (161.975/162.025 MHz)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; AIS System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:166",
+    "file": "TASKMASTER_TODO.md",
+    "line": 166,
+    "title": "**NMEA decoder** for position reports",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; AIS System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:167",
+    "file": "TASKMASTER_TODO.md",
+    "line": 167,
+    "title": "**Vessel database** integration (MarineTraffic API)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; AIS System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:168",
+    "file": "TASKMASTER_TODO.md",
+    "line": 168,
+    "title": "**Collision detection** algorithm",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; AIS System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:169",
+    "file": "TASKMASTER_TODO.md",
+    "line": 169,
+    "title": "**Spoofing detection** using ML anomaly detection",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; AIS System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:170",
+    "file": "TASKMASTER_TODO.md",
+    "line": 170,
+    "title": "**Route prediction** with historical patterns",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; AIS System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:173",
+    "file": "TASKMASTER_TODO.md",
+    "line": 173,
+    "title": "**Harbor radar** detection and classification",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; Port Security"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:174",
+    "file": "TASKMASTER_TODO.md",
+    "line": 174,
+    "title": "**Pilot boat** communications monitoring",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; Port Security"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:175",
+    "file": "TASKMASTER_TODO.md",
+    "line": 175,
+    "title": "**Container tracking** systems (433 MHz RFID)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; Port Security"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:176",
+    "file": "TASKMASTER_TODO.md",
+    "line": 176,
+    "title": "**Fishing vessel** monitoring (VMS frequencies)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🚢 PHASE 3: MARITIME INTELLIGENCE&#62; Port Security"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:183",
+    "file": "TASKMASTER_TODO.md",
+    "line": 183,
+    "title": "**Install OpenAI Realtime SDK** (@openai/realtime-api-beta)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:184",
+    "file": "TASKMASTER_TODO.md",
+    "line": 184,
+    "title": "**Create S2S Voice Agent** for emotional analysis",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:185",
+    "file": "TASKMASTER_TODO.md",
+    "line": 185,
+    "title": "**Build audio bridge** from SDR++ to S2S API",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:186",
+    "file": "TASKMASTER_TODO.md",
+    "line": 186,
+    "title": "**Implement emotion detection** (stress, panic, exhaustion)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:187",
+    "file": "TASKMASTER_TODO.md",
+    "line": 187,
+    "title": "**Multi-agent system** with specialized handlers",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:188",
+    "file": "TASKMASTER_TODO.md",
+    "line": 188,
+    "title": "Maritime Distress Agent",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:189",
+    "file": "TASKMASTER_TODO.md",
+    "line": 189,
+    "title": "Aviation Emergency Agent",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:190",
+    "file": "TASKMASTER_TODO.md",
+    "line": 190,
+    "title": "Threat Detection Agent",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:191",
+    "file": "TASKMASTER_TODO.md",
+    "line": 191,
+    "title": "Multilingual Agent (Maltese/Arabic/Italian)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; OpenAI Speech-to-Speech Integration"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:194",
+    "file": "TASKMASTER_TODO.md",
+    "line": 194,
+    "title": "**Real-time stress analysis** with 0-100% scoring",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; Emotional Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:195",
+    "file": "TASKMASTER_TODO.md",
+    "line": 195,
+    "title": "**Panic detection** from breathing patterns",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; Emotional Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:196",
+    "file": "TASKMASTER_TODO.md",
+    "line": 196,
+    "title": "**Voice degradation tracking** over time",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; Emotional Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:197",
+    "file": "TASKMASTER_TODO.md",
+    "line": 197,
+    "title": "**Accent preservation** for Maltese speakers",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; Emotional Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:198",
+    "file": "TASKMASTER_TODO.md",
+    "line": 198,
+    "title": "**Code-switching detection** (language mixing)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; Emotional Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:199",
+    "file": "TASKMASTER_TODO.md",
+    "line": 199,
+    "title": "**Background audio analysis** (crying, water, alarms)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; Emotional Intelligence Features"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:202",
+    "file": "TASKMASTER_TODO.md",
+    "line": 202,
+    "title": "**Emotion meters** (stress, panic, exhaustion gauges)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Dashboard Components"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:203",
+    "file": "TASKMASTER_TODO.md",
+    "line": 203,
+    "title": "**Voice fingerprint display** with pattern matching",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Dashboard Components"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:204",
+    "file": "TASKMASTER_TODO.md",
+    "line": 204,
+    "title": "**Geographic emotion heatmap** of Malta",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Dashboard Components"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:205",
+    "file": "TASKMASTER_TODO.md",
+    "line": 205,
+    "title": "**Alert timeline** with emotion context",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Dashboard Components"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:206",
+    "file": "TASKMASTER_TODO.md",
+    "line": 206,
+    "title": "**3D emotion space** visualization (WebGL)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Dashboard Components"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:207",
+    "file": "TASKMASTER_TODO.md",
+    "line": 207,
+    "title": "**Audio playback** with emotion overlay",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Dashboard Components"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:210",
+    "file": "TASKMASTER_TODO.md",
+    "line": 210,
+    "title": "**Emotion-triggered thresholds** (configurable)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Alert System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:211",
+    "file": "TASKMASTER_TODO.md",
+    "line": 211,
+    "title": "**Multi-level alerts** (warning, critical, emergency)",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Alert System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:212",
+    "file": "TASKMASTER_TODO.md",
+    "line": 212,
+    "title": "**Smart notifications** with context",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Alert System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:213",
+    "file": "TASKMASTER_TODO.md",
+    "line": 213,
+    "title": "**Direct emergency service integration**",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Alert System"
+  },
+  {
+    "id": "TASKMASTER_TODO.md:214",
+    "file": "TASKMASTER_TODO.md",
+    "line": 214,
+    "title": "**Historical emotion analysis** for patterns",
+    "done": false,
+    "section": "🎯 RF DIGITAL FORENSICS TOOLKIT - MASTER TODO LIST&#62; 🧠 PHASE 0: S2S EMOTIONAL INTELLIGENCE INTEGRATION (HIGHEST PRIORITY!)&#62; S2S Alert System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:29",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 29,
+    "title": "**Configure OpenWebRX+ for Kenneth** - See `/docs/kenneth-websdr-implementation.md` Phase 1",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; OpenWebRX+ Integration [FROM IMPLEMENTATION GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:30",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 30,
+    "title": "**Create config/openwebrx/config_webrx.py** with Malta frequencies",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; OpenWebRX+ Integration [FROM IMPLEMENTATION GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:31",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 31,
+    "title": "**Implement start_kenneth_websdr.py** launcher script",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; OpenWebRX+ Integration [FROM IMPLEMENTATION GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:32",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 32,
+    "title": "**Test OpenWebRX+ connection** at http://localhost:8073",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; OpenWebRX+ Integration [FROM IMPLEMENTATION GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:35",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 35,
+    "title": "**Initialize Next.js project** with TypeScript and App Router",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:39",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 39,
+    "title": "**Install shadcn/ui** with all components",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:44",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 44,
+    "title": "**Add Radix UI primitives** for low-level control",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:45",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 45,
+    "title": "**Configure Tailwind** for dark theme with RF-inspired colors",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:46",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 46,
+    "title": "**Setup Framer Motion** for smooth animations",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:47",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 47,
+    "title": "**Add WebGL support** via Three.js for waterfall display",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:48",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 48,
+    "title": "**Configure Zustand** for global state management",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:49",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 49,
+    "title": "**Setup React Query** for API data fetching",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:50",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 50,
+    "title": "**Add Socket.io client** for real-time WebSocket streams",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 0: MODERN FRONTEND STACK SETUP [IMMEDIATE]&#62; Next.js 14+ Application Setup"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:79",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 79,
+    "title": "**Create WaterfallCanvas.tsx** with Three.js/WebGL",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:80",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 80,
+    "title": "**Implement real-time FFT data streaming** via WebSocket",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:81",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 81,
+    "title": "**Add GPU-accelerated rendering** for 60fps performance",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:82",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 82,
+    "title": "**Color mapping controls** (viridis, plasma, jet, custom)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:83",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 83,
+    "title": "**Zoom/pan functionality** with mouse wheel/drag",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:84",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 84,
+    "title": "**Signal strength indicators** with dB scale",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:85",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 85,
+    "title": "**Frequency markers** with labels",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:86",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 86,
+    "title": "**Time axis** with adjustable history depth",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:87",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 87,
+    "title": "**Signal detection overlays** highlighting active frequencies",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; WebGL Waterfall Display Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:90",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 90,
+    "title": "**Create SpectrumDisplay.tsx** with Canvas API",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:91",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 91,
+    "title": "**Real-time FFT magnitude plot** with smoothing",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:92",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 92,
+    "title": "**Peak detection** with frequency labels",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:93",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 93,
+    "title": "**Averaging modes** (none, exponential, peak hold)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:94",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 94,
+    "title": "**Reference level adjustment** (-120 to 0 dBm)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:95",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 95,
+    "title": "**Bandwidth markers** for signal width",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:96",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 96,
+    "title": "**Noise floor calculation** and display",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:97",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 97,
+    "title": "**Max hold trace** option",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Spectrum Analyzer Component"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:100",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 100,
+    "title": "**FrequencyTuner.tsx** with shadcn Slider",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Frequency Control Panel"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:101",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 101,
+    "title": "**Direct frequency input** with validation",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Frequency Control Panel"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:102",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 102,
+    "title": "**Band presets dropdown** using shadcn Select",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Frequency Control Panel"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:107",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 107,
+    "title": "**Step size selector** (1 Hz to 1 MHz)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Frequency Control Panel"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:108",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 108,
+    "title": "**Center/span controls** for zoom",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Frequency Control Panel"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:109",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 109,
+    "title": "**Bookmark functionality** for favorite frequencies",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Frequency Control Panel"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:110",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 110,
+    "title": "**Scan list management** with priority ordering",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Frequency Control Panel"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:113",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 113,
+    "title": "**AudioPanel.tsx** with demodulation controls",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:114",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 114,
+    "title": "**Mode selector** (AM/FM/SSB/CW/Digital)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:115",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 115,
+    "title": "**Volume slider** with VU meter",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:116",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 116,
+    "title": "**Squelch control** with threshold indicator",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:117",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 117,
+    "title": "**Audio filters** (high pass, low pass, notch)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:118",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 118,
+    "title": "**Recording controls** with buffer status",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:119",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 119,
+    "title": "**Noise reduction toggle** (ElevenLabs integration)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:120",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 120,
+    "title": "**Audio visualizer** waveform/spectrum",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎨 PHASE 1: CORE WEBSDR UI COMPONENTS [WEEK 1]&#62; Audio Controls"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:127",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 127,
+    "title": "**Implement kenneth_intelligent_scanner.py** - See `/docs/kenneth-websdr-implementation.md` Phase 2",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:128",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 128,
+    "title": "**Create KennethScanner class** with mission-aware priorities",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:129",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 129,
+    "title": "**Configure Malta-specific frequencies** with emergency priorities",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:130",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 130,
+    "title": "**Implement distress_patterns** dictionary (explicit/implicit/behavioral)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:131",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 131,
+    "title": "**Implement threat_patterns** dictionary (keywords/suspicious)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:132",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 132,
+    "title": "**Create assess_distress()** function (0-10 scoring)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:133",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 133,
+    "title": "**Create assess_threat()** function (0-10 scoring)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:134",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 134,
+    "title": "**Build handle_distress()** and handle_threat() response handlers",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Automated Scanning Engine [IMPLEMENTED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:137",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 137,
+    "title": "**Priority frequencies dictionary** - Marine Ch16, Aviation Emergency, DSC Ch70",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:138",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 138,
+    "title": "**Malta maritime frequencies** - Port Control, Navigation Safety, AIS channels",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:139",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 139,
+    "title": "**Local broadcast monitoring** - Magic Malta, Calypso Gozo",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:140",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 140,
+    "title": "**UHF surveillance bands** - 450-470 MHz business/private",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:141",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 141,
+    "title": "**Time-based prioritization** (business hours, night watch)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:142",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 142,
+    "title": "**Weather-dependent adjustments** (skip aviation in storms)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:143",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 143,
+    "title": "**Historical activity patterns** learning",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:144",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 144,
+    "title": "**Geofenced frequency sets** based on location",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Smart Frequency Lists [CONFIGURED IN GUIDE]"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:147",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 147,
+    "title": "**SignalClassifier.ts** with TensorFlow.js",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Signal Classification Pipeline"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:148",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 148,
+    "title": "**Load pre-trained models** for modulation recognition",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Signal Classification Pipeline"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:149",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 149,
+    "title": "**Real-time inference** on FFT data",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Signal Classification Pipeline"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:150",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 150,
+    "title": "**Confidence scoring** with thresholds",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Signal Classification Pipeline"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:151",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 151,
+    "title": "**Unknown signal flagging** for human review",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Signal Classification Pipeline"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:152",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 152,
+    "title": "**Protocol detection** (AIS, ACARS, POCSAG, etc.)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Signal Classification Pipeline"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:153",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 153,
+    "title": "**RF fingerprinting** for device identification",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📡 PHASE 2: INTELLIGENT FREQUENCY HOPPING [WEEK 2]&#62; Signal Classification Pipeline"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:160",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 160,
+    "title": "**DistressDetector.tsx** alert component",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Distress Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:161",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 161,
+    "title": "**Multi-pattern detection** beyond explicit calls",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Distress Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:166",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 166,
+    "title": "**Sentiment analysis** integration with Whisper",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Distress Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:167",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 167,
+    "title": "**Multi-language support** starting with Maltese",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Distress Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:168",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 168,
+    "title": "**Alert prioritization** based on severity",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Distress Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:169",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 169,
+    "title": "**Auto-transcription** of distress calls",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Distress Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:170",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 170,
+    "title": "**Location estimation** from signal strength",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Distress Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:173",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 173,
+    "title": "**ThreatAnalyzer.tsx** monitoring component",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:174",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 174,
+    "title": "**Keyword detection** across languages",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:175",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 175,
+    "title": "**Pattern matching** for criminal activity",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:176",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 176,
+    "title": "**Voice identification** with speaker diarization",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:177",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 177,
+    "title": "**Encrypted communication detection**",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:178",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 178,
+    "title": "**Jamming attempt identification**",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:179",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 179,
+    "title": "**Replay attack detection**",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:180",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 180,
+    "title": "**Side-channel analysis** indicators",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Threat Detection System"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:183",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 183,
+    "title": "**AlertDashboard.tsx** using shadcn Card/Table",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:184",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 184,
+    "title": "**Real-time alert feed** with WebSocket updates",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:185",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 185,
+    "title": "**Alert categorization** (distress/threat/anomaly)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:186",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 186,
+    "title": "**Severity indicators** with color coding",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:187",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 187,
+    "title": "**Response tracking** with timestamps",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:188",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 188,
+    "title": "**Alert history** with search/filter",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:189",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 189,
+    "title": "**Export functionality** for reports",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:190",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 190,
+    "title": "**SMS/Email integration** for critical alerts",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚨 PHASE 3: KENNETH MISSION INTEGRATION [WEEK 3]&#62; Alert Management Dashboard"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:197",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 197,
+    "title": "**NoiseReduction.tsx** control panel",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; ElevenLabs Integration UI"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:198",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 198,
+    "title": "**Quality selector** (draft/standard/high)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; ElevenLabs Integration UI"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:199",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 199,
+    "title": "**Processing status** indicators",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; ElevenLabs Integration UI"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:200",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 200,
+    "title": "**Before/after comparison** player",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; ElevenLabs Integration UI"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:201",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 201,
+    "title": "**Batch processing queue** management",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; ElevenLabs Integration UI"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:202",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 202,
+    "title": "**Cost tracking** display",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; ElevenLabs Integration UI"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:203",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 203,
+    "title": "**Cache management** interface",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; ElevenLabs Integration UI"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:206",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 206,
+    "title": "**TranscriptionPanel.tsx** with Whisper integration",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Transcription Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:207",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 207,
+    "title": "**Real-time transcription** display",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Transcription Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:208",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 208,
+    "title": "**Confidence highlighting** with color coding",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Transcription Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:209",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 209,
+    "title": "**Call sign extraction** and database lookup",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Transcription Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:210",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 210,
+    "title": "**Language detection** indicator",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Transcription Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:211",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 211,
+    "title": "**Edit/correction interface** for training",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Transcription Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:212",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 212,
+    "title": "**Export to database** functionality",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Transcription Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:215",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 215,
+    "title": "**AudioForensics.tsx** analysis suite",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Audio Forensics Tools"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:216",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 216,
+    "title": "**Spectrogram display** with annotations",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Audio Forensics Tools"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:217",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 217,
+    "title": "**Voice print analysis** for speaker ID",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Audio Forensics Tools"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:218",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 218,
+    "title": "**Background noise classification**",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Audio Forensics Tools"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:219",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 219,
+    "title": "**Audio enhancement controls**",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Audio Forensics Tools"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:220",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 220,
+    "title": "**Timestamp alignment** with RF metadata",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Audio Forensics Tools"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:221",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 221,
+    "title": "**Evidence packaging** for legal use",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔊 PHASE 4: AUDIO PROCESSING PIPELINE [WEEK 4]&#62; Audio Forensics Tools"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:228",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 228,
+    "title": "**Setup Prisma ORM** with TypeScript types",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; PostgreSQL/TimescaleDB Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:229",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 229,
+    "title": "**Create database schema** for forensics",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; PostgreSQL/TimescaleDB Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:235",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 235,
+    "title": "**API routes** for CRUD operations",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; PostgreSQL/TimescaleDB Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:236",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 236,
+    "title": "**Full-text search** implementation",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; PostgreSQL/TimescaleDB Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:237",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 237,
+    "title": "**Time-series queries** optimization",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; PostgreSQL/TimescaleDB Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:238",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 238,
+    "title": "**Data retention policies** configuration",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; PostgreSQL/TimescaleDB Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:241",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 241,
+    "title": "**SignalArchive.tsx** browser component",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; Signal Archive Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:242",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 242,
+    "title": "**Search interface** with advanced filters",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; Signal Archive Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:243",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 243,
+    "title": "**Playback controls** for recorded signals",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; Signal Archive Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:244",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 244,
+    "title": "**Metadata display** panels",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; Signal Archive Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:245",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 245,
+    "title": "**Export functionality** (WAV, IQ, CSV)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; Signal Archive Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:246",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 246,
+    "title": "**Batch operations** for analysis",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; Signal Archive Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:247",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 247,
+    "title": "**Chain of custody** tracking",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 💾 PHASE 5: DATABASE & STORAGE [WEEK 5]&#62; Signal Archive Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:254",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 254,
+    "title": "**Dashboard.tsx** with responsive grid",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Main Dashboard Layout"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:255",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 255,
+    "title": "**Mission status banner** \"KENNETH - Catching Bad Guys | Saving Lives\"",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Main Dashboard Layout"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:256",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 256,
+    "title": "**Multi-pane layout** with resizable panels",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Main Dashboard Layout"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:262",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 262,
+    "title": "**Dark theme** optimized for long monitoring sessions",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Main Dashboard Layout"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:263",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 263,
+    "title": "**Fullscreen mode** support",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Main Dashboard Layout"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:264",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 264,
+    "title": "**Multi-monitor** layout options",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Main Dashboard Layout"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:267",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 267,
+    "title": "**StatsPanel.tsx** with shadcn Card",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Statistics & Metrics"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:268",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 268,
+    "title": "**Signal count** by classification",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Statistics & Metrics"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:269",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 269,
+    "title": "**Alert statistics** (threats/distress/resolved)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Statistics & Metrics"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:270",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 270,
+    "title": "**System performance** metrics",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Statistics & Metrics"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:271",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 271,
+    "title": "**Coverage heatmap** by frequency/time",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Statistics & Metrics"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:272",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 272,
+    "title": "**Success metrics** for mission goals",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Statistics & Metrics"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:273",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 273,
+    "title": "**API usage** tracking",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Statistics & Metrics"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:276",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 276,
+    "title": "**LocationMap.tsx** with Leaflet",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Map Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:277",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 277,
+    "title": "**Malta base station** marker",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Map Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:278",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 278,
+    "title": "**Signal source triangulation** display",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Map Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:279",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 279,
+    "title": "**Vessel tracking** from AIS data",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Map Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:280",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 280,
+    "title": "**Aircraft tracking** from ADS-B",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Map Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:281",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 281,
+    "title": "**Alert locations** with clustering",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Map Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:282",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 282,
+    "title": "**Coverage area** visualization",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🖥️ PHASE 6: REAL-TIME MONITORING DASHBOARD [WEEK 6]&#62; Map Integration"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:289",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 289,
+    "title": "**Create Dockerfile** for Next.js app",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Docker Containerization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:290",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 290,
+    "title": "**Docker Compose** for full stack",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Docker Containerization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:296",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 296,
+    "title": "**Environment configuration** management",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Docker Containerization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:297",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 297,
+    "title": "**Volume mapping** for recordings",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Docker Containerization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:298",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 298,
+    "title": "**Network configuration** for SDR access",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Docker Containerization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:301",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 301,
+    "title": "**Code splitting** for faster initial load",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Performance Optimization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:302",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 302,
+    "title": "**Image optimization** with next/image",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Performance Optimization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:303",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 303,
+    "title": "**API route caching** with Redis",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Performance Optimization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:304",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 304,
+    "title": "**WebSocket connection pooling**",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Performance Optimization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:305",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 305,
+    "title": "**Web Worker** for heavy computations",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Performance Optimization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:306",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 306,
+    "title": "**PWA configuration** for offline capability",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; Performance Optimization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:309",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 309,
+    "title": "**Update UI for 10 channels** display",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; KrakenSDR Multi-Channel Expansion"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:310",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 310,
+    "title": "**Channel selector** component",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; KrakenSDR Multi-Channel Expansion"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:311",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 311,
+    "title": "**Multi-waterfall** synchronized view",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; KrakenSDR Multi-Channel Expansion"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:312",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 312,
+    "title": "**Cross-channel correlation** tools",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; KrakenSDR Multi-Channel Expansion"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:313",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 313,
+    "title": "**Load balancing** for processing",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; KrakenSDR Multi-Channel Expansion"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:314",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 314,
+    "title": "**Channel assignment** automation",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🚀 PHASE 7: DEPLOYMENT & SCALING [WEEK 7]&#62; KrakenSDR Multi-Channel Expansion"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:321",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 321,
+    "title": "**NextAuth.js** integration",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Authentication & Authorization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:322",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 322,
+    "title": "**Role-based access** (admin/operator/viewer)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Authentication & Authorization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:323",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 323,
+    "title": "**API key management** interface",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Authentication & Authorization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:324",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 324,
+    "title": "**Audit logging** for all actions",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Authentication & Authorization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:325",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 325,
+    "title": "**Session management** with timeout",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Authentication & Authorization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:326",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 326,
+    "title": "**Two-factor authentication** option",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Authentication & Authorization"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:329",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 329,
+    "title": "**Recording consent** notices",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Legal Compliance"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:330",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 330,
+    "title": "**Data retention** policy enforcement",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Legal Compliance"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:331",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 331,
+    "title": "**Export controls** for evidence",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Legal Compliance"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:332",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 332,
+    "title": "**Chain of custody** documentation",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Legal Compliance"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:333",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 333,
+    "title": "**Privacy controls** for non-threat signals",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Legal Compliance"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:334",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 334,
+    "title": "**Regulatory compliance** checks",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🔐 PHASE 8: SECURITY & COMPLIANCE [WEEK 8]&#62; Legal Compliance"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:341",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 341,
+    "title": "**Responsive design** for all components",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Mobile Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:342",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 342,
+    "title": "**Touch-optimized** controls",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Mobile Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:343",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 343,
+    "title": "**Mobile-specific layout** with tabs",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Mobile Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:344",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 344,
+    "title": "**Gesture controls** for waterfall",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Mobile Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:345",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 345,
+    "title": "**Notification support** for alerts",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Mobile Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:346",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 346,
+    "title": "**Offline mode** with sync",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Mobile Interface"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:349",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 349,
+    "title": "**Service worker** implementation",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Progressive Web App"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:350",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 350,
+    "title": "**Offline caching** strategy",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Progressive Web App"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:351",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 351,
+    "title": "**Background sync** for alerts",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Progressive Web App"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:352",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 352,
+    "title": "**Push notifications** setup",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Progressive Web App"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:353",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 353,
+    "title": "**App manifest** configuration",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Progressive Web App"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:354",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 354,
+    "title": "**Install prompts** UI",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 📱 PHASE 9: MOBILE & RESPONSIVE [WEEK 9]&#62; Progressive Web App"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:361",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 361,
+    "title": "**Unit tests** with Jest",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Testing Suite"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:362",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 362,
+    "title": "**Component tests** with React Testing Library",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Testing Suite"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:363",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 363,
+    "title": "**E2E tests** with Playwright",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Testing Suite"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:364",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 364,
+    "title": "**Performance tests** for real-time features",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Testing Suite"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:365",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 365,
+    "title": "**Load testing** for concurrent users",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Testing Suite"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:366",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 366,
+    "title": "**Security testing** for vulnerabilities",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Testing Suite"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:369",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 369,
+    "title": "**User manual** with screenshots",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Documentation"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:370",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 370,
+    "title": "**API documentation** with examples",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Documentation"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:371",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 371,
+    "title": "**Deployment guide** for production",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Documentation"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:372",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 372,
+    "title": "**Troubleshooting guide** for common issues",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Documentation"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:373",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 373,
+    "title": "**Video tutorials** for operators",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Documentation"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:374",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 374,
+    "title": "**Quick reference** cards",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🧪 PHASE 10: TESTING & DOCUMENTATION [WEEK 10]&#62; Documentation"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:381",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 381,
+    "title": "60 FPS waterfall rendering",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Technical Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:382",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 382,
+    "title": "<100ms latency for audio streaming",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Technical Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:383",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 383,
+    "title": "99.9% uptime for monitoring",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Technical Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:384",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 384,
+    "title": "<5 second alert response time",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Technical Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:385",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 385,
+    "title": "Support for 10+ concurrent users",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Technical Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:386",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 386,
+    "title": "1TB+ signal archive capacity",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Technical Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:389",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 389,
+    "title": "Detect 100% of emergency calls",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Mission Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:390",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 390,
+    "title": "<1% false positive rate for threats",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Mission Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:391",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 391,
+    "title": "5-minute response time for distress",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Mission Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:392",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 392,
+    "title": "Multi-language support (5+ languages)",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Mission Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:393",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 393,
+    "title": "24/7 autonomous operation",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Mission Goals"
+  },
+  {
+    "id": "TASKMASTER_WEBSDR_TODO.md:394",
+    "file": "TASKMASTER_WEBSDR_TODO.md",
+    "line": 394,
+    "title": "Legal evidence quality recordings",
+    "done": false,
+    "section": "🎯 KENNETH - OpenWebRX+ INTEGRATION TASK LIST&#62; 🎯 SUCCESS METRICS&#62; Mission Goals"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:6",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 6,
+    "title": "**Install OpenAI Realtime SDK**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 1: OpenAI S2S Setup (IMMEDIATE)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:11",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 11,
+    "title": "**Configure API Keys** in `.env` file",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 1: OpenAI S2S Setup (IMMEDIATE)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:12",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 12,
+    "title": "**Test S2S with sample audio** from Malta captures",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 1: OpenAI S2S Setup (IMMEDIATE)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:13",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 13,
+    "title": "**Benchmark emotion detection latency** (<500ms target)",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 1: OpenAI S2S Setup (IMMEDIATE)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:16",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 16,
+    "title": "**Create SDR++ to S2S bridge**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 2: Audio Pipeline Integration (THIS WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:21",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 21,
+    "title": "**Implement ring buffer** for context (30 seconds)",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 2: Audio Pipeline Integration (THIS WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:22",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 22,
+    "title": "**Build emotional analysis engine**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 2: Audio Pipeline Integration (THIS WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:32",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 32,
+    "title": "**Kenneth Main Agent** - Primary monitor",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 3: Multi-Agent System (NEXT WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:33",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 33,
+    "title": "**Maritime Distress Agent** - Specialized for boats",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 3: Multi-Agent System (NEXT WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:34",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 34,
+    "title": "**Aviation Emergency Agent** - Pilot-specific patterns",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 3: Multi-Agent System (NEXT WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:35",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 35,
+    "title": "**Threat Detection Agent** - Criminal activity",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 3: Multi-Agent System (NEXT WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:36",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 36,
+    "title": "**Multilingual Agent** - Maltese/Arabic/Italian",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 3: Multi-Agent System (NEXT WEEK)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:39",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 39,
+    "title": "**Emotion Meters Panel**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 4: Enhanced UI with Emotions (2 WEEKS)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:45",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 45,
+    "title": "**Voice Fingerprint Display**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 4: Enhanced UI with Emotions (2 WEEKS)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:50",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 50,
+    "title": "**Geographic Emotion Heatmap**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 4: Enhanced UI with Emotions (2 WEEKS)"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:56",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 56,
+    "title": "**Emotion-triggered alerts**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 5: Alert System Enhancement"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:61",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 61,
+    "title": "**Smart notifications**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🚨 CRITICAL S2S INTEGRATION TASKS (GAME-CHANGER!)&#62; Phase 5: Alert System Enhancement"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:69",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 69,
+    "title": "**3D Emotion Space** (WebGL)",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🎨 UI/UX ENHANCEMENTS FOR S2S&#62; Emotion Visualization Components"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:75",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 75,
+    "title": "**Voiceprint Comparison**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🎨 UI/UX ENHANCEMENTS FOR S2S&#62; Emotion Visualization Components"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:81",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 81,
+    "title": "**Split-screen mode**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🎨 UI/UX ENHANCEMENTS FOR S2S&#62; Dashboard Improvements"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:85",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 85,
+    "title": "**Mission Control View**",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🎨 UI/UX ENHANCEMENTS FOR S2S&#62; Dashboard Improvements"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:97",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 97,
+    "title": "Create `kenneth_s2s_config.yaml`",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; S2S Configuration Files"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:98",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 98,
+    "title": "Define emotion thresholds",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; S2S Configuration Files"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:99",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 99,
+    "title": "Set up language preferences",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; S2S Configuration Files"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:100",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 100,
+    "title": "Configure agent handoff rules",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; S2S Configuration Files"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:103",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 103,
+    "title": "`POST /api/s2s/analyze` - Send audio for analysis",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; API Endpoints for S2S"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:104",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 104,
+    "title": "`GET /api/s2s/emotions` - Current emotion state",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; API Endpoints for S2S"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:105",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 105,
+    "title": "`WS /api/s2s/stream` - Real-time emotion stream",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; API Endpoints for S2S"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:106",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 106,
+    "title": "`GET /api/s2s/history` - Historical emotion data",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; API Endpoints for S2S"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:109",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 109,
+    "title": "Create test set of distress recordings",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; Testing & Validation"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:110",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 110,
+    "title": "Validate emotion detection accuracy",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; Testing & Validation"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:111",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 111,
+    "title": "Benchmark processing speed",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; Testing & Validation"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:112",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 112,
+    "title": "Test multilingual capabilities",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 🔧 TECHNICAL IMPLEMENTATION&#62; Testing & Validation"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:116",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 116,
+    "title": "**Emotion Detection Rate** - emotions/second",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📊 METRICS TO TRACK"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:117",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 117,
+    "title": "**Stress Event Correlation** - with actual emergencies",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📊 METRICS TO TRACK"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:118",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 118,
+    "title": "**False Positive Rate** - incorrect panic detection",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📊 METRICS TO TRACK"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:119",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 119,
+    "title": "**Language Accuracy** - correct language/accent ID",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📊 METRICS TO TRACK"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:120",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 120,
+    "title": "**Response Time** - alert generation latency",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📊 METRICS TO TRACK"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:132",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 132,
+    "title": "S2S Integration Guide",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📝 DOCUMENTATION NEEDED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:133",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 133,
+    "title": "Emotion Threshold Tuning",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📝 DOCUMENTATION NEEDED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:134",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 134,
+    "title": "Agent Prompt Engineering",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📝 DOCUMENTATION NEEDED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:135",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 135,
+    "title": "API Documentation",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📝 DOCUMENTATION NEEDED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:136",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 136,
+    "title": "User Guide for Emotion Panel",
+    "done": false,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; 📝 DOCUMENTATION NEEDED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:141",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 141,
+    "title": "SDR++ with RSPdx-R2 working",
+    "done": true,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; ✅ RECENTLY COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:142",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 142,
+    "title": "14-bit ADC capturing clear audio",
+    "done": true,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; ✅ RECENTLY COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:143",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 143,
+    "title": "Malta frequencies identified",
+    "done": true,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; ✅ RECENTLY COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:144",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 144,
+    "title": "Basic dashboard created",
+    "done": true,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; ✅ RECENTLY COMPLETED"
+  },
+  {
+    "id": "TASKMASTER_S2S_TODO.md:145",
+    "file": "TASKMASTER_S2S_TODO.md",
+    "line": 145,
+    "title": "ElevenLabs audio enhancement integrated",
+    "done": true,
+    "section": "🎯 KENNETH S2S INTEGRATION - PRIORITY TODO LIST&#62; ✅ RECENTLY COMPLETED"
+  }
+]

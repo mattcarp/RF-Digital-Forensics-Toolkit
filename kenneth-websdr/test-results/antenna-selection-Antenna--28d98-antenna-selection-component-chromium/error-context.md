@@ -7,9 +7,10 @@
       - generic:
         - generic:
           - heading [level=1]: Kenneth SDR
-          - generic: OpenWebRX+ v2.1
+          - generic:
+            - generic: OpenWebRX+ v2.1
         - generic:
-          - generic: Connected
+          - generic: Disconnected
           - button:
             - img
     - generic:
@@ -67,7 +68,8 @@
                 - generic: RF Gain
                 - generic: 32.8 dB
               - generic:
-                - slider
+                - generic:
+                  - slider
             - generic:
               - generic: AGC
               - switch
@@ -97,44 +99,251 @@
                     - generic: Primary
                 - img
             - generic:
-              - heading [level=4]: Malta Mission Frequencies
+              - heading [level=4]:
+                - generic: Malta Maritime & Mission Frequencies
+                - generic: "15"
               - generic:
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Channel 16
+                      - generic: Distress
+                      - generic: PRIORITY
+                    - generic:
+                      - generic: 156.800 MHz
+                      - generic: International Distress & Calling
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Channel 70 (DSC)
+                      - generic: DSC
+                      - generic: PRIORITY
+                    - generic:
+                      - generic: 156.525 MHz
+                      - generic: Digital Selective Calling Distress
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: SAR Ops
+                      - generic: SAR
+                      - generic: PRIORITY
+                    - generic:
+                      - generic: 156.300 MHz
+                      - generic: Search & Rescue Operations
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Coast Guard
+                      - generic: Coast
+                      - generic: PRIORITY
+                    - generic:
+                      - generic: 156.700 MHz
+                      - generic: Malta Coast Guard Ops
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: AIS 1
+                      - generic: AIS
+                    - generic:
+                      - generic: 161.975 MHz
+                      - generic: Ship Tracking Primary
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: AIS 2
+                      - generic: AIS
+                    - generic:
+                      - generic: 162.025 MHz
+                      - generic: Ship Tracking Secondary
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Grand Harbour VTS
+                      - generic: Port
+                    - generic:
+                      - generic: 156.750 MHz
+                      - generic: Vessel Traffic Service
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Ferry Ops
+                      - generic: Port
+                    - generic:
+                      - generic: 156.850 MHz
+                      - generic: Local Ferry Coordination
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Port Services
+                      - generic: Port
+                    - generic:
+                      - generic: 156.600 MHz
+                      - generic: Support & Logistics
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Working Ch 08
+                      - generic: Working
+                    - generic:
+                      - generic: 156.400 MHz
+                      - generic: Port / Ship Ops
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Working Ch 72
+                      - generic: Working
+                    - generic:
+                      - generic: 156.625 MHz
+                      - generic: Ship-to-Ship
+                - button:
+                  - generic:
+                    - generic:
+                      - generic: Aviation Guard
+                      - generic: Aviation
+                    - generic:
+                      - generic: 121.500 MHz
+                      - generic: International Aviation Emergency
                 - button:
                   - generic:
                     - generic:
                       - generic: Magic Malta
                       - generic: FM
-                    - generic: 103.7 MHz
+                    - generic:
+                      - generic: 103.700 MHz
                 - button:
                   - generic:
                     - generic:
                       - generic: Calypso Radio
                       - generic: FM
-                    - generic: 91 MHz
+                    - generic:
+                      - generic: 91.000 MHz
                 - button:
                   - generic:
                     - generic:
                       - generic: Radio Malta
                       - generic: FM
-                    - generic: 89.7 MHz
+                    - generic:
+                      - generic: 89.700 MHz
+        - generic:
+          - generic:
+            - heading [level=3]:
+              - img
+              - text: Malta Maritime Frequencies
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img
+                  - generic:
+                    - generic: Emergency & Distress
+                    - generic: International emergency and distress frequencies
+                - generic: "3"
+              - generic:
                 - button:
                   - generic:
-                    - generic:
-                      - generic: Marine CH16
-                      - generic: Emergency
-                    - generic: 156.8 MHz
+                    - generic: Channel 16
+                    - generic: PRIORITY
+                  - generic: 156.800 MHz
+                  - generic: Distress & Calling
                 - button:
                   - generic:
-                    - generic:
-                      - generic: Aviation Guard
-                      - generic: Emergency
-                    - generic: 121.5 MHz
+                    - generic: Channel 70
+                    - generic: PRIORITY
+                  - generic: 156.525 MHz
+                  - generic: DSC Distress Digital
                 - button:
                   - generic:
-                    - generic:
-                      - generic: DSC CH70
-                      - generic: Digital
-                    - generic: 156.525 MHz
+                    - generic: 121.500 MHz
+                  - generic: 121.500 MHz
+                  - generic: Aviation Emergency Guard
+            - generic:
+              - generic:
+                - generic:
+                  - img
+                  - generic:
+                    - generic: Malta Coast Guard & SAR
+                    - generic: National coordination & rescue operations
+                - generic: "2"
+              - generic:
+                - button:
+                  - generic:
+                    - generic: SAR
+                    - generic: PRIORITY
+                  - generic: 156.300 MHz
+                  - generic: Search & Rescue Ops
+                - button:
+                  - generic:
+                    - generic: Coast Guard
+                    - generic: PRIORITY
+                  - generic: 156.700 MHz
+                  - generic: Malta Coast Guard Operations
+            - generic:
+              - generic:
+                - generic:
+                  - img
+                  - generic:
+                    - generic: AIS Ship Tracking
+                    - generic: Automatic Identification System channels
+                - generic: "2"
+              - generic:
+                - button:
+                  - generic:
+                    - generic: AIS 1
+                  - generic: 161.975 MHz
+                  - generic: Primary AIS Data
+                - button:
+                  - generic:
+                    - generic: AIS 2
+                  - generic: 162.025 MHz
+                  - generic: Secondary AIS Data
+            - generic:
+              - generic:
+                - generic:
+                  - img
+                  - generic:
+                    - generic: Port & Harbour Operations
+                    - generic: Grand Harbour & Valletta traffic
+                - generic: "3"
+              - generic:
+                - button:
+                  - generic:
+                    - generic: Grand Harbour VTS
+                  - generic: 156.750 MHz
+                  - generic: Vessel Traffic Service
+                - button:
+                  - generic:
+                    - generic: Ferry Ops
+                  - generic: 156.850 MHz
+                  - generic: Local Ferry Coordination
+                - button:
+                  - generic:
+                    - generic: Port Services
+                  - generic: 156.600 MHz
+                  - generic: Support & Services
+            - generic:
+              - generic:
+                - generic:
+                  - img
+                  - generic:
+                    - generic: Mediterranean Shipping Lanes
+                    - generic: High traffic maritime corridors
+                - generic: "3"
+              - generic:
+                - button:
+                  - generic:
+                    - generic: Working CH 06
+                  - generic: 156.300 MHz
+                  - generic: SAR / Working
+                - button:
+                  - generic:
+                    - generic: Working CH 08
+                  - generic: 156.400 MHz
+                  - generic: Port Ops
+                - button:
+                  - generic:
+                    - generic: Working CH 72
+                  - generic: 156.625 MHz
+                  - generic: Ship-to-Ship
         - generic:
           - generic:
             - heading [level=3]:
@@ -226,6 +435,65 @@
                     - generic:
                       - generic: "+25"
                       - generic: Hz
+            - generic:
+              - generic:
+                - heading [level=3]:
+                  - img
+                  - text: Maritime Emergency Monitor
+                - generic: Scanning
+              - generic:
+                - generic:
+                  - generic:
+                    - img
+                    - generic:
+                      - generic: Channel 16 (156.800 MHz)
+                      - generic: Distress & Calling
+                  - generic: ACTIVE
+                - generic:
+                  - generic:
+                    - generic: Voice Activity
+                    - generic: 0%
+                - generic:
+                  - generic:
+                    - img
+                    - generic: DSC CH70 Activity
+                  - generic: QUIET
+                - generic:
+                  - generic: Emergency Quick Tune
+                  - generic:
+                    - button:
+                      - generic: CH16
+                      - generic: "156.8"
+                    - button:
+                      - generic: CH70
+                      - generic: "156.525"
+                    - button:
+                      - generic: SAR
+                      - generic: "156.3"
+                    - button:
+                      - generic: CG
+                      - generic: "156.7"
+                    - button:
+                      - generic: AIS1
+                      - generic: "161.975"
+                    - button:
+                      - generic: AIS2
+                      - generic: "162.025"
+                - generic:
+                  - generic:
+                    - img
+                    - text: Recent Maritime Events
+                  - generic:
+                    - generic: No events detected
+                - generic:
+                  - generic:
+                    - img
+                    - text: Malta SAR & Coast Guard
+                  - list:
+                    - listitem: "Rescue Coordination Centre (RCC Malta): +356 2123 2937"
+                    - listitem: "VHF Distress: CH16 (156.800 MHz)"
+                    - listitem: "DSC Distress: CH70 (156.525 MHz)"
+                    - listitem: EPIRB/406 MHz monitoring integrated via Cospas-Sarsat
         - generic:
           - generic:
             - generic:
@@ -245,12 +513,12 @@
   - alert: Kenneth SDR
   - listbox [ref=e10]:
     - option "Off" [ref=e11]:
-      - generic [ref=e12]: "Off"
-    - option "Light" [ref=e13]:
-      - generic [ref=e14]: Light
-    - option "Moderate" [active] [selected] [ref=e15]:
-      - img [ref=e18]
-      - generic [ref=e20]: Moderate
-    - option "Heavy" [ref=e21]:
-      - generic [ref=e22]: Heavy
+      - generic [ref=e13]: "Off"
+    - option "Light" [ref=e14]:
+      - generic [ref=e16]: Light
+    - option "Moderate" [active] [selected] [ref=e17]:
+      - img [ref=e20]
+      - generic [ref=e22]: Moderate
+    - option "Heavy" [ref=e23]:
+      - generic [ref=e25]: Heavy
 ```

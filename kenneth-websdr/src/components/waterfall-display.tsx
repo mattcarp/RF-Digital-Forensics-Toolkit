@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react';
 
 export function WaterfallDisplay() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number>(0);
   const timeRef = useRef(0);
   const waterfallData = useRef<Uint8Array[]>([]);
 
