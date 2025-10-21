@@ -1,0 +1,296 @@
+name: AI-Powered Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  # ============================================================================
+  # CodeRabbit AI Review (if configured)
+  # ============================================================================
+  coderabbit:
+    name: CodeRabbit AI Review
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: CodeRabbit Review
+        uses: coderabbitai/ai-pr-reviewer@latest
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        with:
+          debug: false
+          review_simple_changes: true
+          review_comment_lgtm: false
+          path_filters: |
+            !*.md
+            !*.txt
+            !.github/**
+
+  # ============================================================================
+  # AI-Powered Test Generation
+  # ============================================================================
+  test-generation:
+    name: AI Test Suggestions
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Get changed Python files
+        id: changed-files
+        run: |
+          # Get list of changed Python files
+          git diff --name-only origin/${{ github.base_ref }}...${{ github.head_ref }} | grep '\.py$' > changed_files.txt || true
+          echo "Changed Python files:"
+          cat changed_files.txt
+
+      - name: Analyze test coverage for changed files
+        run: |
+          pip install coverage pytest
+
+          # Check if changed files have corresponding tests
+          while IFS= read -r file; do
+            if [[ $file == src/* ]]; then
+              # Extract filename without path and extension
+              filename=$(basename "$file" .py)
+              test_file="tests/test_${filename}.py"
+
+              if [ ! -f "$test_file" ]; then
+                echo "⚠️ Missing test file: $test_file for $file"
+                echo "MISSING_TESTS=true" >> $GITHUB_ENV
+              fi
+            fi
+          done < changed_files.txt || true
+
+      - name: Comment on PR about missing tests
+        if: env.MISSING_TESTS == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## ⚠️ Test Coverage Notice
+
+              Some changed files may be missing corresponding test files. Consider adding tests for:
+
+              - Comprehensive unit tests for new functions
+              - Integration tests for API changes
+              - Edge case coverage for RF signal processing
+
+              Run \`pytest tests/ --cov=src/\` to check coverage.`
+            });
+
+  # ============================================================================
+  # Complexity Analysis
+  # ============================================================================
+  complexity-check:
+    name: Code Complexity Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install analysis tools
+        run: |
+          pip install radon xenon
+
+      - name: Run complexity analysis
+        run: |
+          echo "# Code Complexity Report" > complexity-report.md
+          echo "" >> complexity-report.md
+          echo "## Cyclomatic Complexity" >> complexity-report.md
+          radon cc src/ -a -s >> complexity-report.md || true
+          echo "" >> complexity-report.md
+          echo "## Maintainability Index" >> complexity-report.md
+          radon mi src/ -s >> complexity-report.md || true
+
+      - name: Check for high complexity
+        run: |
+          # Fail if average complexity is > 10 (warning only)
+          xenon --max-absolute B --max-modules A --max-average A src/ || echo "⚠️ High complexity detected"
+        continue-on-error: true
+
+      - name: Upload complexity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: complexity-report
+          path: complexity-report.md
+
+      - name: Comment complexity on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('complexity-report.md', 'utf8');
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## 📊 Code Complexity Analysis\n\n${report}\n\n---\n*Lower complexity = easier maintenance*`
+            });
+
+  # ============================================================================
+  # Performance Regression Detection
+  # ============================================================================
+  performance-check:
+    name: Performance Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pytest pytest-benchmark
+          pip install -r requirements-core.txt || true
+
+      - name: Run performance benchmarks
+        run: |
+          # Run any benchmark tests if they exist
+          pytest tests/ -k benchmark --benchmark-json=benchmark.json || echo "ℹ️ No benchmark tests found"
+        continue-on-error: true
+
+      - name: Upload benchmark results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-benchmarks
+          path: benchmark.json
+          retention-days: 30
+
+  # ============================================================================
+  # Documentation Quality Check
+  # ============================================================================
+  docs-quality:
+    name: Documentation Quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install documentation tools
+        run: |
+          pip install interrogate pydocstyle
+
+      - name: Check docstring coverage
+        run: |
+          echo "# Documentation Coverage Report" > docs-report.md
+          interrogate -v src/ >> docs-report.md || true
+
+      - name: Check docstring style
+        run: |
+          pydocstyle src/ >> docs-report.md || echo "⚠️ Docstring style issues found"
+        continue-on-error: true
+
+      - name: Upload docs report
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-report
+          path: docs-report.md
+
+  # ============================================================================
+  # AI Review Summary
+  # ============================================================================
+  ai-review-summary:
+    name: AI Review Summary
+    runs-on: ubuntu-latest
+    needs: [test-generation, complexity-check, performance-check, docs-quality]
+    if: always() && github.event_name == 'pull_request'
+    steps:
+      - name: Download all reports
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+
+      - name: Create comprehensive review summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const summary = `## 🤖 AI-Powered Review Summary
+
+            ### Analysis Complete
+
+            | Check | Status |
+            |-------|--------|
+            | Test Coverage | ${{ needs.test-generation.result }} |
+            | Complexity Analysis | ${{ needs.complexity-check.result }} |
+            | Performance Check | ${{ needs.performance-check.result }} |
+            | Documentation Quality | ${{ needs.docs-quality.result }} |
+
+            ### Next Steps
+
+            1. ✅ Review the complexity analysis for any high-complexity functions
+            2. ✅ Ensure test coverage for new code
+            3. ✅ Check documentation coverage
+            4. ✅ Verify no performance regressions
+
+            📥 **Detailed reports available in workflow artifacts**
+
+            ---
+            *This is an automated analysis. Manual review by a human is still recommended.*
+            `;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: summary
+            });
+
+      - name: Add labels based on analysis
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const labels = [];
+
+            // Add labels based on results
+            if ('${{ needs.test-generation.result }}' !== 'success') {
+              labels.push('needs-tests');
+            }
+
+            if ('${{ needs.complexity-check.result }}' !== 'success') {
+              labels.push('high-complexity');
+            }
+
+            if ('${{ needs.docs-quality.result }}' !== 'success') {
+              labels.push('needs-documentation');
+            }
+
+            if (labels.length > 0) {
+              github.rest.issues.addLabels({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                labels: labels
+              });
+            }
