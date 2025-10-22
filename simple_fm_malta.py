@@ -4,14 +4,16 @@ Simple FM Listener for Malta - Direct Audio Output
 Tunes to Magic Malta 103.7 MHz
 """
 
-import subprocess
-import sys
 import os
 import signal
+import subprocess
+import sys
+
 
 def signal_handler(sig, frame):
-    print('\n✋ Stopping FM reception...')
+    print("\n✋ Stopping FM reception...")
     sys.exit(0)
+
 
 signal.signal(signal.SIGINT, signal_handler)
 
@@ -29,13 +31,13 @@ print()
 print("🔍 Checking tools...")
 
 # Check HackRF
-result = subprocess.run(['which', 'hackrf_transfer'], capture_output=True)
+result = subprocess.run(["which", "hackrf_transfer"], capture_output=True)
 if result.returncode != 0:
     print("❌ hackrf_transfer not found!")
     sys.exit(1)
 
 # Check sox
-result = subprocess.run(['which', 'sox'], capture_output=True)
+result = subprocess.run(["which", "sox"], capture_output=True)
 if result.returncode != 0:
     print("❌ sox not found! Install with: brew install sox")
     sys.exit(1)
@@ -69,11 +71,11 @@ print()
 try:
     # Try live streaming
     result = os.system(cmd1)
-    
+
     if result != 0:
         print("\n⚠️  Live streaming failed. Trying Method 2: Capture and play...")
         os.system(cmd2)
-        
+
 except Exception as e:
     print(f"\n❌ Error: {e}")
     print("\n💡 Alternative: Use SDR++ for better results:")

@@ -4,12 +4,13 @@ ElevenLabs Audio Isolation for RF Captures
 Extreme noise reduction for radio communications
 """
 
+import logging
 import os
 import subprocess
 from pathlib import Path
-from scipy.io import wavfile
+
 import numpy as np
-import logging
+from scipy.io import wavfile
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

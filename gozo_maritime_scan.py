@@ -5,8 +5,8 @@ With large maritime antenna in Xaghra, Gozo
 """
 
 import subprocess
-import time
 import sys
+import time
 
 print("🌊 GOZO MARITIME FREQUENCY SCANNER")
 print("📡 Location: Xaghra, Gozo - with Maritime Antenna")
@@ -35,38 +35,31 @@ frequencies = [
     (157.000, "Marine Ch20 - Port ops"),
     (161.975, "AIS Ch87B - Ship tracking"),
     (162.025, "AIS Ch88B - Ship tracking"),
-    
     # Mediterranean Fishing Frequencies
     (156.525, "Mediterranean Fishing"),
     (156.575, "Mediterranean Fishing"),
     (156.625, "Mediterranean Fishing"),
-    
     # Malta-specific frequencies
     (156.900, "Malta Ports Authority"),
     (156.950, "Malta Maritime"),
     (157.025, "Malta Coast Guard"),
-    
     # Aviation (from your roof antenna)
     (118.120, "Malta Tower"),
     (121.500, "Aviation Emergency"),
     (121.700, "Malta Ground"),
     (124.200, "Malta Approach"),
     (133.900, "Malta Control"),
-    
     # Local FM (to test antenna)
     (89.700, "Radio Malta"),
     (93.700, "Radio Malta 2"),
     (103.700, "Magic Malta"),
-    
     # ISM/IoT bands
     (433.920, "ISM 433MHz"),
     (868.000, "LoRa EU"),
     (915.000, "ISM 915MHz"),
-    
     # Emergency services
     (153.800, "Malta Emergency"),
     (446.000, "PMR446"),
-    
     # ADS-B
     (1090.000, "ADS-B Aircraft"),
 ]
@@ -81,15 +74,17 @@ for freq, desc in frequencies:
     # Use amplifier and high gain for maritime antenna
     cmd = f"timeout 0.5 hackrf_transfer -r - -f {int(freq*1e6)} -s 2000000 -n 1000000 -l 40 -g 47 -a 1 2>&1"
     result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-    
+
     power = -100
     if "average power" in result.stderr:
         try:
-            power_line = [l for l in result.stderr.split('\n') if "average power" in l][0]
+            power_line = [l for l in result.stderr.split("\n") if "average power" in l][
+                0
+            ]
             power = float(power_line.split("average power")[1].split("dBfs")[0].strip())
         except:
             pass
-    
+
     # Signal strength indicator
     if power > -5:
         indicator = "🔥🔥🔥 VERY STRONG!"
@@ -104,7 +99,7 @@ for freq, desc in frequencies:
         indicator = "📻 Weak"
     else:
         indicator = "😴 Nothing"
-    
+
     print(f"{freq:8.3f} | {power:10.1f} | {desc:25s} | {indicator}")
     sys.stdout.flush()
     time.sleep(0.2)

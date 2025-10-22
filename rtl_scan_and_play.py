@@ -5,9 +5,8 @@ Captures audio from each frequency and plays it for evaluation
 """
 
 import subprocess
-import time
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 print("🎯 Real RTL-SDR Voice Frequency Scanner")
 print("=" * 60)
@@ -32,34 +31,34 @@ for i, freq_info in enumerate(frequencies):
     freq_mhz = freq_info["freq"]
     name = freq_info["name"]
     gain = freq_info["gain"]
-    
+
     print(f"\n[{i+1}/{len(frequencies)}] Capturing {freq_mhz} MHz - {name}")
-    
+
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     output_file = capture_dir / f"RTL_CAPTURE_{freq_mhz}MHz_{timestamp}.wav"
-    
+
     # Use rtl_fm to capture and sox to convert to WAV
     print(f"   📡 Tuning to {freq_mhz} MHz...")
-    print(f"   ⏱️  Recording for 5 seconds...")
-    
+    print("   ⏱️  Recording for 5 seconds...")
+
     # RTL-SDR capture command
     cmd = f"timeout 5 rtl_fm -f {freq_mhz}M -M wbfm -s 200000 -r 48000 -g {gain} - | sox -t raw -r 48000 -e signed -b 16 -c 1 - {output_file}"
-    
+
     try:
         subprocess.run(cmd, shell=True, capture_output=True, timeout=7)
-        
+
         if output_file.exists():
             print(f"   ✅ Captured: {output_file.name}")
-            print(f"   🔊 Playing capture...")
-            
+            print("   🔊 Playing capture...")
+
             # Play the captured audio
             subprocess.run(f"afplay {output_file}", shell=True)
-            
-            print(f"   ⏸️  Is this good? (Has voice/music content?)")
-            print(f"   Waiting for your feedback...")
+
+            print("   ⏸️  Is this good? (Has voice/music content?)")
+            print("   Waiting for your feedback...")
             break  # Wait for user feedback before continuing
         else:
-            print(f"   ❌ Capture failed")
+            print("   ❌ Capture failed")
     except Exception as e:
         print(f"   ❌ Error: {e}")
 

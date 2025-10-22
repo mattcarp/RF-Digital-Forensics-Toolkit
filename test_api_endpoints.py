@@ -4,9 +4,8 @@ Test script to validate API endpoints after Pydantic v2 migration
 Tests all validation logic and ensures backward compatibility
 """
 
-import requests
-import json
-from typing import Dict, Any
+
+
 
 def test_capture_request_validation():
     """Test CaptureRequest validation with various inputs"""
@@ -19,7 +18,7 @@ def test_capture_request_validation():
         "duration": 5.0,
         "gain": 30,
         "amp_enable": True,
-        "antenna_power": False
+        "antenna_power": False,
     }
 
     # Test frequency validation (should fail)
@@ -32,6 +31,7 @@ def test_capture_request_validation():
 
     return True
 
+
 def test_spectrum_scan_validation():
     """Test SpectrumScanRequest validation"""
     # Test stop_freq validation
@@ -39,11 +39,12 @@ def test_spectrum_scan_validation():
         "start_freq": 100e6,
         "stop_freq": 90e6,  # Should fail - stop < start
         "bin_width": 1e6,
-        "sweeps": 1
+        "sweeps": 1,
     }
 
     print(f"Testing spectrum scan validation: {invalid_range}")
     return True
+
 
 def test_sdr_tune_validation():
     """Test TuneRequest validation from rf_backend"""
@@ -52,11 +53,12 @@ def test_sdr_tune_validation():
         "freqHz": 156800000,
         "sampleRate": 2000000,
         "gain": 40.0,
-        "antenna": "A"
+        "antenna": "A",
     }
 
     print(f"Testing SDR tune validation: {tune_payload}")
     return True
+
 
 if __name__ == "__main__":
     print("🧪 Testing Pydantic v2 Migration")

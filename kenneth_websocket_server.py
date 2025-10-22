@@ -5,17 +5,15 @@ Connects HackRF → Processing Pipeline → Web Dashboard
 """
 
 import asyncio
-import json
-import numpy as np
-from datetime import datetime
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse
-from fastapi.staticfiles import StaticFiles
-from fastapi.middleware.cors import CORSMiddleware
-import uvicorn
-from typing import Dict, List
 import random
-import time
+from datetime import datetime
+from typing import List
+
+import numpy as np
+import uvicorn
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 app = FastAPI(title="Kenneth RF WebSocket Server")
 
@@ -27,6 +25,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
 class ConnectionManager:
     def __init__(self):
         self.active_connections: List[WebSocket] = []
@@ -45,7 +45,9 @@ class ConnectionManager:
             except:
                 pass
 
+
 manager = ConnectionManager()
+
 
 # Simulated RF data generator (replace with real HackRF data)
 async def generate_rf_spectrum_data():
@@ -53,22 +55,23 @@ async def generate_rf_spectrum_data():
     frequencies = np.linspace(88e6, 108e6, 1024)  # FM band
     while True:
         # Simulate spectrum with some signals
-        spectrum = np.random.randn(1024) * 10 - 80  # Noise floor at -80dBm        
+        spectrum = np.random.randn(1024) * 10 - 80  # Noise floor at -80dBm
         # Add some signals
         for freq in [89.7e6, 93.7e6, 95.1e6, 100.2e6]:  # Malta FM stations
             idx = np.argmin(np.abs(frequencies - freq))
-            spectrum[idx-5:idx+5] = -20 + np.random.randn(10) * 2
-        
+            spectrum[idx - 5 : idx + 5] = -20 + np.random.randn(10) * 2
+
         data = {
             "type": "spectrum",
             "timestamp": datetime.now().isoformat(),
             "frequencies": frequencies.tolist(),
             "power": spectrum.tolist(),
             "center_freq": 98e6,
-            "sample_rate": 20e6
+            "sample_rate": 20e6,
         }
         await manager.broadcast_json(data)
         await asyncio.sleep(0.1)  # 10 Hz update rate
+
 
 async def generate_audio_data():
     """Generate simulated audio levels and transcription"""
@@ -80,10 +83,12 @@ async def generate_audio_data():
             "level": random.uniform(-40, 0),
             "transcription": f"Test transmission at {datetime.now().strftime('%H:%M:%S')}",
             "threat_level": random.uniform(0, 5),
-            "keywords_detected": random.sample(keywords, k=random.randint(0, 2))
+            "keywords_detected": random.sample(keywords, k=random.randint(0, 2)),
         }
         await manager.broadcast_json(data)
         await asyncio.sleep(2)
+
+
 async def generate_vessel_data():
     """Generate simulated AIS vessel data for Malta waters"""
     vessels = [
@@ -96,14 +101,15 @@ async def generate_vessel_data():
             # Simulate movement
             vessel["lat"] += random.uniform(-0.001, 0.001)
             vessel["lon"] += random.uniform(-0.001, 0.001)
-            
+
         data = {
             "type": "vessels",
             "timestamp": datetime.now().isoformat(),
-            "vessels": vessels
+            "vessels": vessels,
         }
         await manager.broadcast_json(data)
         await asyncio.sleep(5)
+
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
@@ -115,7 +121,9 @@ async def websocket_endpoint(websocket: WebSocket):
             await websocket.receive_text()
     except WebSocketDisconnect:
         manager.disconnect(websocket)
-        print(f"Client disconnected")
+        print("Client disconnected")
+
+
 @app.get("/")
 async def get():
     html = """
@@ -132,6 +140,7 @@ async def get():
     """
     return HTMLResponse(html)
 
+
 @app.on_event("startup")
 async def startup_event():
     # Start background tasks
@@ -141,6 +150,7 @@ async def startup_event():
     print("🚀 Kenneth WebSocket Server Started")
     print("📡 Streaming RF data on ws://localhost:8000/ws")
     print("🎯 Open kenneth_live_dashboard.html to view")
+
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)

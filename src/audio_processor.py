@@ -4,17 +4,18 @@ RF Audio Processing Pipeline with ElevenLabs Noise Suppression
 For cleaning up noisy RF captures from HackRF/RTL-SDR
 """
 
-import os
 import asyncio
-import numpy as np
-from pathlib import Path
-from typing import Optional, List
+import logging
+import os
 from dataclasses import dataclass
-import aiohttp
+from pathlib import Path
+from typing import List, Optional
+
 import aiofiles
+import aiohttp
+import numpy as np
 from scipy import signal
 from scipy.io import wavfile
-import logging
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

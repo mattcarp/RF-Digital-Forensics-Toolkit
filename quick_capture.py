@@ -4,7 +4,6 @@ Simple RTL-SDR capture and immediate playback
 """
 
 import subprocess
-import time
 from datetime import datetime
 
 freq = "88.5"

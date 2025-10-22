@@ -6,9 +6,11 @@ Real API integration - no simulation
 """
 
 import ctypes
-import numpy as np
 import time
 from datetime import datetime
+
+import numpy as np
+
 
 class WorkingMaritimeScanner:
     """Real SDRplay API maritime scanner"""
@@ -28,7 +30,7 @@ class WorkingMaritimeScanner:
     def init_api(self):
         """Initialize SDRplay API"""
         try:
-            self.api = ctypes.cdll.LoadLibrary('/usr/local/lib/libsdrplay_api.dylib')
+            self.api = ctypes.cdll.LoadLibrary("/usr/local/lib/libsdrplay_api.dylib")
 
             # Set return types
             self.api.sdrplay_api_Open.restype = ctypes.c_uint
@@ -109,11 +111,11 @@ class WorkingMaritimeScanner:
             signal_db, status = self.scan_frequency(freq_hz, description)
 
             result = {
-                'freq_hz': freq_hz,
-                'freq_mhz': freq_hz/1e6,
-                'description': description,
-                'signal_db': signal_db,
-                'status': status
+                "freq_hz": freq_hz,
+                "freq_mhz": freq_hz / 1e6,
+                "description": description,
+                "signal_db": signal_db,
+                "status": status,
             }
             results.append(result)
 
@@ -126,7 +128,9 @@ class WorkingMaritimeScanner:
         print("=" * 70)
 
         print(f"\n🎯 ACTIVE FREQUENCIES ({len(active_channels)}):")
-        for channel in sorted(active_channels, key=lambda x: x['signal_db'], reverse=True):
+        for channel in sorted(
+            active_channels, key=lambda x: x["signal_db"], reverse=True
+        ):
             print(f"  📻 {channel['freq_mhz']:7.3f} MHz ({channel['freq_hz']:>9,} Hz)")
             print(f"      {channel['description']}")
             print(f"      Signal: {channel['signal_db']} dBm - {channel['status']}")
@@ -137,11 +141,11 @@ class WorkingMaritimeScanner:
             best = active_channels[0]
             print(f"  🎧 Tune SDRconnect to {best['freq_mhz']:.3f} MHz")
             print(f"  📻 {best['description']}")
-            print(f"  ⚙️  Settings: NFM mode, 12.5 kHz bandwidth")
+            print("  ⚙️  Settings: NFM mode, 12.5 kHz bandwidth")
         else:
-            print(f"  ⏰ Scan during peak maritime hours (08:00-18:00 UTC)")
+            print("  ⏰ Scan during peak maritime hours (08:00-18:00 UTC)")
 
-        print(f"  🚨 Always monitor 156.800 MHz (Channel 16 Emergency)")
+        print("  🚨 Always monitor 156.800 MHz (Channel 16 Emergency)")
 
         self.cleanup()
 
@@ -153,6 +157,7 @@ class WorkingMaritimeScanner:
                 print("✅ SDRplay API closed")
             except:
                 pass
+
 
 if __name__ == "__main__":
     scanner = WorkingMaritimeScanner()

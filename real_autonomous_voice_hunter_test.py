@@ -4,15 +4,13 @@ Real Autonomous Voice Hunter Test Suite
 Tests hardware validation, VAD accuracy, and autonomous session functionality
 """
 
-import pytest
+import tempfile
+import time
 import unittest
+from pathlib import Path
+
 import numpy as np
 import soundfile as sf
-import time
-from pathlib import Path
-from datetime import datetime, timedelta
-import tempfile
-import shutil
 
 from autonomous_voice_hunter import AutonomousVoiceHunter
 from maritime_aviation_capture import SDRPlayCapture
@@ -48,17 +46,16 @@ class TestSDRPlayHardware(unittest.TestCase):
         else:
             print("⚠️  SDRplay not detected - tests will run in simulation mode")
 
-    @unittest.skipUnless(SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available")
+    @unittest.skipUnless(
+        SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available"
+    )
     def test_quick_capture_real_hardware(self):
         """Test quick capture with real hardware"""
         test_freq = 156.800e6  # CH16 Emergency
 
         with tempfile.TemporaryDirectory() as temp_dir:
             capture_file = self.sdr.quick_capture(
-                test_freq,
-                duration_s=3,
-                output_dir=temp_dir,
-                file_prefix="test_capture"
+                test_freq, duration_s=3, output_dir=temp_dir, file_prefix="test_capture"
             )
 
             if capture_file:
@@ -69,7 +66,9 @@ class TestSDRPlayHardware(unittest.TestCase):
                 self.assertEqual(sr, 48000)  # Should be resampled to 48kHz
                 self.assertGreater(len(audio_data), 0)
                 self.assertLessEqual(len(audio_data.shape), 1)  # Should be mono
-                print(f"✅ Real hardware capture successful: {len(audio_data)} samples @ {sr}Hz")
+                print(
+                    f"✅ Real hardware capture successful: {len(audio_data)} samples @ {sr}Hz"
+                )
             else:
                 self.fail("Hardware capture returned None")
 
@@ -78,7 +77,9 @@ class TestVoiceActivityDetection(unittest.TestCase):
     """Test VAD accuracy on known maritime and aviation channels"""
 
     def setUp(self):
-        self.hunter = AutonomousVoiceHunter(use_real_rf=False)  # Use simulation for VAD tests
+        self.hunter = AutonomousVoiceHunter(
+            use_real_rf=False
+        )  # Use simulation for VAD tests
 
     def test_vad_voice_sample(self):
         """Test VAD correctly identifies voice samples"""
@@ -88,14 +89,16 @@ class TestVoiceActivityDetection(unittest.TestCase):
         t = np.linspace(0, duration, int(sample_rate * duration))
 
         # Realistic voice signal
-        voice = (np.sin(2 * np.pi * 200 * t) * 0.6 +
-                np.sin(2 * np.pi * 400 * t) * 0.3 +
-                np.random.normal(0, 0.1, len(t)))
+        voice = (
+            np.sin(2 * np.pi * 200 * t) * 0.6
+            + np.sin(2 * np.pi * 400 * t) * 0.3
+            + np.random.normal(0, 0.1, len(t))
+        )
 
         # Apply speech pattern
         speech_envelope = np.ones(len(voice))
         for i in range(0, len(voice), sample_rate):
-            end_i = min(i + sample_rate//2, len(voice))
+            end_i = min(i + sample_rate // 2, len(voice))
             speech_envelope[i:end_i] *= np.random.uniform(0.8, 1.0)
 
         voice *= speech_envelope
@@ -116,30 +119,36 @@ class TestVoiceActivityDetection(unittest.TestCase):
 
         has_voice, score = self.hunter.detect_voice_activity(noise, sample_rate)
 
-        self.assertFalse(has_voice, f"VAD incorrectly detected voice in noise (score: {score})")
+        self.assertFalse(
+            has_voice, f"VAD incorrectly detected voice in noise (score: {score})"
+        )
         self.assertLess(score, self.hunter.voice_threshold)
         print(f"✅ VAD correctly rejected noise (score: {score:.3f})")
 
-    @unittest.skipUnless(SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available")
+    @unittest.skipUnless(
+        SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available"
+    )
     def test_vad_ch16_real_capture(self):
         """Test VAD on real CH16 (Emergency) capture"""
         hunter = AutonomousVoiceHunter(use_real_rf=True)
 
         # Quick scan of CH16
-        capture_file, duration = hunter.scan_frequency('CH16', 156.800e6)
+        capture_file, duration = hunter.scan_frequency("CH16", 156.800e6)
 
         # Test should not fail regardless of whether voice was detected
         # Just verify the process works
         self.assertIsInstance(duration, (int, float))
         print(f"✅ CH16 scan completed (duration: {duration}s)")
 
-    @unittest.skipUnless(SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available")
+    @unittest.skipUnless(
+        SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available"
+    )
     def test_vad_ch09_real_capture(self):
         """Test VAD on real CH09 (Calling) capture"""
         hunter = AutonomousVoiceHunter(use_real_rf=True)
 
         # Quick scan of CH09
-        capture_file, duration = hunter.scan_frequency('CH09', 156.450e6)
+        capture_file, duration = hunter.scan_frequency("CH09", 156.450e6)
 
         self.assertIsInstance(duration, (int, float))
         print(f"✅ CH09 scan completed (duration: {duration}s)")
@@ -147,7 +156,7 @@ class TestVoiceActivityDetection(unittest.TestCase):
     def test_digital_channel_handling(self):
         """Test digital-only channels are handled properly"""
         # CH70 is digital-only (DSC)
-        capture_file, duration = self.hunter.scan_frequency('CH70', 156.525e6)
+        capture_file, duration = self.hunter.scan_frequency("CH70", 156.525e6)
 
         # Should return None for digital channels
         self.assertIsNone(capture_file)
@@ -164,7 +173,7 @@ class TestAutonomousSession(unittest.TestCase):
             session_name = "test_session_short"
             hunter = AutonomousVoiceHunter(
                 session_name=session_name,
-                use_real_rf=False  # Use simulation for reliable testing
+                use_real_rf=False,  # Use simulation for reliable testing
             )
 
             # Override session directory to temp
@@ -184,8 +193,10 @@ class TestAutonomousSession(unittest.TestCase):
                 elapsed_time = time.time() - start_time
 
                 # Verify session completed
-                self.assertLessEqual(elapsed_time, 400)  # Should complete within 6-7 minutes
-                self.assertGreater(hunter.stats['frequencies_scanned'], 0)
+                self.assertLessEqual(
+                    elapsed_time, 400
+                )  # Should complete within 6-7 minutes
+                self.assertGreater(hunter.stats["frequencies_scanned"], 0)
 
                 # Check session files exist
                 log_file = hunter.session_dir / f"{session_name}.log"
@@ -194,7 +205,7 @@ class TestAutonomousSession(unittest.TestCase):
                 self.assertTrue(log_file.exists())
                 self.assertTrue(summary_file.exists())
 
-                print(f"✅ Short autonomous session completed")
+                print("✅ Short autonomous session completed")
                 print(f"   Duration: {elapsed_time:.1f}s")
                 print(f"   Frequencies scanned: {hunter.stats['frequencies_scanned']}")
                 print(f"   Voice detections: {hunter.stats['voice_detections']}")
@@ -219,21 +230,21 @@ class TestAutonomousSession(unittest.TestCase):
 
         # Run a few frequency scans
         test_frequencies = [
-            ('CH16', 156.800e6),
-            ('CH09', 156.450e6),
-            ('ATC_118.1', 118.100e6)
+            ("CH16", 156.800e6),
+            ("CH09", 156.450e6),
+            ("ATC_118.1", 118.100e6),
         ]
 
-        errors_before = hunter.stats['errors']
+        errors_before = hunter.stats["errors"]
 
         for name, freq in test_frequencies:
             hunter.scan_frequency(name, freq)
 
         # Should have encountered some errors but continued
-        self.assertGreaterEqual(hunter.stats['errors'], errors_before)
-        self.assertGreater(hunter.stats['frequencies_scanned'], 0)
+        self.assertGreaterEqual(hunter.stats["errors"], errors_before)
+        self.assertGreater(hunter.stats["frequencies_scanned"], 0)
 
-        print(f"✅ Error recovery test passed")
+        print("✅ Error recovery test passed")
         print(f"   Errors handled: {hunter.stats['errors'] - errors_before}")
         print(f"   Frequencies still scanned: {hunter.stats['frequencies_scanned']}")
 
@@ -286,17 +297,21 @@ class TestPerformanceBenchmarks(unittest.TestCase):
         voice_accuracy = voice_detected / len(voice_samples)
         noise_accuracy = noise_rejected / len(noise_samples)
 
-        print(f"📊 VAD Performance Benchmark:")
+        print("📊 VAD Performance Benchmark:")
         print(f"   Speed: {samples_per_second:.1f} samples/second")
         print(f"   Voice detection accuracy: {voice_accuracy:.1%}")
         print(f"   Noise rejection accuracy: {noise_accuracy:.1%}")
 
         # Performance thresholds
-        self.assertGreater(samples_per_second, 20)  # Should process at least 20 samples/sec
-        self.assertGreater(voice_accuracy, 0.7)     # Should detect >70% of voice
-        self.assertGreater(noise_accuracy, 0.8)     # Should reject >80% of noise
+        self.assertGreater(
+            samples_per_second, 20
+        )  # Should process at least 20 samples/sec
+        self.assertGreater(voice_accuracy, 0.7)  # Should detect >70% of voice
+        self.assertGreater(noise_accuracy, 0.8)  # Should reject >80% of noise
 
-    @unittest.skipUnless(SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available")
+    @unittest.skipUnless(
+        SDRPlayCapture().test_soapy_sdrplay(), "SDRplay hardware not available"
+    )
     def test_capture_speed_real_hardware(self):
         """Benchmark real hardware capture speed"""
         sdr = SDRPlayCapture()
@@ -309,10 +324,7 @@ class TestPerformanceBenchmarks(unittest.TestCase):
                 start_time = time.time()
 
                 capture_file = sdr.quick_capture(
-                    freq,
-                    duration_s=3,
-                    output_dir=temp_dir,
-                    file_prefix="benchmark"
+                    freq, duration_s=3, output_dir=temp_dir, file_prefix="benchmark"
                 )
 
                 elapsed = time.time() - start_time
@@ -325,12 +337,14 @@ class TestPerformanceBenchmarks(unittest.TestCase):
 
         avg_capture_time = np.mean(capture_times)
 
-        print(f"📊 Hardware Capture Benchmark:")
+        print("📊 Hardware Capture Benchmark:")
         print(f"   Average capture time (3s audio): {avg_capture_time:.1f}s")
         print(f"   Overhead: {avg_capture_time - 3:.1f}s")
 
         # Should complete within reasonable time
-        self.assertLess(avg_capture_time, 15)  # Should complete 3s capture in <15s total
+        self.assertLess(
+            avg_capture_time, 15
+        )  # Should complete 3s capture in <15s total
 
 
 def run_integration_tests():

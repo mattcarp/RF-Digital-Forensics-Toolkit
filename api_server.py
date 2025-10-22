@@ -6,24 +6,19 @@ Self-documenting with OpenAPI/Swagger and Redoc
 Location: Valletta, Malta - Mediterranean Intelligence Hub
 """
 
-from fastapi import (
-    FastAPI,
-    HTTPException,
-    BackgroundTasks,
-    WebSocket,
-    Query,
-    File,
-    UploadFile,
-)
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, field_validator, ConfigDict
-from typing import Optional, List, Dict, Any
-from enum import Enum
 import asyncio
-import numpy as np
-from datetime import datetime
-import subprocess
 import os
+import subprocess
+from datetime import datetime
+from enum import Enum
+from typing import Any, Dict, List, Optional
+
+import numpy as np
+from fastapi import (BackgroundTasks, FastAPI, File, HTTPException, Query,
+                     UploadFile, WebSocket)
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
 from api_maritime_aviation import add_maritime_aviation_routes
 
 # Initialize FastAPI with rich metadata
@@ -175,7 +170,18 @@ class CaptureRequest(BaseModel):
             )
         return v
 
-    model_config = ConfigDict(json_schema_extra={"example": {"frequency": 103.7e6, "sample_rate": 2e6, "duration": 5.0, "gain": 30, "amp_enable": True, "antenna_power": False}})
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "frequency": 103.7e6,
+                "sample_rate": 2e6,
+                "duration": 5.0,
+                "gain": 30,
+                "amp_enable": True,
+                "antenna_power": False,
+            }
+        }
+    )
 
 
 class SpectrumScanRequest(BaseModel):
@@ -691,16 +697,20 @@ async def system_status():
 
 # ==================== SDR CONTROL ENDPOINTS ====================
 
+
 class SDRTuneRequest(BaseModel):
     """Request to tune SDR to specific frequency"""
+
     frequency: float = Field(..., ge=1e6, le=6e9, description="Frequency in Hz")
     gain: Optional[int] = Field(None, ge=0, le=49, description="RF gain in dB")
     sample_rate: Optional[int] = Field(None, description="Sample rate in Hz")
     bandwidth: Optional[int] = Field(None, description="Bandwidth in Hz")
     antenna: Optional[str] = Field(None, description="Antenna selection: A, B, or C")
 
+
 class SDRStatus(BaseModel):
     """Current SDR configuration status (enhanced for SDRplay enumeration)"""
+
     frequency: float
     gain: int
     sample_rate: int
@@ -729,14 +739,15 @@ def enumerate_sdr_devices():
     rspdx_count = 0
     try:
         import SoapySDR  # type: ignore
+
         try:
             devs = SoapySDR.Device.enumerate()
             for d in devs:
                 info = {k: v for k, v in d.items()}
-                hw = (info.get('hardware', '') + info.get('label', '')).lower()
-                if 'sdrplay' in hw:
+                hw = (info.get("hardware", "") + info.get("label", "")).lower()
+                if "sdrplay" in hw:
                     sdrplay_count += 1
-                if 'rspdx' in hw:
+                if "rspdx" in hw:
                     rspdx_count += 1
                 devices.append(info)
         except Exception as e:  # Broad to capture Soapy internal errors
@@ -744,12 +755,9 @@ def enumerate_sdr_devices():
     except ImportError:
         errors.append("SoapySDR not installed")
 
-    summary = {
-        "total": len(devices),
-        "sdrplay": sdrplay_count,
-        "rspdx": rspdx_count
-    }
+    summary = {"total": len(devices), "sdrplay": sdrplay_count, "rspdx": rspdx_count}
     return devices, summary, errors
+
 
 @app.post("/sdr/tune", tags=["control"], response_model=Dict[str, Any])
 async def tune_sdr(request: SDRTuneRequest):
@@ -768,7 +776,7 @@ async def tune_sdr(request: SDRTuneRequest):
             "antenna": request.antenna or "A",
             "timestamp": datetime.now().isoformat(),
             "device": "SDRplay RSPdx",
-            "location": "Malta"
+            "location": "Malta",
         }
 
         # Malta frequency and antenna optimization
@@ -798,15 +806,18 @@ async def tune_sdr(request: SDRTuneRequest):
 
         # Add antenna switching feedback
         if antenna != params.get("recommended_antenna"):
-            params["antenna_note"] = f"Consider using Antenna {params['recommended_antenna']} for optimal {params['band']} reception"
+            params["antenna_note"] = (
+                f"Consider using Antenna {params['recommended_antenna']} for optimal {params['band']} reception"
+            )
 
         return {
             "status": "success",
             "message": f"SDR tuned to {freq_mhz:.3f} MHz",
-            "parameters": params
+            "parameters": params,
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"SDR tune failed: {str(e)}")
+
 
 @app.get("/sdr/status", tags=["control"], response_model=SDRStatus)
 async def get_sdr_status():
@@ -825,19 +836,19 @@ async def get_sdr_status():
 
     # Heuristic selection of primary device (prefer SDRplay/RSPdx)
     for info in detected_devices:
-        hw = (str(info.get('hardware', '')) + str(info.get('label', ''))).lower()
-        if 'rspdx' in hw or 'sdrplay' in hw:
+        hw = (str(info.get("hardware", "")) + str(info.get("label", ""))).lower()
+        if "rspdx" in hw or "sdrplay" in hw:
             hardware_connected = True
-            device_model = info.get('hardware') or info.get('label')
-            serial = info.get('serial') or info.get('serialNumber')
-            driver = info.get('driver')
-            sdr_name = device_model or 'SDRplay RSPdx'
+            device_model = info.get("hardware") or info.get("label")
+            serial = info.get("serial") or info.get("serialNumber")
+            driver = info.get("driver")
+            sdr_name = device_model or "SDRplay RSPdx"
             break
 
     if not hardware_connected and detected_devices:
         first = detected_devices[0]
-        sdr_name = first.get('hardware', first.get('label', 'SDR Device'))
-        driver = first.get('driver')
+        sdr_name = first.get("hardware", first.get("label", "SDR Device"))
+        driver = first.get("driver")
         hardware_connected = True
 
     # Attach any enumeration errors as synthetic device entries for transparency
@@ -856,8 +867,9 @@ async def get_sdr_status():
         device_model=device_model,
         serial=serial,
         driver=driver,
-        detected_devices=detected_devices or None
+        detected_devices=detected_devices or None,
     )
+
 
 @app.get("/sdr/antennas", tags=["control"])
 async def get_antenna_info():
@@ -870,7 +882,7 @@ async def get_antenna_info():
                 "description": "Primary antenna input - optimized for VHF/HF",
                 "frequency_range": "1 MHz - 300 MHz",
                 "recommended_for": ["Marine VHF", "Aviation", "FM Broadcast", "HF"],
-                "impedance": "50 Ohm"
+                "impedance": "50 Ohm",
             },
             {
                 "id": "B",
@@ -878,7 +890,7 @@ async def get_antenna_info():
                 "description": "Secondary antenna input - optimized for UHF",
                 "frequency_range": "300 MHz - 2 GHz",
                 "recommended_for": ["AIS", "UHF", "Cellular", "WiFi"],
-                "impedance": "50 Ohm"
+                "impedance": "50 Ohm",
             },
             {
                 "id": "C",
@@ -886,44 +898,96 @@ async def get_antenna_info():
                 "description": "Third antenna input - general purpose",
                 "frequency_range": "1 MHz - 2 GHz",
                 "recommended_for": ["Specialized antennas", "Backup", "Test"],
-                "impedance": "50 Ohm"
-            }
+                "impedance": "50 Ohm",
+            },
         ],
         "current_antenna": "A",
         "malta_recommendations": {
             "marine_emergency": "A",  # VHF optimized
-            "aviation": "A",          # VHF optimized
-            "ais": "B",              # UHF optimized
-            "uhf_general": "B"       # UHF optimized
-        }
+            "aviation": "A",  # VHF optimized
+            "ais": "B",  # UHF optimized
+            "uhf_general": "B",  # UHF optimized
+        },
     }
+
 
 @app.get("/sdr/presets/malta", tags=["control"])
 async def get_malta_presets():
     """Get Malta-specific frequency presets for emergency and monitoring"""
     return {
         "emergency": [
-            {"name": "Marine CH16", "freq": 156.8e6, "mode": "NFM", "priority": "critical"},
-            {"name": "Aviation Guard", "freq": 121.5e6, "mode": "AM", "priority": "critical"},
-            {"name": "DSC Channel 70", "freq": 156.525e6, "mode": "DSC", "priority": "high"}
+            {
+                "name": "Marine CH16",
+                "freq": 156.8e6,
+                "mode": "NFM",
+                "priority": "critical",
+            },
+            {
+                "name": "Aviation Guard",
+                "freq": 121.5e6,
+                "mode": "AM",
+                "priority": "critical",
+            },
+            {
+                "name": "DSC Channel 70",
+                "freq": 156.525e6,
+                "mode": "DSC",
+                "priority": "high",
+            },
         ],
         "maritime": [
-            {"name": "Valletta Port", "freq": 156.3e6, "mode": "NFM", "priority": "high"},
-            {"name": "Malta Coast Guard", "freq": 156.525e6, "mode": "NFM", "priority": "high"},
-            {"name": "AIS Channel A", "freq": 161.975e6, "mode": "GMSK", "priority": "medium"},
-            {"name": "AIS Channel B", "freq": 162.025e6, "mode": "GMSK", "priority": "medium"}
+            {
+                "name": "Valletta Port",
+                "freq": 156.3e6,
+                "mode": "NFM",
+                "priority": "high",
+            },
+            {
+                "name": "Malta Coast Guard",
+                "freq": 156.525e6,
+                "mode": "NFM",
+                "priority": "high",
+            },
+            {
+                "name": "AIS Channel A",
+                "freq": 161.975e6,
+                "mode": "GMSK",
+                "priority": "medium",
+            },
+            {
+                "name": "AIS Channel B",
+                "freq": 162.025e6,
+                "mode": "GMSK",
+                "priority": "medium",
+            },
         ],
         "aviation": [
-            {"name": "Malta ATIS", "freq": 118.275e6, "mode": "AM", "priority": "medium"},
-            {"name": "Malta Tower", "freq": 118.9e6, "mode": "AM", "priority": "medium"},
-            {"name": "Malta Approach", "freq": 134.775e6, "mode": "AM", "priority": "medium"}
+            {
+                "name": "Malta ATIS",
+                "freq": 118.275e6,
+                "mode": "AM",
+                "priority": "medium",
+            },
+            {
+                "name": "Malta Tower",
+                "freq": 118.9e6,
+                "mode": "AM",
+                "priority": "medium",
+            },
+            {
+                "name": "Malta Approach",
+                "freq": 134.775e6,
+                "mode": "AM",
+                "priority": "medium",
+            },
         ],
         "broadcast": [
             {"name": "Magic Malta", "freq": 103.7e6, "mode": "WFM", "priority": "low"},
             {"name": "Calypso Radio", "freq": 91.0e6, "mode": "WFM", "priority": "low"},
-            {"name": "Radio Malta", "freq": 89.7e6, "mode": "WFM", "priority": "low"}
-        ]
+            {"name": "Radio Malta", "freq": 89.7e6, "mode": "WFM", "priority": "low"},
+        ],
     }
+
 
 @app.get("/sdr/devices", tags=["control"])
 async def list_sdr_devices():
@@ -937,8 +1001,9 @@ async def list_sdr_devices():
         "devices": devices,
         "summary": summary,
         "errors": errors or None,
-        "timestamp": datetime.now().isoformat()
+        "timestamp": datetime.now().isoformat(),
     }
+
 
 @app.get("/", include_in_schema=False)
 async def root():

@@ -9,11 +9,11 @@ Hardware: HackRF One (Serial: 0000000000000000457863c82e2a5353)
 Enhanced with comprehensive preflight checks and error handling.
 """
 
-import os
-import sys
-import subprocess
-import signal
 import argparse
+import os
+import signal
+import subprocess
+import sys
 from pathlib import Path
 from typing import Tuple
 
@@ -23,34 +23,34 @@ CONFIG_FILE = PROJECT_DIR / "config" / "openwebrx" / "config_webrx.py"
 CAPTURES_DIR = PROJECT_DIR / "captures"
 EXPECTED_HACKRF_SERIAL = "0000000000000000457863c82e2a5353"
 
+
 def signal_handler(sig, frame):
     """Handle shutdown signals gracefully."""
     print("\n[Kenneth] Shutting down OpenWebRX+ gracefully...")
     sys.exit(0)
 
+
 def run_command(cmd: list, timeout: int = 30) -> Tuple[int, str, str]:
     """Run command with timeout and return code, stdout, stderr."""
     try:
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=timeout
-        )
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         return result.returncode, result.stdout, result.stderr
     except subprocess.TimeoutExpired:
         return -1, "", f"Command timed out after {timeout}s"
     except FileNotFoundError:
         return -1, "", f"Command not found: {cmd[0]}"
 
+
 def check_command_exists(command: str) -> bool:
     """Check if a command exists in PATH"""
     try:
-        subprocess.run([command, "--version"],
-                      capture_output=True, check=False, timeout=10)
+        subprocess.run(
+            [command, "--version"], capture_output=True, check=False, timeout=10
+        )
         return True
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return False
+
 
 def verify_hackrf_hardware() -> bool:
     """Comprehensive HackRF hardware verification with SoapySDR probe"""
@@ -83,11 +83,12 @@ def verify_hackrf_hardware() -> bool:
     if EXPECTED_HACKRF_SERIAL in stdout:
         print(f"[Kenneth] ✅ Target HackRF serial confirmed: {EXPECTED_HACKRF_SERIAL}")
     else:
-        print(f"[Kenneth] ⚠️  Different HackRF serial detected")
+        print("[Kenneth] ⚠️  Different HackRF serial detected")
         print(f"[Kenneth]     Expected: {EXPECTED_HACKRF_SERIAL}")
         print("[Kenneth]     This may still work, but verify your hardware")
 
     return True
+
 
 def verify_openwebrx_installation() -> bool:
     """Verify OpenWebRX+ installation exists and is complete"""
@@ -115,6 +116,7 @@ def verify_openwebrx_installation() -> bool:
     print("[Kenneth] ✅ OpenWebRX+ installation verified")
     return True
 
+
 def verify_configuration() -> bool:
     """Verify Kenneth configuration file exists and contains required profiles"""
     print("[Kenneth] 🔧 Checking configuration...")
@@ -127,11 +129,11 @@ def verify_configuration() -> bool:
 
     # Check configuration content
     try:
-        with open(CONFIG_FILE, 'r') as f:
+        with open(CONFIG_FILE, "r") as f:
             config_content = f.read()
 
         # Syntax check
-        compile(config_content, str(CONFIG_FILE), 'exec')
+        compile(config_content, str(CONFIG_FILE), "exec")
         print("[Kenneth] ✅ Configuration file syntax valid")
 
         # Check for required Malta profiles
@@ -139,7 +141,7 @@ def verify_configuration() -> bool:
             "Marine_Emergency",
             "Aviation_Emergency",
             "Malta_FM",
-            "Wide_Scan"
+            "Wide_Scan",
         ]
 
         missing_profiles = []
@@ -169,6 +171,7 @@ def verify_configuration() -> bool:
         print(f"[Kenneth] ❌ Configuration file error: {e}")
         return False
 
+
 def verify_captures_directory() -> bool:
     """Ensure captures directory exists and is writable"""
     print("[Kenneth] 📁 Checking captures directory...")
@@ -188,6 +191,7 @@ def verify_captures_directory() -> bool:
         print(f"[Kenneth] ❌ Captures directory error: {e}")
         return False
 
+
 def run_preflight_checks(args) -> bool:
     """Run comprehensive preflight checks"""
     print("[Kenneth] 🔍 Performing pre-flight checks...")
@@ -195,7 +199,7 @@ def run_preflight_checks(args) -> bool:
     checks = [
         ("OpenWebRX+ Installation", verify_openwebrx_installation),
         ("Configuration", verify_configuration),
-        ("Captures Directory", verify_captures_directory)
+        ("Captures Directory", verify_captures_directory),
     ]
 
     # Add hardware check unless skipped or in demo mode
@@ -224,16 +228,18 @@ def run_preflight_checks(args) -> bool:
     print("\n[Kenneth] ✅ All pre-flight checks passed!")
     return True
 
+
 def setup_environment():
     """Setup environment variables for OpenWebRX+"""
     print("[Kenneth] 🌍 Setting up environment...")
 
-    os.environ['OPENWEBRX_CONFIG'] = str(CONFIG_FILE)
-    os.environ['OPENWEBRX_PORT'] = '8073'
-    os.environ['KENNETH_PROJECT_DIR'] = str(PROJECT_DIR)
-    os.environ['KENNETH_CAPTURES_DIR'] = str(CAPTURES_DIR)
+    os.environ["OPENWEBRX_CONFIG"] = str(CONFIG_FILE)
+    os.environ["OPENWEBRX_PORT"] = "8073"
+    os.environ["KENNETH_PROJECT_DIR"] = str(PROJECT_DIR)
+    os.environ["KENNETH_CAPTURES_DIR"] = str(CAPTURES_DIR)
 
     print(f"[Kenneth] ✅ OPENWEBRX_CONFIG = {CONFIG_FILE}")
+
 
 def start_openwebrx(args):
     """Start OpenWebRX+ with appropriate configuration"""
@@ -263,7 +269,7 @@ def start_openwebrx(args):
 
     if args.max_rate:
         # Set environment variable to override Wide_Scan sample rate to 20MHz
-        os.environ['KENNETH_MAX_SAMPLE_RATE'] = '20000000'
+        os.environ["KENNETH_MAX_SAMPLE_RATE"] = "20000000"
         print("[Kenneth] ⚡ Maximum sample rate enabled (20MHz)")
         print("[Kenneth]    WARNING: May cause USB bandwidth issues")
 
@@ -280,10 +286,11 @@ def start_openwebrx(args):
         print(f"[Kenneth] ❌ Error starting OpenWebRX+: {e}")
         return 1
 
+
 def main():
     """Main launcher function"""
     parser = argparse.ArgumentParser(
-        description='Kenneth OpenWebRX+ Launcher',
+        description="Kenneth OpenWebRX+ Launcher",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -295,19 +302,26 @@ Examples:
 Mission: Catching Bad Actors | Helping Those in Distress
 Location: Malta - Mediterranean Watch
 Hardware: HackRF One (Serial: 0000000000000000457863c82e2a5353)
-        """
+        """,
     )
 
-    parser.add_argument('--debug', action='store_true',
-                       help='Enable debug mode with verbose logging')
-    parser.add_argument('--prod', action='store_true',
-                       help='Production mode (reserved for future use)')
-    parser.add_argument('--demo', action='store_true',
-                       help='Run in demo mode (no hardware required)')
-    parser.add_argument('--skip-hardware-check', action='store_true',
-                       help='Skip hardware verification')
-    parser.add_argument('--max-rate', action='store_true',
-                       help='Use maximum HackRF sample rate (20MHz) - may cause USB issues')
+    parser.add_argument(
+        "--debug", action="store_true", help="Enable debug mode with verbose logging"
+    )
+    parser.add_argument(
+        "--prod", action="store_true", help="Production mode (reserved for future use)"
+    )
+    parser.add_argument(
+        "--demo", action="store_true", help="Run in demo mode (no hardware required)"
+    )
+    parser.add_argument(
+        "--skip-hardware-check", action="store_true", help="Skip hardware verification"
+    )
+    parser.add_argument(
+        "--max-rate",
+        action="store_true",
+        help="Use maximum HackRF sample rate (20MHz) - may cause USB issues",
+    )
 
     args = parser.parse_args()
 
@@ -332,6 +346,7 @@ Hardware: HackRF One (Serial: 0000000000000000457863c82e2a5353)
 
     # Start OpenWebRX+
     return start_openwebrx(args)
+
 
 if __name__ == "__main__":
     sys.exit(main())

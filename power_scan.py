@@ -40,15 +40,17 @@ print("-" * 50)
 for freq, desc in frequencies:
     cmd = f"timeout 0.5 hackrf_transfer -r - -f {int(freq*1e6)} -s 2000000 -n 1000000 -l 40 -g 40 -a 1 2>&1"
     result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-    
+
     power = -100
     if "average power" in result.stderr:
         try:
-            power_line = [l for l in result.stderr.split('\n') if "average power" in l][0]
+            power_line = [l for l in result.stderr.split("\n") if "average power" in l][
+                0
+            ]
             power = float(power_line.split("average power")[1].split("dBfs")[0].strip())
         except:
             pass
-    
+
     # Signal strength indicator
     if power > 0:
         indicator = "🔥🔥🔥 FUCKING STRONG!"
@@ -60,7 +62,7 @@ for freq, desc in frequencies:
         indicator = "📻 Weak"
     else:
         indicator = "😴 Nothing"
-    
+
     print(f"{freq:7.2f} | {power:10.1f} | {desc:20s} {indicator}")
     time.sleep(0.2)  # Brief pause between frequencies
 

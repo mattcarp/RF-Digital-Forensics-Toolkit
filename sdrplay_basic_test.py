@@ -6,8 +6,8 @@ This will tell you definitively if your SDR is working
 
 import subprocess
 import sys
-import time
 from datetime import datetime
+
 
 def check_prerequisites():
     """Check what we have available"""
@@ -15,13 +15,25 @@ def check_prerequisites():
 
     # Check SoapySDRUtil
     try:
-        result = subprocess.run(['SoapySDRUtil', '--find=driver=sdrplay'], capture_output=True, text=True, timeout=5)
-        found = ('driver = sdrplay' in result.stdout) or ('sdrplay' in result.stdout.lower())
-        print('✅ SoapySDRUtil: SDRplay detected' if found else '❌ SoapySDRUtil: SDRplay not found')
+        result = subprocess.run(
+            ["SoapySDRUtil", "--find=driver=sdrplay"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        found = ("driver = sdrplay" in result.stdout) or (
+            "sdrplay" in result.stdout.lower()
+        )
+        print(
+            "✅ SoapySDRUtil: SDRplay detected"
+            if found
+            else "❌ SoapySDRUtil: SDRplay not found"
+        )
         return found
     except Exception as e:
         print(f"❌ SoapySDRUtil error: {e}")
         return False
+
 
 def test_with_soapy_power():
     """Test using SoapySDR_power if available"""
@@ -29,9 +41,7 @@ def test_with_soapy_power():
 
     try:
         # Try SoapySDR_power (if installed)
-        cmd = [
-            'SoapySDRUtil', '--probe=driver=sdrplay'
-        ]
+        cmd = ["SoapySDRUtil", "--probe=driver=sdrplay"]
 
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
 
@@ -40,15 +50,19 @@ def test_with_soapy_power():
             output = result.stdout
 
             # Extract useful info
-            lines = output.split('\n')
+            lines = output.split("\n")
             for line in lines:
-                if 'Gain range' in line or 'Sample Rate' in line or 'Frequency range' in line:
+                if (
+                    "Gain range" in line
+                    or "Sample Rate" in line
+                    or "Frequency range" in line
+                ):
                     print(f"  {line.strip()}")
 
             # Look for frequency range
             freq_found = False
             for line in lines:
-                if 'Frequency range' in line:
+                if "Frequency range" in line:
                     print(f"📡 {line.strip()}")
                     freq_found = True
 
@@ -67,6 +81,7 @@ def test_with_soapy_power():
         print(f"❌ Power test error: {e}")
         return False
 
+
 def test_basic_python_soapy():
     """Try basic Python SoapySDR test"""
     print("\n🐍 Testing Python SoapySDR Integration...")
@@ -74,10 +89,11 @@ def test_basic_python_soapy():
     try:
         # Try importing SoapySDR
         import SoapySDR
+
         print("✅ SoapySDR Python module available")
 
         # Try connecting to device
-        sdr = SoapySDR.Device({'driver': 'sdrplay'})
+        sdr = SoapySDR.Device({"driver": "sdrplay"})
         print("✅ Connected to SDRplay device")
 
         # Get basic info
@@ -104,7 +120,9 @@ def test_basic_python_soapy():
         actual_rate = sdr.getSampleRate(SoapySDR.SOAPY_SDR_RX, 0)
         actual_gain = sdr.getGain(SoapySDR.SOAPY_SDR_RX, 0)
 
-        print(f"✅ Configured: {actual_freq/1e6:.1f} MHz, {actual_rate/1e6:.1f} MSPS, {actual_gain:.1f} dB")
+        print(
+            f"✅ Configured: {actual_freq/1e6:.1f} MHz, {actual_rate/1e6:.1f} MSPS, {actual_gain:.1f} dB"
+        )
 
         # Try to create a stream (this tests if everything works)
         rx_stream = sdr.setupStream(SoapySDR.SOAPY_SDR_RX, SoapySDR.SOAPY_SDR_CF32)
@@ -115,11 +133,12 @@ def test_basic_python_soapy():
 
         # Try reading a few samples
         import numpy as np
-        samples = np.array([0]*1024, np.complex64)
+
+        samples = np.array([0] * 1024, np.complex64)
         sr = sdr.readStream(rx_stream, [samples], len(samples), timeoutUs=1000000)
 
         if sr.ret > 0:
-            power = np.mean(np.abs(samples)**2)
+            power = np.mean(np.abs(samples) ** 2)
             print(f"✅ Read {sr.ret} samples")
             print(f"📊 Signal Power: {10*np.log10(power):.1f} dBFS")
 
@@ -150,6 +169,7 @@ def test_basic_python_soapy():
     except Exception as e:
         print(f"❌ Python SoapySDR test failed: {e}")
         return False
+
 
 def main():
     print("🇲🇹 Kenneth SDRplay Basic Test")
@@ -184,6 +204,7 @@ def main():
         print("💡 Check: USB connection, drivers, antenna")
 
     print("=" * 60)
+
 
 if __name__ == "__main__":
     main()

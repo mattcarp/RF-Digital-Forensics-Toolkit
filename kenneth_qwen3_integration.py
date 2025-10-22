@@ -4,19 +4,16 @@ Kenneth + Qwen3-ASR Integration
 Integrates Qwen3-ASR for maritime voice recognition in Kenneth project
 """
 
-import requests
-import json
-import base64
-import os
 from pathlib import Path
-import time
+
+
 
 class KennethQwen3ASRIntegrator:
     def __init__(self):
         self.api_base = "https://bailian.console.alibabacloud.com"
         self.model = "qwen3-asr-flash"
         self.maritime_context = self._load_maritime_context()
-        
+
     def _load_maritime_context(self):
         """Maritime and aviation context for enhanced recognition"""
         return """
@@ -69,7 +66,7 @@ class KennethQwen3ASRIntegrator:
         - TCAS, radar contact
         - Fuel state, souls on board
         """
-    
+
     def analyze_audio_file(self, audio_path, language="auto"):
         """
         Analyze audio file with Qwen3-ASR
@@ -77,17 +74,17 @@ class KennethQwen3ASRIntegrator:
         """
         if not Path(audio_path).exists():
             return {"error": f"Audio file not found: {audio_path}"}
-        
+
         print(f"🎯 Analyzing: {audio_path}")
-        print(f"📝 Context: Maritime/Aviation RF Forensics")
-        
+        print("📝 Context: Maritime/Aviation RF Forensics")
+
         # For now, simulate the API call structure
         # In production, this would make actual API calls to Qwen3-ASR
-        
+
         try:
             # Simulate audio analysis
             file_info = self._get_audio_info(audio_path)
-            
+
             # Simulate transcription result
             simulation_result = {
                 "transcription": "[SIMULATION] Maritime communication detected",
@@ -101,7 +98,7 @@ class KennethQwen3ASRIntegrator:
                     "risk_level": "LOW",
                     "emergency_indicators": [],
                     "unusual_patterns": False,
-                    "requires_attention": False
+                    "requires_attention": False,
                 },
                 "api_structure": {
                     "endpoint": f"{self.api_base}/api/v1/asr",
@@ -111,75 +108,75 @@ class KennethQwen3ASRIntegrator:
                         "language": language,
                         "enable_itn": True,
                         "enable_punctuation": True,
-                        "format": "wav"
-                    }
-                }
+                        "format": "wav",
+                    },
+                },
             }
-            
+
             return simulation_result
-            
+
         except Exception as e:
             return {"error": f"Analysis failed: {e}"}
-    
+
     def _get_audio_info(self, audio_path):
         """Get basic audio file information"""
         try:
             import soundfile as sf
+
             data, samplerate = sf.read(audio_path)
             duration = len(data) / samplerate
             size = Path(audio_path).stat().st_size
-            
+
             return {
                 "duration": duration,
                 "sample_rate": samplerate,
                 "size": size,
-                "channels": data.ndim
+                "channels": data.ndim,
             }
         except ImportError:
             # Fallback without soundfile
             size = Path(audio_path).stat().st_size
             return {
                 "duration": "unknown",
-                "sample_rate": "unknown", 
+                "sample_rate": "unknown",
                 "size": size,
-                "channels": "unknown"
+                "channels": "unknown",
             }
-    
+
     def process_kenneth_samples(self):
         """Process all Kenneth maritime voice samples"""
         samples = [
             "VOICE_CAPTURE_CH16_Emergency_156.800MHz_20250911_201907.wav",
-            "VOICE_CAPTURE_CH09_Calling_156.450MHz_20250911_202004.wav", 
-            "YOLO_REALISTIC_MARITIME_20250911_212141.wav"
+            "VOICE_CAPTURE_CH09_Calling_156.450MHz_20250911_202004.wav",
+            "YOLO_REALISTIC_MARITIME_20250911_212141.wav",
         ]
-        
+
         results = []
-        
+
         print("🌊 KENNETH + QWEN3-ASR INTEGRATION TEST")
         print("=" * 60)
-        
+
         for sample in samples:
             if Path(sample).exists():
                 result = self.analyze_audio_file(sample)
-                results.append({
-                    "file": sample,
-                    "result": result
-                })
-                
+                results.append({"file": sample, "result": result})
+
                 print(f"\n📡 {sample}:")
                 if "error" not in result:
                     print(f"   Duration: {result['duration']:.2f}s")
                     print(f"   Confidence: {result['confidence']:.2%}")
                     print(f"   Language: {result['language']}")
                     print(f"   Maritime terms: {result['maritime_terms_detected']}")
-                    print(f"   Threat level: {result['threat_assessment']['risk_level']}")
+                    print(
+                        f"   Threat level: {result['threat_assessment']['risk_level']}"
+                    )
                 else:
                     print(f"   Error: {result['error']}")
             else:
                 print(f"❌ Missing: {sample}")
-        
+
         return results
-    
+
     def create_api_integration_guide(self):
         """Create guide for actual API integration"""
         guide = """
@@ -238,26 +235,28 @@ def transcribe_maritime_audio(audio_file, context):
 - $0.11 USD per hour after trial
 - Perfect for continuous monitoring
 """
-        
+
         with open("kenneth_qwen3_integration_guide.md", "w") as f:
             f.write(guide)
-        
+
         print("📋 Created: kenneth_qwen3_integration_guide.md")
         return guide
 
+
 def main():
     integrator = KennethQwen3ASRIntegrator()
-    
+
     # Process existing samples
     results = integrator.process_kenneth_samples()
-    
+
     # Create integration guide
     integrator.create_api_integration_guide()
-    
-    print(f"\n✅ KENNETH + QWEN3-ASR INTEGRATION COMPLETE")
+
+    print("\n✅ KENNETH + QWEN3-ASR INTEGRATION COMPLETE")
     print(f"   Processed: {len(results)} audio samples")
-    print(f"   Ready for: Live API integration")
-    print(f"   Next step: Get Qwen3-ASR API credentials")
+    print("   Ready for: Live API integration")
+    print("   Next step: Get Qwen3-ASR API credentials")
+
 
 if __name__ == "__main__":
     main()

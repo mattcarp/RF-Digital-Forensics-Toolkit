@@ -9,15 +9,12 @@ Location: Malta - Mediterranean Watch
 Hardware: HackRF One (Serial: 0000000000000000457863c82e2a5353)
 """
 
-import os
-import sys
-import subprocess
-import signal
 import argparse
-import time
-import json
+import os
+import signal
+import subprocess
+import sys
 from pathlib import Path
-from typing import Optional
 
 # Project paths
 PROJECT_DIR = Path(__file__).parent.absolute()
@@ -35,6 +32,7 @@ KENNETH_BANNER = """
 🎯 ===================================================== 🎯
 """
 
+
 def signal_handler(sig, frame):
     """Graceful shutdown handler"""
     print("\n[Kenneth] Received shutdown signal, stopping...")
@@ -42,14 +40,15 @@ def signal_handler(sig, frame):
     print("[Kenneth] OpenWebRX+ shutdown complete")
     sys.exit(0)
 
+
 def check_command_exists(command: str) -> bool:
     """Check if a command exists in PATH"""
     try:
-        subprocess.run([command, "--help"],
-                      capture_output=True, check=False)
+        subprocess.run([command, "--help"], capture_output=True, check=False)
         return True
     except FileNotFoundError:
         return False
+
 
 def verify_hackrf_hardware() -> bool:
     """Verify HackRF hardware is connected and detected"""
@@ -58,8 +57,9 @@ def verify_hackrf_hardware() -> bool:
     # Check via hackrf_info
     if check_command_exists("hackrf_info"):
         try:
-            result = subprocess.run(["hackrf_info"],
-                                  capture_output=True, text=True, check=False)
+            result = subprocess.run(
+                ["hackrf_info"], capture_output=True, text=True, check=False
+            )
             if "Found HackRF" in result.stdout:
                 print("[Kenneth] ✅ HackRF detected via hackrf_info")
                 return True
@@ -71,13 +71,19 @@ def verify_hackrf_hardware() -> bool:
     # Check via SoapySDR
     if check_command_exists("SoapySDRUtil"):
         try:
-            result = subprocess.run(["SoapySDRUtil", "--probe=driver=hackrf"],
-                                  capture_output=True, text=True, check=False)
+            result = subprocess.run(
+                ["SoapySDRUtil", "--probe=driver=hackrf"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
             if "HackRF" in result.stdout:
                 print("[Kenneth] ✅ HackRF detected via SoapySDR")
                 # Check for specific serial
                 if "457863c82e2a5353" in result.stdout:
-                    print("[Kenneth] ✅ Target HackRF (Serial: 0000000000000000457863c82e2a5353) found")
+                    print(
+                        "[Kenneth] ✅ Target HackRF (Serial: 0000000000000000457863c82e2a5353) found"
+                    )
                     return True
                 else:
                     print("[Kenneth] ⚠️  Different HackRF serial detected")
@@ -89,6 +95,7 @@ def verify_hackrf_hardware() -> bool:
             print(f"[Kenneth] ⚠️  SoapySDRUtil failed: {e}")
 
     return False
+
 
 def verify_openwebrx_installation() -> bool:
     """Verify OpenWebRX+ is properly installed"""
@@ -108,6 +115,7 @@ def verify_openwebrx_installation() -> bool:
     print("[Kenneth] ✅ OpenWebRX+ installation verified")
     return True
 
+
 def verify_configuration() -> bool:
     """Verify Kenneth configuration file exists and is valid"""
     print("[Kenneth] 🔧 Checking configuration...")
@@ -120,9 +128,9 @@ def verify_configuration() -> bool:
     # Try to parse the config file
     try:
         # Simple syntax check by trying to compile
-        with open(CONFIG_FILE, 'r') as f:
+        with open(CONFIG_FILE, "r") as f:
             code = f.read()
-        compile(code, str(CONFIG_FILE), 'exec')
+        compile(code, str(CONFIG_FILE), "exec")
         print("[Kenneth] ✅ Configuration file syntax valid")
 
         # Check for key components
@@ -137,6 +145,7 @@ def verify_configuration() -> bool:
     except Exception as e:
         print(f"[Kenneth] ❌ Configuration file error: {e}")
         return False
+
 
 def verify_directories() -> bool:
     """Verify required directories exist and are writable"""
@@ -167,18 +176,20 @@ def verify_directories() -> bool:
 
     return True
 
+
 def setup_environment():
     """Setup environment variables for OpenWebRX+"""
     print("[Kenneth] 🌍 Setting up environment...")
 
-    os.environ['OPENWEBRX_CONFIG'] = str(CONFIG_FILE)
-    os.environ['OPENWEBRX_PORT'] = '8073'
-    os.environ['KENNETH_PROJECT_DIR'] = str(PROJECT_DIR)
-    os.environ['KENNETH_CAPTURES_DIR'] = str(CAPTURES_DIR)
+    os.environ["OPENWEBRX_CONFIG"] = str(CONFIG_FILE)
+    os.environ["OPENWEBRX_PORT"] = "8073"
+    os.environ["KENNETH_PROJECT_DIR"] = str(PROJECT_DIR)
+    os.environ["KENNETH_CAPTURES_DIR"] = str(CAPTURES_DIR)
 
     print(f"[Kenneth] ✅ OPENWEBRX_CONFIG = {CONFIG_FILE}")
-    print(f"[Kenneth] ✅ OPENWEBRX_PORT = 8073")
+    print("[Kenneth] ✅ OPENWEBRX_PORT = 8073")
     print(f"[Kenneth] ✅ KENNETH_CAPTURES_DIR = {CAPTURES_DIR}")
+
 
 def start_openwebrx(debug: bool = False, demo: bool = False):
     """Start OpenWebRX+ with appropriate parameters"""
@@ -211,17 +222,20 @@ def start_openwebrx(debug: bool = False, demo: bool = False):
         print(f"[Kenneth] ❌ Error starting OpenWebRX+: {e}")
         return 1
 
+
 def main():
     """Main launcher function"""
-    parser = argparse.ArgumentParser(description='Kenneth WebSDR Launcher')
-    parser.add_argument('--debug', action='store_true',
-                       help='Enable debug mode')
-    parser.add_argument('--demo', action='store_true',
-                       help='Run in demo mode (no hardware required)')
-    parser.add_argument('--skip-hardware-check', action='store_true',
-                       help='Skip hardware verification')
-    parser.add_argument('--force', action='store_true',
-                       help='Force start even if checks fail')
+    parser = argparse.ArgumentParser(description="Kenneth WebSDR Launcher")
+    parser.add_argument("--debug", action="store_true", help="Enable debug mode")
+    parser.add_argument(
+        "--demo", action="store_true", help="Run in demo mode (no hardware required)"
+    )
+    parser.add_argument(
+        "--skip-hardware-check", action="store_true", help="Skip hardware verification"
+    )
+    parser.add_argument(
+        "--force", action="store_true", help="Force start even if checks fail"
+    )
 
     args = parser.parse_args()
 
@@ -266,7 +280,9 @@ def main():
             print("[Kenneth] 💡 Options:")
             print("[Kenneth]    • Run with --demo for demo mode")
             print("[Kenneth]    • Run with --force to start anyway")
-            print("[Kenneth]    • Run with --skip-hardware-check to skip HW verification")
+            print(
+                "[Kenneth]    • Run with --skip-hardware-check to skip HW verification"
+            )
             print("[Kenneth]    • Fix the issues and try again")
             return 1
     else:
@@ -277,6 +293,7 @@ def main():
 
     # Start OpenWebRX+
     return start_openwebrx(debug=args.debug, demo=args.demo)
+
 
 if __name__ == "__main__":
     sys.exit(main())

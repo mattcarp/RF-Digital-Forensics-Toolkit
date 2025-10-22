@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-Simple RF Audio Processing Pipeline 
+Simple RF Audio Processing Pipeline
 For cleaning up noisy RF captures from HackRF/RTL-SDR
 """
 
+import logging
 import os
-import numpy as np
 from pathlib import Path
+
+import numpy as np
+import requests
 from scipy import signal
 from scipy.io import wavfile
-import logging
-import requests
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

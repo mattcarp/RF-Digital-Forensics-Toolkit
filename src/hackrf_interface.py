@@ -4,8 +4,9 @@ Hardware abstraction layer for HackRF One operations
 """
 
 import subprocess
-import numpy as np
 from typing import Optional
+
+import numpy as np
 
 
 class HackRFInterface:

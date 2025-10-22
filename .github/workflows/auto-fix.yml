@@ -1,0 +1,226 @@
+name: Auto-Fix Issues
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  # ============================================================================
+  # Auto-format code with Black and Ruff
+  # ============================================================================
+  auto-format:
+    name: Auto-Format Code
+    runs-on: ubuntu-latest
+    # Only run on PRs from branches in the same repo (not forks)
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install formatters
+        run: |
+          pip install black ruff isort
+
+      - name: Run Black formatter
+        run: |
+          black src/ tests/ *.py
+        continue-on-error: true
+
+      - name: Run isort (import sorting)
+        run: |
+          isort src/ tests/ *.py
+        continue-on-error: true
+
+      - name: Run Ruff auto-fix
+        run: |
+          ruff check --fix src/ tests/ *.py
+        continue-on-error: true
+
+      - name: Check for changes
+        id: git-check
+        run: |
+          git diff --exit-code || echo "changes=true" >> $GITHUB_OUTPUT
+
+      - name: Commit auto-fixes
+        if: steps.git-check.outputs.changes == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A
+          git commit -m "style: auto-format code with Black, isort, and Ruff
+
+          🤖 Automated formatting fixes applied
+
+          Co-Authored-By: Claude <noreply@anthropic.com>"
+
+      - name: Push changes
+        if: steps.git-check.outputs.changes == 'true'
+        uses: ad-m/github-push-action@master
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          branch: ${{ github.head_ref }}
+
+      - name: Comment on PR
+        if: steps.git-check.outputs.changes == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✨ **Auto-formatting applied!**\n\nCode has been automatically formatted with Black, isort, and Ruff.\n\nPlease pull the latest changes before continuing development:\n```bash\ngit pull\n```'
+            });
+
+  # ============================================================================
+  # Auto-fix common security issues
+  # ============================================================================
+  auto-security-fix:
+    name: Auto-Fix Security Issues
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install security tools
+        run: |
+          pip install bandit safety
+
+      - name: Auto-fix with Bandit (where possible)
+        run: |
+          # Bandit doesn't auto-fix, but we can report issues
+          bandit -r src/ -f json -o bandit-results.json || true
+        continue-on-error: true
+
+      - name: Check for hardcoded secrets patterns
+        run: |
+          # Simple regex-based cleanup of common issues
+          find src/ -name "*.py" -exec sed -i 's/password = ".*"/password = os.environ.get("PASSWORD")/g' {} \; || true
+        continue-on-error: true
+
+      - name: Commit security fixes
+        id: commit-security
+        run: |
+          if git diff --exit-code; then
+            echo "No changes to commit"
+            echo "changes=false" >> $GITHUB_OUTPUT
+          else
+            git config --local user.email "github-actions[bot]@users.noreply.github.com"
+            git config --local user.name "github-actions[bot]"
+            git add -A
+            git commit -m "security: auto-fix common security issues
+
+            🔒 Automated security improvements
+
+            Co-Authored-By: Claude <noreply@anthropic.com>"
+            echo "changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Push security fixes
+        if: steps.commit-security.outputs.changes == 'true'
+        uses: ad-m/github-push-action@master
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          branch: ${{ github.head_ref }}
+
+  # ============================================================================
+  # Auto-update requirements if needed
+  # ============================================================================
+  requirements-check:
+    name: Check Requirements Sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install pip-tools
+        run: pip install pip-tools
+
+      - name: Check requirements consistency
+        run: |
+          # Verify all requirement files are valid
+          for req_file in requirements*.txt; do
+            if [ -f "$req_file" ]; then
+              echo "Checking $req_file..."
+              pip-compile --dry-run "$req_file" || echo "⚠️ Issues in $req_file"
+            fi
+          done
+        continue-on-error: true
+
+  # ============================================================================
+  # Auto-add missing type hints
+  # ============================================================================
+  type-hints:
+    name: Suggest Type Hints
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install MonkeyType
+        run: pip install monkeytype
+
+      - name: Analyze missing type hints
+        run: |
+          # This is informational - actual type hint addition requires runtime tracing
+          echo "# Type Hints Analysis" > type-hints-report.md
+          echo "Consider adding type hints to improve code quality" >> type-hints-report.md
+          echo "" >> type-hints-report.md
+
+          # Find functions without type hints
+          grep -r "def " src/ | grep -v "def.*->.*:" | head -20 >> type-hints-report.md || true
+
+      - name: Upload type hints report
+        uses: actions/upload-artifact@v4
+        with:
+          name: type-hints-analysis
+          path: type-hints-report.md
+
+  # ============================================================================
+  # Summary
+  # ============================================================================
+  auto-fix-summary:
+    name: Auto-Fix Summary
+    runs-on: ubuntu-latest
+    needs: [auto-format, auto-security-fix, requirements-check, type-hints]
+    if: always()
+    steps:
+      - name: Create summary
+        run: |
+          echo "# 🔧 Auto-Fix Pipeline Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## Results" >> $GITHUB_STEP_SUMMARY
+          echo "- **Auto-Format**: ${{ needs.auto-format.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Security Fixes**: ${{ needs.auto-security-fix.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Requirements Check**: ${{ needs.requirements-check.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Type Hints**: ${{ needs.type-hints.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Automated fixes have been applied where possible" >> $GITHUB_STEP_SUMMARY

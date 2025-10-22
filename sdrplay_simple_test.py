@@ -5,23 +5,24 @@ Test your SDRplay RSPdx-R2 (Serial: 2403090170) with Kenneth
 """
 
 import subprocess
-import sys
 from datetime import datetime
+
 
 def test_sdrplay_detection():
     """Test if SDRplay is detected by SoapySDRUtil"""
     print("🔍 Testing SDRplay Detection...")
 
     try:
-        result = subprocess.run(['SoapySDRUtil', '--find'],
-                              capture_output=True, text=True, timeout=10)
+        result = subprocess.run(
+            ["SoapySDRUtil", "--find"], capture_output=True, text=True, timeout=10
+        )
 
         if result.returncode == 0:
             output = result.stdout
             print("✅ SoapySDRUtil Output:")
             print(output)
 
-            if 'sdrplay' in output.lower() and '2403090170' in output:
+            if "sdrplay" in output.lower() and "2403090170" in output:
                 print("🎯 SDRplay RSPdx-R2 detected successfully!")
                 return True
             else:
@@ -41,13 +42,18 @@ def test_sdrplay_detection():
         print(f"❌ Error: {e}")
         return False
 
+
 def test_sdrplay_info():
     """Get detailed SDRplay information"""
     print("\n📡 Getting SDRplay Device Information...")
 
     try:
-        result = subprocess.run(['SoapySDRUtil', '--probe=driver=sdrplay'],
-                              capture_output=True, text=True, timeout=15)
+        result = subprocess.run(
+            ["SoapySDRUtil", "--probe=driver=sdrplay"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
 
         if result.returncode == 0:
             print("✅ Device Probe Successful:")
@@ -61,6 +67,7 @@ def test_sdrplay_info():
         print(f"❌ Probe error: {e}")
         return False
 
+
 def create_kenneth_sdrplay_config():
     """Create Kenneth SDRplay configuration"""
     print("\n⚙️ Creating Kenneth SDRplay Configuration...")
@@ -73,48 +80,45 @@ def create_kenneth_sdrplay_config():
                 "freq": 156.8e6,
                 "name": "Marine CH16",
                 "mode": "NFM",
-                "priority": "critical"
+                "priority": "critical",
             },
             "aviation_emergency": {
                 "freq": 121.5e6,
                 "name": "Aviation Guard",
                 "mode": "AM",
-                "priority": "critical"
+                "priority": "critical",
             },
             "malta_atis": {
                 "freq": 118.275e6,
                 "name": "Malta ATIS",
                 "mode": "AM",
-                "priority": "medium"
+                "priority": "medium",
             },
             "coast_guard": {
                 "freq": 156.525e6,
                 "name": "DSC Channel 70",
                 "mode": "DSC",
-                "priority": "high"
+                "priority": "high",
             },
             "ais_a": {
                 "freq": 161.975e6,
                 "name": "AIS Channel A",
                 "mode": "GMSK",
-                "priority": "medium"
+                "priority": "medium",
             },
             "ais_b": {
                 "freq": 162.025e6,
                 "name": "AIS Channel B",
                 "mode": "GMSK",
-                "priority": "medium"
-            }
+                "priority": "medium",
+            },
         },
-        "default_settings": {
-            "sample_rate": 2e6,
-            "gain": 32,
-            "bandwidth": 200e3
-        }
+        "default_settings": {"sample_rate": 2e6, "gain": 32, "bandwidth": 200e3},
     }
 
     try:
         import json
+
         with open("kenneth_sdrplay_config.json", "w") as f:
             json.dump(config, f, indent=2)
         print("✅ Configuration saved to: kenneth_sdrplay_config.json")
@@ -123,13 +127,14 @@ def create_kenneth_sdrplay_config():
         print(f"❌ Config creation failed: {e}")
         return False
 
+
 def main():
     """Main test sequence"""
     print("🇲🇹 Kenneth SDRplay Hardware Integration Test")
     print("=" * 60)
     print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"Device: SDRplay RSPdx-R2 (Serial: 2403090170)")
-    print(f"Location: Malta RF Digital Forensics Toolkit")
+    print("Device: SDRplay RSPdx-R2 (Serial: 2403090170)")
+    print("Location: Malta RF Digital Forensics Toolkit")
     print("=" * 60)
 
     success_count = 0
@@ -159,6 +164,7 @@ def main():
         print("❌ Some tests failed - check SDRplay installation")
 
     print("=" * 60)
+
 
 if __name__ == "__main__":
     main()

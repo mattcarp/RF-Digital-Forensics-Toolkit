@@ -4,26 +4,27 @@ Test SDRPlay RSPdx Connection
 Simple script to verify SDRPlay is connected and working
 """
 
-import sys
-import time
-import numpy as np
+import argparse
+import json
 import re
 import subprocess
-import json
-import argparse
+import time
+
+import numpy as np
+
 
 def test_soapy_sdr():
     """Test SDRPlay using SoapySDR"""
     try:
         import SoapySDR
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
-        
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
+
         print("✅ SoapySDR imported successfully")
-        
+
         # Enumerate devices
         print("\n🔍 Searching for SDR devices...")
         results = SoapySDR.Device.enumerate()
-        
+
         if not results:
             print("❌ No SDR devices found")
             print("\n💡 Troubleshooting tips:")
@@ -31,71 +32,73 @@ def test_soapy_sdr():
             print("  2. Install SDRPlay API: https://www.sdrplay.com/downloads/")
             print("  3. Install SoapySDRPlay module")
             return False
-        
+
         print(f"\n📡 Found {len(results)} device(s):")
         for i, result in enumerate(results):
             print(f"\nDevice {i}:")
             for key, value in result.items():
                 print(f"  {key}: {value}")
-        
+
         # Try to connect to SDRPlay
         sdrplay_found = False
         for result in results:
-            if 'driver' in result and 'sdrplay' in result['driver'].lower():
+            if "driver" in result and "sdrplay" in result["driver"].lower():
                 sdrplay_found = True
                 break
-            if 'label' in result and 'sdrplay' in result['label'].lower():
+            if "label" in result and "sdrplay" in result["label"].lower():
                 sdrplay_found = True
                 break
-                
+
         if sdrplay_found:
             print("\n✅ SDRPlay device detected!")
-            
+
             # Try to create device
             args = dict(driver="sdrplay")
             device = SoapySDR.Device(args)
-            
+
             # Get device info
             print("\n📊 Device Information:")
             print(f"  Hardware: {device.getHardwareKey()}")
             print(f"  Driver: {device.getDriverKey()}")
             print(f"  Serial: {device.getHardwareInfo().get('serial', 'N/A')}")
-            
+
             # Get frequency range
             freq_ranges = device.getFrequencyRange(SOAPY_SDR_RX, 0)
             if freq_ranges:
-                print(f"\n📻 Frequency Range:")
+                print("\n📻 Frequency Range:")
                 for fr in freq_ranges:
                     print(f"  {fr.minimum()/1e6:.1f} - {fr.maximum()/1e6:.1f} MHz")
-            
+
             # Get sample rates
             sample_rates = device.listSampleRates(SOAPY_SDR_RX, 0)
             if sample_rates:
-                print(f"\n⚡ Sample Rates:")
+                print("\n⚡ Sample Rates:")
                 for sr in sample_rates[:5]:  # Show first 5
                     print(f"  {sr/1e6:.1f} MS/s")
-            
+
             # Get gain ranges
-            print(f"\n🎚️ Available Gains:")
+            print("\n🎚️ Available Gains:")
             gain_names = device.listGains(SOAPY_SDR_RX, 0)
             for gain_name in gain_names:
                 gain_range = device.getGainRange(SOAPY_SDR_RX, 0, gain_name)
-                print(f"  {gain_name}: {gain_range.minimum()} - {gain_range.maximum()} dB")
-            
+                print(
+                    f"  {gain_name}: {gain_range.minimum()} - {gain_range.maximum()} dB"
+                )
+
             print("\n✅ SDRPlay RSPdx is ready to use!")
             return True
-            
+
         else:
             print("\n⚠️ SDR device found but it's not an SDRPlay")
             return False
-            
+
     except ImportError as e:
         print(f"❌ SoapySDR not installed: {e}")
         print("\n💡 Install with:")
         print("  pip install soapysdr")
         print("  brew install soapysdr soapysdrplay3")
         return False
-        
+
     except Exception as e:
         print(f"❌ Error: {e}")
         return False
@@ -105,16 +108,17 @@ def test_rtlsdr():
     """Test if RTL-SDR drivers work (fallback)"""
     try:
         import rtlsdr
+
         print("\n📡 Testing RTL-SDR compatibility mode...")
-        
+
         # This might work if SDRPlay has RTL-SDR compatibility
         sdr = rtlsdr.RtlSdr()
-        print(f"✅ RTL-SDR mode available")
+        print("✅ RTL-SDR mode available")
         print(f"  Center freq: {sdr.center_freq/1e6:.3f} MHz")
         print(f"  Sample rate: {sdr.sample_rate/1e6:.1f} MS/s")
         sdr.close()
         return True
-        
+
     except ImportError:
         print("ℹ️ pyrtlsdr not installed (optional)")
         return False
@@ -127,45 +131,45 @@ def test_direct_capture():
     """Test direct IQ capture"""
     try:
         import SoapySDR
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
-        
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
+
         print("\n🎯 Testing direct IQ capture...")
-        
+
         # Create device
         args = dict(driver="sdrplay")
         device = SoapySDR.Device(args)
-        
+
         # Configure
         sample_rate = 2e6
         frequency = 100e6  # FM broadcast band
-        
+
         device.setSampleRate(SOAPY_SDR_RX, 0, sample_rate)
         device.setFrequency(SOAPY_SDR_RX, 0, frequency)
-        
+
         # Setup stream
         stream = device.setupStream(SOAPY_SDR_RX, SOAPY_SDR_CF32)
         device.activateStream(stream)
-        
+
         print(f"  Capturing at {frequency/1e6} MHz...")
-        
+
         # Capture samples
         buffer_size = 1024
         buff = np.zeros(buffer_size, dtype=np.complex64)
-        
+
         for i in range(5):
             sr = device.readStream(stream, [buff], buffer_size)
             if sr.ret > 0:
-                power = np.mean(np.abs(buff[:sr.ret])**2)
+                power = np.mean(np.abs(buff[: sr.ret]) ** 2)
                 power_dbm = 10 * np.log10(power + 1e-10)
                 print(f"  Sample {i+1}: {sr.ret} samples, Power: {power_dbm:.1f} dBm")
-        
+
         # Cleanup
         device.deactivateStream(stream)
         device.closeStream(stream)
-        
+
         print("✅ IQ capture successful!")
         return True
-        
+
     except Exception as e:
         print(f"❌ Capture failed: {e}")
         return False
@@ -175,7 +179,7 @@ def test_antenna_ports():
     """Test RSP-DX-R2 antenna ports A, B (SMA), and C (BNC)"""
     try:
         import SoapySDR
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
 
         print("\n📡 Testing RSP-DX-R2 antenna ports...")
 
@@ -188,14 +192,14 @@ def test_antenna_ports():
         print(f"  Available antenna ports: {available_antennas}")
 
         # Expected RSP-DX-R2 antenna ports
-        expected_ports = ['Antenna A', 'Antenna B', 'Antenna C']
+        expected_ports = ["Antenna A", "Antenna B", "Antenna C"]
         antenna_tests = {}
 
         # Test frequencies for each port
         test_frequencies = {
-            'Antenna A': [30e6, 100e6, 156.8e6, 400e6, 1e9, 2e9],  # SMA: 1kHz-2GHz
-            'Antenna B': [30e6, 100e6, 156.8e6, 400e6, 1e9, 2e9],  # SMA: 1kHz-2GHz
-            'Antenna C': [1e6, 10e6, 30e6, 100e6, 156.8e6]         # BNC: 1kHz-200MHz
+            "Antenna A": [30e6, 100e6, 156.8e6, 400e6, 1e9, 2e9],  # SMA: 1kHz-2GHz
+            "Antenna B": [30e6, 100e6, 156.8e6, 400e6, 1e9, 2e9],  # SMA: 1kHz-2GHz
+            "Antenna C": [1e6, 10e6, 30e6, 100e6, 156.8e6],  # BNC: 1kHz-200MHz
         }
 
         sample_rate = 2e6
@@ -210,7 +214,10 @@ def test_antenna_ports():
 
                 if current_antenna != antenna_port:
                     print(f"    ❌ Failed to switch to {antenna_port}")
-                    antenna_tests[antenna_port] = {'status': 'FAIL', 'reason': 'Antenna switch failed'}
+                    antenna_tests[antenna_port] = {
+                        "status": "FAIL",
+                        "reason": "Antenna switch failed",
+                    }
                     continue
 
                 device.setSampleRate(SOAPY_SDR_RX, 0, sample_rate)
@@ -227,60 +234,87 @@ def test_antenna_ports():
 
                         buffer_size = 1024
                         buff = np.zeros(buffer_size, dtype=np.complex64)
-                        sr = device.readStream(stream, [buff], buffer_size, timeoutUs=500000)
+                        sr = device.readStream(
+                            stream, [buff], buffer_size, timeoutUs=500000
+                        )
 
                         device.deactivateStream(stream)
                         device.closeStream(stream)
 
                         if sr.ret > 0:
-                            power = np.mean(np.abs(buff[:sr.ret])**2)
+                            power = np.mean(np.abs(buff[: sr.ret]) ** 2)
                             power_dbfs = 10 * np.log10(power + 1e-15)
-                            print(f"    ✅ {freq/1e6:>6.1f} MHz: {sr.ret} samples, {power_dbfs:.1f} dBFS")
-                            port_results.append({'freq': freq, 'success': True, 'power_dbfs': power_dbfs})
+                            print(
+                                f"    ✅ {freq/1e6:>6.1f} MHz: {sr.ret} samples, {power_dbfs:.1f} dBFS"
+                            )
+                            port_results.append(
+                                {
+                                    "freq": freq,
+                                    "success": True,
+                                    "power_dbfs": power_dbfs,
+                                }
+                            )
                         else:
                             print(f"    ❌ {freq/1e6:>6.1f} MHz: No samples")
-                            port_results.append({'freq': freq, 'success': False, 'power_dbfs': -999})
+                            port_results.append(
+                                {"freq": freq, "success": False, "power_dbfs": -999}
+                            )
 
                     except Exception as e:
                         print(f"    ❌ {freq/1e6:>6.1f} MHz: {str(e)[:30]}...")
-                        port_results.append({'freq': freq, 'success': False, 'error': str(e)})
+                        port_results.append(
+                            {"freq": freq, "success": False, "error": str(e)}
+                        )
 
                 # Evaluate port performance
-                successful_freqs = sum(1 for r in port_results if r['success'])
+                successful_freqs = sum(1 for r in port_results if r["success"])
                 total_freqs = len(port_results)
-                success_rate = (successful_freqs / total_freqs) * 100 if total_freqs > 0 else 0
+                success_rate = (
+                    (successful_freqs / total_freqs) * 100 if total_freqs > 0 else 0
+                )
 
                 if success_rate >= 70:
                     antenna_tests[antenna_port] = {
-                        'status': 'PASS',
-                        'success_rate': success_rate,
-                        'successful_freqs': successful_freqs,
-                        'total_freqs': total_freqs,
-                        'results': port_results
+                        "status": "PASS",
+                        "success_rate": success_rate,
+                        "successful_freqs": successful_freqs,
+                        "total_freqs": total_freqs,
+                        "results": port_results,
                     }
-                    print(f"    ✅ {antenna_port} PASS ({successful_freqs}/{total_freqs} frequencies)")
+                    print(
+                        f"    ✅ {antenna_port} PASS ({successful_freqs}/{total_freqs} frequencies)"
+                    )
                 else:
                     antenna_tests[antenna_port] = {
-                        'status': 'FAIL',
-                        'success_rate': success_rate,
-                        'successful_freqs': successful_freqs,
-                        'total_freqs': total_freqs,
-                        'results': port_results
+                        "status": "FAIL",
+                        "success_rate": success_rate,
+                        "successful_freqs": successful_freqs,
+                        "total_freqs": total_freqs,
+                        "results": port_results,
                     }
-                    print(f"    ❌ {antenna_port} FAIL ({successful_freqs}/{total_freqs} frequencies)")
+                    print(
+                        f"    ❌ {antenna_port} FAIL ({successful_freqs}/{total_freqs} frequencies)"
+                    )
 
             else:
                 print(f"  ❌ {antenna_port} not available")
-                antenna_tests[antenna_port] = {'status': 'FAIL', 'reason': 'Port not available'}
+                antenna_tests[antenna_port] = {
+                    "status": "FAIL",
+                    "reason": "Port not available",
+                }
 
         # Overall antenna port assessment
-        working_ports = sum(1 for port_data in antenna_tests.values() if port_data.get('status') == 'PASS')
+        working_ports = sum(
+            1
+            for port_data in antenna_tests.values()
+            if port_data.get("status") == "PASS"
+        )
         total_ports = len(expected_ports)
 
-        print(f"\n📊 Antenna Port Summary:")
+        print("\n📊 Antenna Port Summary:")
         print(f"  Working ports: {working_ports}/{total_ports}")
         for port, data in antenna_tests.items():
-            status = "✅" if data.get('status') == 'PASS' else "❌"
+            status = "✅" if data.get("status") == "PASS" else "❌"
             print(f"    {status} {port}: {data.get('status', 'UNKNOWN')}")
 
         # Success criteria: At least 2 ports must work (allows for one failure)
@@ -317,8 +351,9 @@ def validate_api_version():
 
         try:
             # macOS: Check for SDRplay API service
-            result = subprocess.run(['pgrep', '-l', 'sdrplay'],
-                                  capture_output=True, text=True, timeout=5)
+            result = subprocess.run(
+                ["pgrep", "-l", "sdrplay"], capture_output=True, text=True, timeout=5
+            )
 
             if result.returncode == 0:
                 print(f"  SDRplay service running: {result.stdout.strip()}")
@@ -327,14 +362,18 @@ def validate_api_version():
                 try:
                     # Look for common SDRplay service locations
                     service_paths = [
-                        '/usr/local/bin/sdrplay_apiService',
-                        '/Applications/SDRplay/API/sdrplay_apiService'
+                        "/usr/local/bin/sdrplay_apiService",
+                        "/Applications/SDRplay/API/sdrplay_apiService",
                     ]
 
                     for path in service_paths:
                         try:
-                            version_result = subprocess.run([path, '--version'],
-                                                          capture_output=True, text=True, timeout=5)
+                            version_result = subprocess.run(
+                                [path, "--version"],
+                                capture_output=True,
+                                text=True,
+                                timeout=5,
+                            )
                             if version_result.returncode == 0 and version_result.stdout:
                                 api_version = version_result.stdout.strip()
                                 break
@@ -351,17 +390,20 @@ def validate_api_version():
 
         # Method 3: Check via SoapySDRUtil
         try:
-            result = subprocess.run(['SoapySDRUtil', '--info'],
-                                  capture_output=True, text=True, timeout=10)
+            result = subprocess.run(
+                ["SoapySDRUtil", "--info"], capture_output=True, text=True, timeout=10
+            )
             if result.returncode == 0:
                 output = result.stdout
                 # Look for SDRplay version info
-                lines = output.split('\n')
+                lines = output.split("\n")
                 for line in lines:
-                    if 'sdrplay' in line.lower() and ('version' in line.lower() or 'v3' in line.lower()):
+                    if "sdrplay" in line.lower() and (
+                        "version" in line.lower() or "v3" in line.lower()
+                    ):
                         print(f"  SoapySDR info: {line.strip()}")
                         # Extract version if possible
-                        version_match = re.search(r'v?(\d+\.\d+(?:\.\d+)?)', line)
+                        version_match = re.search(r"v?(\d+\.\d+(?:\.\d+)?)", line)
                         if version_match:
                             api_version = version_match.group(1)
         except Exception as e:
@@ -374,7 +416,7 @@ def validate_api_version():
         try:
             if api_version != "Unknown":
                 # Parse version numbers
-                version_parts = api_version.replace('v', '').split('.')
+                version_parts = api_version.replace("v", "").split(".")
                 major = int(version_parts[0]) if len(version_parts) > 0 else 0
                 minor = int(version_parts[1]) if len(version_parts) > 1 else 0
 
@@ -404,7 +446,7 @@ def test_optimal_sample_rates():
     """Test RSP-DX-R2 optimal sample rates (2-6 MSPS)"""
     try:
         import SoapySDR
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
 
         print("\n⚡ Testing RSP-DX-R2 optimal sample rates...")
 
@@ -449,7 +491,9 @@ def test_optimal_sample_rates():
                 capture_attempts = 10
 
                 for _ in range(capture_attempts):
-                    sr = device.readStream(stream, [buff], buffer_size, timeoutUs=100000)
+                    sr = device.readStream(
+                        stream, [buff], buffer_size, timeoutUs=100000
+                    )
                     if sr.ret > 0:
                         samples_captured += sr.ret
                     else:
@@ -464,59 +508,71 @@ def test_optimal_sample_rates():
                 # Calculate performance metrics
                 if capture_time > 0:
                     effective_rate = samples_captured / capture_time
-                    rate_efficiency = (effective_rate / actual_rate) * 100 if actual_rate > 0 else 0
+                    rate_efficiency = (
+                        (effective_rate / actual_rate) * 100 if actual_rate > 0 else 0
+                    )
                 else:
                     effective_rate = 0
                     rate_efficiency = 0
 
                 # Determine if rate is acceptable
                 rate_acceptable = (
-                    rate_error < 5.0 and          # Actual rate within 5% of requested
-                    samples_captured > 0 and      # Successfully captured samples
-                    rate_efficiency > 50          # At least 50% efficiency
+                    rate_error < 5.0  # Actual rate within 5% of requested
+                    and samples_captured > 0  # Successfully captured samples
+                    and rate_efficiency > 50  # At least 50% efficiency
                 )
 
                 rate_results[rate] = {
-                    'requested_msps': rate / 1e6,
-                    'actual_msps': actual_rate / 1e6,
-                    'rate_error_percent': rate_error,
-                    'samples_captured': samples_captured,
-                    'capture_time': capture_time,
-                    'effective_rate_msps': effective_rate / 1e6,
-                    'rate_efficiency_percent': rate_efficiency,
-                    'acceptable': rate_acceptable,
-                    'optimal_range': rate in optimal_rates
+                    "requested_msps": rate / 1e6,
+                    "actual_msps": actual_rate / 1e6,
+                    "rate_error_percent": rate_error,
+                    "samples_captured": samples_captured,
+                    "capture_time": capture_time,
+                    "effective_rate_msps": effective_rate / 1e6,
+                    "rate_efficiency_percent": rate_efficiency,
+                    "acceptable": rate_acceptable,
+                    "optimal_range": rate in optimal_rates,
                 }
 
                 status = "✅" if rate_acceptable else "❌"
                 optimal_mark = " (OPTIMAL)" if rate in optimal_rates else ""
-                print(f"  {status} {rate/1e6:>4.1f} MSPS -> {actual_rate/1e6:>4.1f} MSPS "
-                      f"({rate_error:.1f}% error, {rate_efficiency:.0f}% eff){optimal_mark}")
+                print(
+                    f"  {status} {rate/1e6:>4.1f} MSPS -> {actual_rate/1e6:>4.1f} MSPS "
+                    f"({rate_error:.1f}% error, {rate_efficiency:.0f}% eff){optimal_mark}"
+                )
 
             except Exception as e:
                 rate_results[rate] = {
-                    'requested_msps': rate / 1e6,
-                    'error': str(e),
-                    'acceptable': False,
-                    'optimal_range': rate in optimal_rates
+                    "requested_msps": rate / 1e6,
+                    "error": str(e),
+                    "acceptable": False,
+                    "optimal_range": rate in optimal_rates,
                 }
                 print(f"  ❌ {rate/1e6:>4.1f} MSPS: {str(e)[:40]}...")
 
         # Analyze results
-        optimal_working = sum(1 for r in rate_results.values()
-                             if r.get('acceptable', False) and r.get('optimal_range', False))
+        optimal_working = sum(
+            1
+            for r in rate_results.values()
+            if r.get("acceptable", False) and r.get("optimal_range", False)
+        )
         total_optimal = len(optimal_rates)
 
-        extended_working = sum(1 for r in rate_results.values()
-                              if r.get('acceptable', False) and not r.get('optimal_range', False))
+        extended_working = sum(
+            1
+            for r in rate_results.values()
+            if r.get("acceptable", False) and not r.get("optimal_range", False)
+        )
         total_extended = len(extended_rates)
 
-        print(f"\n📊 Sample Rate Summary:")
+        print("\n📊 Sample Rate Summary:")
         print(f"  Optimal range (2-6 MSPS): {optimal_working}/{total_optimal}")
         print(f"  Extended range: {extended_working}/{total_extended}")
 
         # Success criteria: All optimal rates must work
-        sample_rates_ok = optimal_working >= (total_optimal - 1)  # Allow 1 failure in optimal range
+        sample_rates_ok = optimal_working >= (
+            total_optimal - 1
+        )  # Allow 1 failure in optimal range
 
         if sample_rates_ok:
             print("✅ PASS: RSP-DX-R2 sample rate validation successful")
@@ -537,7 +593,7 @@ def test_adc_bit_depth():
     """Test RSP-DX-R2 ADC 14-bit depth validation across antenna ports"""
     try:
         import SoapySDR
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CS16, SOAPY_SDR_CF32
+        from SoapySDR import SOAPY_SDR_CS16, SOAPY_SDR_RX
 
         print("\n🔬 Testing RSP-DX-R2 ADC 14-bit depth validation...")
 
@@ -550,9 +606,9 @@ def test_adc_bit_depth():
 
         # Test multiple frequencies and antenna ports
         test_scenarios = [
-            {'freq': 100e6, 'description': 'FM Broadcast'},
-            {'freq': 156.8e6, 'description': 'Marine VHF'},
-            {'freq': 400e6, 'description': 'UHF Band'},
+            {"freq": 100e6, "description": "FM Broadcast"},
+            {"freq": 156.8e6, "description": "Marine VHF"},
+            {"freq": 400e6, "description": "UHF Band"},
         ]
 
         sample_rate = 2e6
@@ -560,8 +616,8 @@ def test_adc_bit_depth():
         overall_adc_ok = True
 
         for scenario in test_scenarios:
-            frequency = scenario['freq']
-            desc = scenario['description']
+            frequency = scenario["freq"]
+            desc = scenario["description"]
 
             print(f"\n  Testing {desc} ({frequency/1e6:.1f} MHz)...")
 
@@ -578,7 +634,9 @@ def test_adc_bit_depth():
                     device.setGain(SOAPY_SDR_RX, 0, gain)
                     actual_gain = device.getGain(SOAPY_SDR_RX, 0)
 
-                    print(f"    Testing gain {gain} dB (actual: {actual_gain:.1f} dB)...")
+                    print(
+                        f"    Testing gain {gain} dB (actual: {actual_gain:.1f} dB)..."
+                    )
 
                     # Setup 16-bit complex integer stream (closest to 14-bit ADC)
                     stream = device.setupStream(SOAPY_SDR_RX, SOAPY_SDR_CS16)
@@ -594,12 +652,14 @@ def test_adc_bit_depth():
 
                     while samples_collected < target_samples:
                         buff = np.zeros(buffer_size, dtype=np.complex64)
-                        sr = device.readStream(stream, [buff], buffer_size, timeoutUs=500000)
+                        sr = device.readStream(
+                            stream, [buff], buffer_size, timeoutUs=500000
+                        )
 
                         if sr.ret > 0:
                             # Convert to 16-bit integer representation
-                            i_samples = np.real(buff[:sr.ret]) * 32767
-                            q_samples = np.imag(buff[:sr.ret]) * 32767
+                            i_samples = np.real(buff[: sr.ret]) * 32767
+                            q_samples = np.imag(buff[: sr.ret]) * 32767
 
                             all_i_samples.extend(i_samples)
                             all_q_samples.extend(q_samples)
@@ -612,8 +672,11 @@ def test_adc_bit_depth():
                     device.closeStream(stream)
 
                     if len(all_i_samples) < 1000:
-                        print(f"      ❌ Insufficient samples captured")
-                        scenario_results[gain] = {'status': 'FAIL', 'reason': 'Insufficient samples'}
+                        print("      ❌ Insufficient samples captured")
+                        scenario_results[gain] = {
+                            "status": "FAIL",
+                            "reason": "Insufficient samples",
+                        }
                         continue
 
                     # Analyze bit utilization
@@ -636,10 +699,14 @@ def test_adc_bit_depth():
                     # Calculate SNR estimate
                     combined_samples = np.concatenate([all_i_samples, all_q_samples])
                     signal_power = np.mean(combined_samples**2)
-                    noise_floor_estimate = np.percentile(np.abs(combined_samples), 10)**2
+                    noise_floor_estimate = (
+                        np.percentile(np.abs(combined_samples), 10) ** 2
+                    )
 
                     if noise_floor_estimate > 0:
-                        snr_estimate = 10 * np.log10(signal_power / noise_floor_estimate)
+                        snr_estimate = 10 * np.log10(
+                            signal_power / noise_floor_estimate
+                        )
                     else:
                         snr_estimate = 0
 
@@ -649,45 +716,49 @@ def test_adc_bit_depth():
 
                     # Check for near-full-scale samples
                     near_full_scale = np.sum(np.abs(combined_samples) > (32767 * 0.8))
-                    near_full_scale_percent = (near_full_scale / len(combined_samples)) * 100
+                    near_full_scale_percent = (
+                        near_full_scale / len(combined_samples)
+                    ) * 100
 
                     # RSP-DX-R2 specific validation criteria
                     adc_performance_ok = (
-                        utilization > 5 and           # At least 5% dynamic range used
-                        non_zero_bins > 30 and        # Good bit distribution
-                        max_amplitude > bit_14_max * 0.05 and  # Above noise floor
-                        snr_estimate > 20             # Good signal quality
+                        utilization > 5  # At least 5% dynamic range used
+                        and non_zero_bins > 30  # Good bit distribution
+                        and max_amplitude > bit_14_max * 0.05  # Above noise floor
+                        and snr_estimate > 20  # Good signal quality
                     )
 
                     scenario_results[gain] = {
-                        'status': 'PASS' if adc_performance_ok else 'FAIL',
-                        'max_amplitude': max_amplitude,
-                        'utilization_percent': utilization,
-                        'histogram_bins_used': non_zero_bins,
-                        'near_full_scale_percent': near_full_scale_percent,
-                        'snr_estimate_db': snr_estimate,
-                        'i_rms': i_rms,
-                        'q_rms': q_rms,
-                        'samples_analyzed': len(combined_samples)
+                        "status": "PASS" if adc_performance_ok else "FAIL",
+                        "max_amplitude": max_amplitude,
+                        "utilization_percent": utilization,
+                        "histogram_bins_used": non_zero_bins,
+                        "near_full_scale_percent": near_full_scale_percent,
+                        "snr_estimate_db": snr_estimate,
+                        "i_rms": i_rms,
+                        "q_rms": q_rms,
+                        "samples_analyzed": len(combined_samples),
                     }
 
                     status = "✅" if adc_performance_ok else "❌"
-                    print(f"      {status} Utilization: {utilization:.1f}%, "
-                          f"SNR: {snr_estimate:.1f} dB, "
-                          f"Bins: {non_zero_bins}/256")
+                    print(
+                        f"      {status} Utilization: {utilization:.1f}%, "
+                        f"SNR: {snr_estimate:.1f} dB, "
+                        f"Bins: {non_zero_bins}/256"
+                    )
 
                     if not adc_performance_ok:
                         overall_adc_ok = False
 
                 except Exception as e:
                     print(f"      ❌ Test failed: {str(e)[:50]}...")
-                    scenario_results[gain] = {'status': 'FAIL', 'error': str(e)}
+                    scenario_results[gain] = {"status": "FAIL", "error": str(e)}
                     overall_adc_ok = False
 
             adc_results[desc] = scenario_results
 
         # Summary analysis
-        print(f"\n📊 RSP-DX-R2 ADC Validation Summary:")
+        print("\n📊 RSP-DX-R2 ADC Validation Summary:")
 
         total_tests = 0
         passed_tests = 0
@@ -699,18 +770,24 @@ def test_adc_bit_depth():
             for gain, result in gains.items():
                 total_tests += 1
                 scenario_total += 1
-                if result.get('status') == 'PASS':
+                if result.get("status") == "PASS":
                     passed_tests += 1
                     scenario_passed += 1
 
-            success_rate = (scenario_passed / scenario_total * 100) if scenario_total > 0 else 0
+            success_rate = (
+                (scenario_passed / scenario_total * 100) if scenario_total > 0 else 0
+            )
             status_icon = "✅" if success_rate >= 70 else "❌"
-            print(f"  {status_icon} {scenario_name}: {scenario_passed}/{scenario_total} ({success_rate:.0f}%)")
+            print(
+                f"  {status_icon} {scenario_name}: {scenario_passed}/{scenario_total} ({success_rate:.0f}%)"
+            )
 
         print(f"  Overall: {passed_tests}/{total_tests} tests passed")
 
         # Final validation - require at least 70% success rate
-        final_success_rate = (passed_tests / total_tests * 100) if total_tests > 0 else 0
+        final_success_rate = (
+            (passed_tests / total_tests * 100) if total_tests > 0 else 0
+        )
         overall_adc_ok = final_success_rate >= 70
 
         if overall_adc_ok:
@@ -733,7 +810,7 @@ def validate_frequency_coverage():
     """Test frequency coverage across 1 kHz - 2 GHz range"""
     try:
         import SoapySDR
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
 
         print("\n📡 Testing frequency coverage validation...")
 
@@ -776,11 +853,13 @@ def validate_frequency_coverage():
                 # Evaluate result
                 freq_mhz = freq / 1e6
                 if sr.ret > 0:
-                    power = np.mean(np.abs(buff[:sr.ret])**2)
+                    power = np.mean(np.abs(buff[: sr.ret]) ** 2)
                     power_dbfs = 10 * np.log10(power + 1e-15)
 
                     status = "PASS"
-                    print(f"  ✅ {freq_mhz:>8.1f} MHz: {status} - {sr.ret} samples, {power_dbfs:.1f} dBFS")
+                    print(
+                        f"  ✅ {freq_mhz:>8.1f} MHz: {status} - {sr.ret} samples, {power_dbfs:.1f} dBFS"
+                    )
                     results.append((freq, True, sr.ret, power_dbfs))
                 else:
                     status = "FAIL"
@@ -797,17 +876,31 @@ def validate_frequency_coverage():
         total_tests = len(results)
         coverage_percent = (successful_tests / total_tests) * 100
 
-        print(f"\n📊 Frequency Coverage Summary:")
-        print(f"  Successful: {successful_tests}/{total_tests} ({coverage_percent:.1f}%)")
+        print("\n📊 Frequency Coverage Summary:")
+        print(
+            f"  Successful: {successful_tests}/{total_tests} ({coverage_percent:.1f}%)"
+        )
 
         # Check specific bands
         bands_tested = {
-            "VLF (3-30 kHz)": any(freq <= 30e3 and success for freq, success, _, _ in results),
-            "LF (30-300 kHz)": any(30e3 < freq <= 300e3 and success for freq, success, _, _ in results),
-            "MF (300 kHz - 3 MHz)": any(300e3 < freq <= 3e6 and success for freq, success, _, _ in results),
-            "HF (3-30 MHz)": any(3e6 < freq <= 30e6 and success for freq, success, _, _ in results),
-            "VHF (30-300 MHz)": any(30e6 < freq <= 300e6 and success for freq, success, _, _ in results),
-            "UHF (300 MHz - 3 GHz)": any(300e6 < freq <= 3e9 and success for freq, success, _, _ in results)
+            "VLF (3-30 kHz)": any(
+                freq <= 30e3 and success for freq, success, _, _ in results
+            ),
+            "LF (30-300 kHz)": any(
+                30e3 < freq <= 300e3 and success for freq, success, _, _ in results
+            ),
+            "MF (300 kHz - 3 MHz)": any(
+                300e3 < freq <= 3e6 and success for freq, success, _, _ in results
+            ),
+            "HF (3-30 MHz)": any(
+                3e6 < freq <= 30e6 and success for freq, success, _, _ in results
+            ),
+            "VHF (30-300 MHz)": any(
+                30e6 < freq <= 300e6 and success for freq, success, _, _ in results
+            ),
+            "UHF (300 MHz - 3 GHz)": any(
+                300e6 < freq <= 3e9 and success for freq, success, _, _ in results
+            ),
         }
 
         print("  Band coverage:")
@@ -817,10 +910,10 @@ def validate_frequency_coverage():
 
         # Overall validation
         coverage_ok = (
-            coverage_percent >= 70 and  # At least 70% of frequencies work
-            successful_tests >= 5 and   # At least 5 frequencies successful
-            bands_tested["VHF (30-300 MHz)"] and  # VHF must work (FM broadcast)
-            bands_tested["UHF (300 MHz - 3 GHz)"]  # UHF must work (modern comms)
+            coverage_percent >= 70  # At least 70% of frequencies work
+            and successful_tests >= 5  # At least 5 frequencies successful
+            and bands_tested["VHF (30-300 MHz)"]  # VHF must work (FM broadcast)
+            and bands_tested["UHF (300 MHz - 3 GHz)"]  # UHF must work (modern comms)
         )
 
         if coverage_ok:
@@ -847,10 +940,15 @@ def validate_frequency_coverage():
 def main():
     from datetime import datetime
 
-    parser = argparse.ArgumentParser(description='SDRPlay RSP-DX-R2 comprehensive validation')
-    parser.add_argument('--json-report', type=str, help='Save JSON report to file')
-    parser.add_argument('--rspdx-r2-mode', action='store_true',
-                       help='Enable RSP-DX-R2 specific validation tests')
+    parser = argparse.ArgumentParser(
+        description="SDRPlay RSP-DX-R2 comprehensive validation"
+    )
+    parser.add_argument("--json-report", type=str, help="Save JSON report to file")
+    parser.add_argument(
+        "--rspdx-r2-mode",
+        action="store_true",
+        help="Enable RSP-DX-R2 specific validation tests",
+    )
     args = parser.parse_args()
 
     print("=" * 60)
@@ -859,32 +957,32 @@ def main():
 
     # Initialize results
     results = {
-        'timestamp': datetime.now().isoformat(),
-        'model': 'RSP-DX-R2',
-        'test_summary': {
-            'total_tests': 0,
-            'passed_tests': 0,
-            'failed_tests': 0,
-            'overall_status': 'UNKNOWN'
+        "timestamp": datetime.now().isoformat(),
+        "model": "RSP-DX-R2",
+        "test_summary": {
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "overall_status": "UNKNOWN",
         },
-        'tests': {},
-        'rspdx_r2_specific': {}
+        "tests": {},
+        "rspdx_r2_specific": {},
     }
 
     # Test 1: SoapySDR Connection
     print("\n🔌 Test 1: SoapySDR Connection")
     print("-" * 40)
     soapy_ok = test_soapy_sdr()
-    results['tests']['soapy_connection'] = {
-        'name': 'SoapySDR Connection',
-        'status': 'PASS' if soapy_ok else 'FAIL',
-        'description': 'Basic SDRPlay device detection and connection'
+    results["tests"]["soapy_connection"] = {
+        "name": "SoapySDR Connection",
+        "status": "PASS" if soapy_ok else "FAIL",
+        "description": "Basic SDRPlay device detection and connection",
     }
-    results['test_summary']['total_tests'] += 1
+    results["test_summary"]["total_tests"] += 1
     if soapy_ok:
-        results['test_summary']['passed_tests'] += 1
+        results["test_summary"]["passed_tests"] += 1
     else:
-        results['test_summary']['failed_tests'] += 1
+        results["test_summary"]["failed_tests"] += 1
 
     # Initialize test status variables
     capture_ok = False
@@ -900,144 +998,151 @@ def main():
         print("\n🔍 Test 2: SDRplay API Version Validation")
         print("-" * 40)
         api_ok, api_version = validate_api_version()
-        results['tests']['api_version'] = {
-            'name': 'API Version Validation',
-            'status': 'PASS' if api_ok else 'FAIL',
-            'description': 'SDRplay API v3.15+ requirement validation',
-            'details': {'detected_version': api_version}
+        results["tests"]["api_version"] = {
+            "name": "API Version Validation",
+            "status": "PASS" if api_ok else "FAIL",
+            "description": "SDRplay API v3.15+ requirement validation",
+            "details": {"detected_version": api_version},
         }
-        results['test_summary']['total_tests'] += 1
+        results["test_summary"]["total_tests"] += 1
         if api_ok:
-            results['test_summary']['passed_tests'] += 1
+            results["test_summary"]["passed_tests"] += 1
         else:
-            results['test_summary']['failed_tests'] += 1
+            results["test_summary"]["failed_tests"] += 1
 
         # Test 3: Direct IQ Capture
         print("\n📊 Test 3: Direct IQ Capture")
         print("-" * 40)
         capture_ok = test_direct_capture()
-        results['tests']['iq_capture'] = {
-            'name': 'Direct IQ Capture',
-            'status': 'PASS' if capture_ok else 'FAIL',
-            'description': 'Ability to capture IQ samples from device'
+        results["tests"]["iq_capture"] = {
+            "name": "Direct IQ Capture",
+            "status": "PASS" if capture_ok else "FAIL",
+            "description": "Ability to capture IQ samples from device",
         }
-        results['test_summary']['total_tests'] += 1
+        results["test_summary"]["total_tests"] += 1
         if capture_ok:
-            results['test_summary']['passed_tests'] += 1
+            results["test_summary"]["passed_tests"] += 1
         else:
-            results['test_summary']['failed_tests'] += 1
+            results["test_summary"]["failed_tests"] += 1
 
         if capture_ok:
             # Test 4: RSP-DX-R2 Antenna Ports
             print("\n📡 Test 4: RSP-DX-R2 Antenna Port Validation")
             print("-" * 40)
             antenna_ok, antenna_results = test_antenna_ports()
-            results['tests']['antenna_ports'] = {
-                'name': 'RSP-DX-R2 Antenna Ports',
-                'status': 'PASS' if antenna_ok else 'FAIL',
-                'description': 'Validation of ports A, B (SMA) and C (BNC) functionality',
-                'details': antenna_results
+            results["tests"]["antenna_ports"] = {
+                "name": "RSP-DX-R2 Antenna Ports",
+                "status": "PASS" if antenna_ok else "FAIL",
+                "description": "Validation of ports A, B (SMA) and C (BNC) functionality",
+                "details": antenna_results,
             }
-            results['test_summary']['total_tests'] += 1
+            results["test_summary"]["total_tests"] += 1
             if antenna_ok:
-                results['test_summary']['passed_tests'] += 1
+                results["test_summary"]["passed_tests"] += 1
             else:
-                results['test_summary']['failed_tests'] += 1
+                results["test_summary"]["failed_tests"] += 1
 
             # Test 5: RSP-DX-R2 Optimal Sample Rates
             print("\n⚡ Test 5: RSP-DX-R2 Sample Rate Validation")
             print("-" * 40)
             rate_ok, rate_results = test_optimal_sample_rates()
-            results['tests']['sample_rates'] = {
-                'name': 'RSP-DX-R2 Sample Rates',
-                'status': 'PASS' if rate_ok else 'FAIL',
-                'description': 'Validation of optimal 2-6 MSPS sample rate range',
-                'details': rate_results
+            results["tests"]["sample_rates"] = {
+                "name": "RSP-DX-R2 Sample Rates",
+                "status": "PASS" if rate_ok else "FAIL",
+                "description": "Validation of optimal 2-6 MSPS sample rate range",
+                "details": rate_results,
             }
-            results['test_summary']['total_tests'] += 1
+            results["test_summary"]["total_tests"] += 1
             if rate_ok:
-                results['test_summary']['passed_tests'] += 1
+                results["test_summary"]["passed_tests"] += 1
             else:
-                results['test_summary']['failed_tests'] += 1
+                results["test_summary"]["failed_tests"] += 1
 
             # Test 6: RSP-DX-R2 Enhanced ADC Validation
             print("\n🔬 Test 6: RSP-DX-R2 Enhanced ADC Validation")
             print("-" * 40)
             adc_ok, adc_results = test_adc_bit_depth()
-            results['tests']['adc_14bit'] = {
-                'name': 'RSP-DX-R2 ADC 14-bit Validation',
-                'status': 'PASS' if adc_ok else 'FAIL',
-                'description': 'Enhanced 14-bit ADC validation across frequencies and gains',
-                'details': adc_results
+            results["tests"]["adc_14bit"] = {
+                "name": "RSP-DX-R2 ADC 14-bit Validation",
+                "status": "PASS" if adc_ok else "FAIL",
+                "description": "Enhanced 14-bit ADC validation across frequencies and gains",
+                "details": adc_results,
             }
-            results['test_summary']['total_tests'] += 1
+            results["test_summary"]["total_tests"] += 1
             if adc_ok:
-                results['test_summary']['passed_tests'] += 1
+                results["test_summary"]["passed_tests"] += 1
             else:
-                results['test_summary']['failed_tests'] += 1
+                results["test_summary"]["failed_tests"] += 1
 
             # Test 7: Frequency Coverage Validation
             print("\n📻 Test 7: Frequency Coverage (1 kHz - 2 GHz)")
             print("-" * 40)
             freq_ok = validate_frequency_coverage()
-            results['tests']['frequency_coverage'] = {
-                'name': 'Frequency Coverage Validation',
-                'status': 'PASS' if freq_ok else 'FAIL',
-                'description': 'Validation of 1 kHz - 2 GHz frequency range capability'
+            results["tests"]["frequency_coverage"] = {
+                "name": "Frequency Coverage Validation",
+                "status": "PASS" if freq_ok else "FAIL",
+                "description": "Validation of 1 kHz - 2 GHz frequency range capability",
             }
-            results['test_summary']['total_tests'] += 1
+            results["test_summary"]["total_tests"] += 1
             if freq_ok:
-                results['test_summary']['passed_tests'] += 1
+                results["test_summary"]["passed_tests"] += 1
             else:
-                results['test_summary']['failed_tests'] += 1
+                results["test_summary"]["failed_tests"] += 1
 
     else:
         # Mark skipped tests
         for test_key, test_name in [
-            ('api_version', 'API Version Validation'),
-            ('iq_capture', 'Direct IQ Capture'),
-            ('antenna_ports', 'RSP-DX-R2 Antenna Ports'),
-            ('sample_rates', 'RSP-DX-R2 Sample Rates'),
-            ('adc_14bit', 'RSP-DX-R2 ADC Validation'),
-            ('frequency_coverage', 'Frequency Coverage Validation')
+            ("api_version", "API Version Validation"),
+            ("iq_capture", "Direct IQ Capture"),
+            ("antenna_ports", "RSP-DX-R2 Antenna Ports"),
+            ("sample_rates", "RSP-DX-R2 Sample Rates"),
+            ("adc_14bit", "RSP-DX-R2 ADC Validation"),
+            ("frequency_coverage", "Frequency Coverage Validation"),
         ]:
-            results['tests'][test_key] = {
-                'name': test_name,
-                'status': 'SKIP',
-                'description': f'{test_name} skipped due to connection failure'
+            results["tests"][test_key] = {
+                "name": test_name,
+                "status": "SKIP",
+                "description": f"{test_name} skipped due to connection failure",
             }
-            results['test_summary']['total_tests'] += 1
+            results["test_summary"]["total_tests"] += 1
 
     # Test 8: RTL-SDR Compatibility (Optional)
     print("\n📻 Test 8: RTL-SDR Compatibility (Optional)")
     print("-" * 40)
     rtl_ok = test_rtlsdr()
-    results['tests']['rtl_compatibility'] = {
-        'name': 'RTL-SDR Compatibility',
-        'status': 'PASS' if rtl_ok else 'FAIL',
-        'description': 'Optional RTL-SDR compatibility mode test'
+    results["tests"]["rtl_compatibility"] = {
+        "name": "RTL-SDR Compatibility",
+        "status": "PASS" if rtl_ok else "FAIL",
+        "description": "Optional RTL-SDR compatibility mode test",
     }
-    results['test_summary']['total_tests'] += 1
+    results["test_summary"]["total_tests"] += 1
     if rtl_ok:
-        results['test_summary']['passed_tests'] += 1
+        results["test_summary"]["passed_tests"] += 1
     else:
-        results['test_summary']['failed_tests'] += 1
+        results["test_summary"]["failed_tests"] += 1
 
     # Calculate overall status - RSP-DX-R2 specific requirements
-    core_tests_passed = (soapy_ok and capture_ok and antenna_ok and
-                        rate_ok and adc_ok and freq_ok and api_ok)
+    core_tests_passed = (
+        soapy_ok
+        and capture_ok
+        and antenna_ok
+        and rate_ok
+        and adc_ok
+        and freq_ok
+        and api_ok
+    )
 
     if core_tests_passed:
-        results['test_summary']['overall_status'] = 'PASS'
+        results["test_summary"]["overall_status"] = "PASS"
     else:
-        results['test_summary']['overall_status'] = 'FAIL'
+        results["test_summary"]["overall_status"] = "FAIL"
 
     # Add RSP-DX-R2 specific summary
-    results['rspdx_r2_specific'] = {
-        'antenna_ports_functional': antenna_ok,
-        'optimal_sample_rates_validated': rate_ok,
-        'api_version_compatible': api_ok,
-        'malta_maritime_ready': core_tests_passed
+    results["rspdx_r2_specific"] = {
+        "antenna_ports_functional": antenna_ok,
+        "optimal_sample_rates_validated": rate_ok,
+        "api_version_compatible": api_ok,
+        "malta_maritime_ready": core_tests_passed,
     }
 
     # Print comprehensive summary
@@ -1045,33 +1150,53 @@ def main():
     print("🎯 RSP-DX-R2 COMPREHENSIVE VALIDATION RESULTS")
     print("=" * 60)
 
-    print(f"\n📊 Test Summary:")
+    print("\n📊 Test Summary:")
     print(f"  Total Tests: {results['test_summary']['total_tests']}")
     print(f"  Passed:      {results['test_summary']['passed_tests']}")
     print(f"  Failed:      {results['test_summary']['failed_tests']}")
-    success_rate = (results['test_summary']['passed_tests']/results['test_summary']['total_tests']*100) if results['test_summary']['total_tests'] > 0 else 0
+    success_rate = (
+        (
+            results["test_summary"]["passed_tests"]
+            / results["test_summary"]["total_tests"]
+            * 100
+        )
+        if results["test_summary"]["total_tests"] > 0
+        else 0
+    )
     print(f"  Success Rate: {success_rate:.1f}%")
 
-    print(f"\n📋 Individual Test Results:")
-    for test_id, test_data in results['tests'].items():
-        status_icon = "✅" if test_data['status'] == 'PASS' else "❌" if test_data['status'] == 'FAIL' else "⏭️"
+    print("\n📋 Individual Test Results:")
+    for test_id, test_data in results["tests"].items():
+        status_icon = (
+            "✅"
+            if test_data["status"] == "PASS"
+            else "❌" if test_data["status"] == "FAIL" else "⏭️"
+        )
         print(f"  {status_icon} {test_data['name']}: {test_data['status']}")
 
     # RSP-DX-R2 Specific Summary
-    print(f"\n🔧 RSP-DX-R2 Specific Validation:")
-    rspdx_summary = results['rspdx_r2_specific']
-    antenna_icon = "✅" if rspdx_summary['antenna_ports_functional'] else "❌"
-    rate_icon = "✅" if rspdx_summary['optimal_sample_rates_validated'] else "❌"
-    api_icon = "✅" if rspdx_summary['api_version_compatible'] else "❌"
-    malta_icon = "✅" if rspdx_summary['malta_maritime_ready'] else "❌"
+    print("\n🔧 RSP-DX-R2 Specific Validation:")
+    rspdx_summary = results["rspdx_r2_specific"]
+    antenna_icon = "✅" if rspdx_summary["antenna_ports_functional"] else "❌"
+    rate_icon = "✅" if rspdx_summary["optimal_sample_rates_validated"] else "❌"
+    api_icon = "✅" if rspdx_summary["api_version_compatible"] else "❌"
+    malta_icon = "✅" if rspdx_summary["malta_maritime_ready"] else "❌"
 
-    print(f"  {antenna_icon} Antenna Ports (A/B/C): {'FUNCTIONAL' if rspdx_summary['antenna_ports_functional'] else 'ISSUES DETECTED'}")
-    print(f"  {rate_icon} Sample Rates (2-6 MSPS): {'VALIDATED' if rspdx_summary['optimal_sample_rates_validated'] else 'ISSUES DETECTED'}")
-    print(f"  {api_icon} API Version (v3.15+): {'COMPATIBLE' if rspdx_summary['api_version_compatible'] else 'NEEDS UPDATE'}")
-    print(f"  {malta_icon} Malta Maritime Ready: {'YES' if rspdx_summary['malta_maritime_ready'] else 'NO - ISSUES PRESENT'}")
+    print(
+        f"  {antenna_icon} Antenna Ports (A/B/C): {'FUNCTIONAL' if rspdx_summary['antenna_ports_functional'] else 'ISSUES DETECTED'}"
+    )
+    print(
+        f"  {rate_icon} Sample Rates (2-6 MSPS): {'VALIDATED' if rspdx_summary['optimal_sample_rates_validated'] else 'ISSUES DETECTED'}"
+    )
+    print(
+        f"  {api_icon} API Version (v3.15+): {'COMPATIBLE' if rspdx_summary['api_version_compatible'] else 'NEEDS UPDATE'}"
+    )
+    print(
+        f"  {malta_icon} Malta Maritime Ready: {'YES' if rspdx_summary['malta_maritime_ready'] else 'NO - ISSUES PRESENT'}"
+    )
 
-    print(f"\n🏁 Overall Status: ", end="")
-    if results['test_summary']['overall_status'] == 'PASS':
+    print("\n🏁 Overall Status: ", end="")
+    if results["test_summary"]["overall_status"] == "PASS":
         print("✅ PASS - SDRPlay RSP-DX-R2 is fully operational!")
         print("\n🚀 Ready for Malta Maritime Operations:")
         print("  • All 3 antenna ports functional (A/B: SMA, C: BNC)")
@@ -1140,7 +1265,7 @@ def main():
     # Save JSON report if requested
     if args.json_report:
         try:
-            with open(args.json_report, 'w') as f:
+            with open(args.json_report, "w") as f:
                 json.dump(results, f, indent=2)
             print(f"\n📄 Detailed JSON report saved to: {args.json_report}")
         except Exception as e:

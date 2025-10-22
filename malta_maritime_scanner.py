@@ -6,19 +6,20 @@ Using RSP-DX-R2 with official sdrplay_api 3.15+
 """
 
 import ctypes
-import numpy as np
+import sys
 import time
 from datetime import datetime
-import sys
-import os
+
+import numpy as np
 
 # Load the official SDRplay API library
 try:
-    sdrplay = ctypes.cdll.LoadLibrary('/usr/local/lib/libsdrplay_api.dylib')
+    sdrplay = ctypes.cdll.LoadLibrary("/usr/local/lib/libsdrplay_api.dylib")
 except OSError as e:
     print(f"❌ Failed to load SDRplay API: {e}")
     print("💡 Install SDRplay API v3.15+ from https://www.sdrplay.com/downloads/")
     sys.exit(1)
+
 
 class MaltaMaritimeScanner:
     """Malta-specific Maritime VHF Scanner using official SDRplay API"""
@@ -27,32 +28,27 @@ class MaltaMaritimeScanner:
         # Malta Maritime Frequencies (MHz)
         self.malta_maritime_frequencies = {
             # Emergency & Distress
-            '156.800': 'Channel 16 - International Emergency/Distress (MOST ACTIVE)',
-            '156.525': 'Channel 70 - Digital Selective Calling (DSC)',
-
+            "156.800": "Channel 16 - International Emergency/Distress (MOST ACTIVE)",
+            "156.525": "Channel 70 - Digital Selective Calling (DSC)",
             # Malta Coast Guard & Rescue
-            '157.100': 'Channel 22A - Malta Coast Guard Working Channel',
-            '157.175': 'Channel 23 - Malta Rescue Coordination Centre',
-            '156.850': 'Channel 17 - Malta Port Control',
-
+            "157.100": "Channel 22A - Malta Coast Guard Working Channel",
+            "157.175": "Channel 23 - Malta Rescue Coordination Centre",
+            "156.850": "Channel 17 - Malta Port Control",
             # Ship-to-Ship Navigation
-            '156.650': 'Channel 13 - Bridge-to-Bridge Navigation',
-            '156.300': 'Channel 6 - Ship Safety Communications',
-            '156.450': 'Channel 9 - Commercial Calling',
-
+            "156.650": "Channel 13 - Bridge-to-Bridge Navigation",
+            "156.300": "Channel 6 - Ship Safety Communications",
+            "156.450": "Channel 9 - Commercial Calling",
             # Malta Port Operations
-            '156.400': 'Channel 8 - Malta Grand Harbour/Marsamxett',
-            '156.500': 'Channel 10 - Malta Commercial Ports',
-            '157.050': 'Channel 21 - Malta Port Operations',
-
+            "156.400": "Channel 8 - Malta Grand Harbour/Marsamxett",
+            "156.500": "Channel 10 - Malta Commercial Ports",
+            "157.050": "Channel 21 - Malta Port Operations",
             # Mediterranean Regional
-            '156.200': 'Channel 4 - Mediterranean Coast Stations',
-            '156.750': 'Channel 15 - Ship Operations/Port Control',
-            '157.000': 'Channel 20 - Port Operations Mediterranean',
-
+            "156.200": "Channel 4 - Mediterranean Coast Stations",
+            "156.750": "Channel 15 - Ship Operations/Port Control",
+            "157.000": "Channel 20 - Port Operations Mediterranean",
             # Weather & Navtex
-            '161.975': 'Mediterranean Weather Broadcasts',
-            '518.000': 'NAVTEX Maritime Safety Info (AM mode) - kHz',
+            "161.975": "Mediterranean Weather Broadcasts",
+            "518.000": "NAVTEX Maritime Safety Info (AM mode) - kHz",
         }
 
         self.sample_rate = 2000000  # 2 MHz sample rate for RSP-DX-R2
@@ -65,7 +61,11 @@ class MaltaMaritimeScanner:
         # Define API function prototypes
         sdrplay.sdrplay_api_Open.restype = ctypes.c_int
         sdrplay.sdrplay_api_ApiVersion.restype = ctypes.c_float
-        sdrplay.sdrplay_api_GetDevices.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint), ctypes.c_uint]
+        sdrplay.sdrplay_api_GetDevices.argtypes = [
+            ctypes.c_void_p,
+            ctypes.POINTER(ctypes.c_uint),
+            ctypes.c_uint,
+        ]
         sdrplay.sdrplay_api_GetDevices.restype = ctypes.c_int
 
         # Open API
@@ -92,10 +92,12 @@ class MaltaMaritimeScanner:
         # This would use the proper API calls to enumerate devices
         # For now, we'll use SoapySDR detection as a fallback
         import subprocess
+
         try:
-            result = subprocess.run(['SoapySDRUtil', '--find'],
-                                  capture_output=True, text=True, timeout=10)
-            if 'RSPdx-R2' in result.stdout:
+            result = subprocess.run(
+                ["SoapySDRUtil", "--find"], capture_output=True, text=True, timeout=10
+            )
+            if "RSPdx-R2" in result.stdout:
                 print("✅ RSP-DX-R2 detected via SoapySDR")
                 print("📡 Serial number found in device list")
                 return True
@@ -124,7 +126,7 @@ class MaltaMaritimeScanner:
 
         # For now, simulate scanning
         for i in range(duration):
-            print(f"⚡ Scanning... {i+1}/{duration}s", end='\r')
+            print(f"⚡ Scanning... {i+1}/{duration}s", end="\r")
             time.sleep(1)
 
         # Placeholder signal strength (would come from actual API)
@@ -151,14 +153,16 @@ class MaltaMaritimeScanner:
         results = {}
         active_frequencies = []
 
-        print(f"\n🔍 Scanning {len(self.malta_maritime_frequencies)} maritime frequencies...")
+        print(
+            f"\n🔍 Scanning {len(self.malta_maritime_frequencies)} maritime frequencies..."
+        )
 
         for freq, description in self.malta_maritime_frequencies.items():
             signal_strength, activity = self.scan_frequency(freq, description)
             results[freq] = {
-                'description': description,
-                'signal_strength': signal_strength,
-                'activity': activity
+                "description": description,
+                "signal_strength": signal_strength,
+                "activity": activity,
             }
 
             if activity == "ACTIVE":
@@ -171,19 +175,20 @@ class MaltaMaritimeScanner:
 
         print(f"\n🎯 ACTIVE FREQUENCIES ({len(active_frequencies)} found):")
         for freq, desc in active_frequencies:
-            signal = results[freq]['signal_strength']
+            signal = results[freq]["signal_strength"]
             print(f"  📡 {freq} MHz - {desc} ({signal} dBm)")
 
-        print(f"\n📊 PRIORITY MONITORING RECOMMENDATIONS:")
-        print(f"  🚨 156.800 MHz - Channel 16 Emergency (ALWAYS MONITOR)")
-        print(f"  🚢 157.100 MHz - Malta Coast Guard Working")
-        print(f"  ⚓ 156.850 MHz - Malta Port Control")
+        print("\n📊 PRIORITY MONITORING RECOMMENDATIONS:")
+        print("  🚨 156.800 MHz - Channel 16 Emergency (ALWAYS MONITOR)")
+        print("  🚢 157.100 MHz - Malta Coast Guard Working")
+        print("  ⚓ 156.850 MHz - Malta Port Control")
 
-        print(f"\n💡 NEXT STEPS:")
-        print(f"  1. Tune SDRconnect to active frequencies above")
-        print(f"  2. Use NFM (Narrow FM) mode with 12.5 kHz bandwidth")
-        print(f"  3. Monitor Channel 16 continuously for emergencies")
-        print(f"  4. Record audio for Kenneth voice analysis")
+        print("\n💡 NEXT STEPS:")
+        print("  1. Tune SDRconnect to active frequencies above")
+        print("  2. Use NFM (Narrow FM) mode with 12.5 kHz bandwidth")
+        print("  3. Monitor Channel 16 continuously for emergencies")
+        print("  4. Record audio for Kenneth voice analysis")
+
 
 if __name__ == "__main__":
     scanner = MaltaMaritimeScanner()
