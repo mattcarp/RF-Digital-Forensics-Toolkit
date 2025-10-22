@@ -1,12 +1,13 @@
 """
-RF Digital Forensics Toolkit - tinySA Interface  
+RF Digital Forensics Toolkit - tinySA Interface
 Hardware abstraction layer for tinySA Ultra+ operations
 """
 
-import serial
 import time
-import numpy as np
 from typing import List, Tuple
+
+import numpy as np
+import serial
 
 
 class TinySAInterface:

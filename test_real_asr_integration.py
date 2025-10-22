@@ -4,34 +4,36 @@ Test Qwen3-ASR with REAL RF Audio
 Test speech recognition on our real FM radio capture (has music/vocals)
 """
 
-import soundfile as sf
-import numpy as np
 from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
 
 def analyze_real_rf_for_asr():
     print("🎯 REAL RF → Qwen3-ASR Integration Test")
     print("=" * 50)
-    
+
     # Our confirmed real RF capture with music/vocals
     real_audio_file = "REAL_RTL_CAPTURE_FM_Radio_Test_88.5MHz_20250912_194650.wav"
-    
+
     if not Path(real_audio_file).exists():
         print(f"❌ Real audio file not found: {real_audio_file}")
         return
-    
+
     # Load and analyze the real audio
     data, sr = sf.read(real_audio_file)
-    
+
     print(f"📡 Analyzing: {real_audio_file}")
     print(f"   Duration: {len(data)/sr:.1f} seconds")
     print(f"   Sample rate: {sr} Hz")
     print(f"   Audio level: {np.sqrt(np.mean(data**2)):.3f}")
     print(f"   Peak amplitude: {np.max(np.abs(data)):.3f}")
-    
+
     # Since this has music/vocals, it's perfect for testing Qwen3-ASR
-    print(f"\n🎵 This capture contains REAL audio (music + vocals)")
-    print(f"   Perfect for testing speech recognition!")
-    
+    print("\n🎵 This capture contains REAL audio (music + vocals)")
+    print("   Perfect for testing speech recognition!")
+
     # Prepare for Qwen3-ASR API test
     asr_test_context = """
     FM Radio Audio Context:
@@ -52,13 +54,13 @@ def analyze_real_rf_for_asr():
     - Some background noise (normal for RTL-SDR)
     - Mixed music and speech content
     """
-    
-    print(f"\n📋 Qwen3-ASR Integration Ready:")
+
+    print("\n📋 Qwen3-ASR Integration Ready:")
     print(f"   ✅ Real audio file: {real_audio_file}")
-    print(f"   ✅ Context prepared: FM radio content")
-    print(f"   ✅ Expected content: Music + vocals + announcements")
-    print(f"   ✅ No synthetic audio: 100% genuine RF capture")
-    
+    print("   ✅ Context prepared: FM radio content")
+    print("   ✅ Expected content: Music + vocals + announcements")
+    print("   ✅ No synthetic audio: 100% genuine RF capture")
+
     # Simulate API payload (for when we get credentials)
     api_payload = {
         "model": "qwen3-asr-flash",
@@ -66,20 +68,21 @@ def analyze_real_rf_for_asr():
         "context": asr_test_context,
         "language": "auto",  # Auto-detect
         "enable_itn": True,
-        "enable_punctuation": True
+        "enable_punctuation": True,
     }
-    
-    print(f"\n🚀 Ready for live Qwen3-ASR test!")
-    print(f"   API payload prepared")
-    print(f"   Real audio confirmed")
-    print(f"   Next: Get Qwen3-ASR API credentials")
-    
+
+    print("\n🚀 Ready for live Qwen3-ASR test!")
+    print("   API payload prepared")
+    print("   Real audio confirmed")
+    print("   Next: Get Qwen3-ASR API credentials")
+
     return real_audio_file
+
 
 def create_kenneth_real_rf_summary():
     """Create summary of our real RF breakthrough"""
-    
-    summary = f"""
+
+    summary = """
 # KENNETH RF PROJECT - REAL BREAKTHROUGH! 
 
 ## ✅ **MAJOR SUCCESS: Real RF Capture Working**
@@ -131,16 +134,17 @@ def create_kenneth_real_rf_summary():
 ---
 *"We can hear the music in the static - Kenneth is listening to the real world."*
 """
-    
+
     with open("KENNETH_REAL_RF_BREAKTHROUGH.md", "w") as f:
         f.write(summary)
-    
+
     print("📋 Created: KENNETH_REAL_RF_BREAKTHROUGH.md")
+
 
 if __name__ == "__main__":
     real_file = analyze_real_rf_for_asr()
     create_kenneth_real_rf_summary()
-    
-    print(f"\n🎉 KENNETH RF PROJECT: REAL BREAKTHROUGH ACHIEVED!")
-    print(f"   From fake synthetic audio → Real RF capture")
-    print(f"   Ready for genuine maritime threat detection!")
+
+    print("\n🎉 KENNETH RF PROJECT: REAL BREAKTHROUGH ACHIEVED!")
+    print("   From fake synthetic audio → Real RF capture")
+    print("   Ready for genuine maritime threat detection!")

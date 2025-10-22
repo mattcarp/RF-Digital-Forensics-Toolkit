@@ -5,14 +5,14 @@ Real-time data streaming for live dashboard
 """
 
 import asyncio
-import json
 import random
 from datetime import datetime
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse
-from fastapi.middleware.cors import CORSMiddleware
-import uvicorn
 from typing import List
+
+import uvicorn
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 app = FastAPI(title="Kenneth RF WebSocket Server")
 
@@ -24,6 +24,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 class ConnectionManager:
     def __init__(self):
@@ -43,19 +44,21 @@ class ConnectionManager:
             except:
                 pass
 
+
 manager = ConnectionManager()
+
 
 async def generate_rf_spectrum_data():
     """Generate simulated FFT spectrum data without numpy"""
     while True:
         # Create frequency points from 88 MHz to 108 MHz
-        frequencies = [88e6 + i * (20e6/1024) for i in range(1024)]
-        
+        frequencies = [88e6 + i * (20e6 / 1024) for i in range(1024)]
+
         # Generate random spectrum data
         spectrum = []
         for i in range(1024):
             # Base noise floor at -80dBm
-            val = -80 + random.gauss(0, 10)            
+            val = -80 + random.gauss(0, 10)
             # Add signals at Malta FM frequencies
             freq = frequencies[i]
             if abs(freq - 89.7e6) < 50000:  # 89.7 MHz
@@ -66,19 +69,20 @@ async def generate_rf_spectrum_data():
                 val = -20 + random.gauss(0, 2)
             elif abs(freq - 100.2e6) < 50000:  # 100.2 MHz
                 val = -20 + random.gauss(0, 2)
-                
+
             spectrum.append(val)
-        
+
         data = {
             "type": "spectrum",
             "timestamp": datetime.now().isoformat(),
             "frequencies": frequencies,
             "power": spectrum,
             "center_freq": 98e6,
-            "sample_rate": 20e6
+            "sample_rate": 20e6,
         }
         await manager.broadcast_json(data)
         await asyncio.sleep(0.1)  # 10 Hz update rate
+
 
 async def generate_audio_data():
     """Generate simulated audio and transcription data"""
@@ -88,8 +92,8 @@ async def generate_audio_data():
         "Valletta Port Control, ferry approaching from Sicily",
         "Position report: 35.9 North, 14.5 East",
         "Request pilot assistance for harbor entry",
-        "Weather conditions moderate, visibility good"
-    ]    
+        "Weather conditions moderate, visibility good",
+    ]
     while True:
         data = {
             "type": "audio",
@@ -97,10 +101,11 @@ async def generate_audio_data():
             "level": random.uniform(-40, 0),
             "transcription": random.choice(transcripts),
             "threat_level": random.uniform(0, 5),
-            "keywords_detected": random.sample(keywords, k=random.randint(0, 2))
+            "keywords_detected": random.sample(keywords, k=random.randint(0, 2)),
         }
         await manager.broadcast_json(data)
         await asyncio.sleep(2)
+
 
 async def generate_vessel_data():
     """Generate simulated AIS vessel data"""
@@ -109,32 +114,34 @@ async def generate_vessel_data():
         {"mmsi": "215789000", "name": "MEDITERRANEO", "lat": 35.85, "lon": 14.4},
         {"mmsi": "249047000", "name": "PHOENIX", "lat": 35.95, "lon": 14.45},
     ]
-    
+
     while True:
         for vessel in vessels:
             # Simulate movement
             vessel["lat"] += random.uniform(-0.001, 0.001)
             vessel["lon"] += random.uniform(-0.001, 0.001)
-            
+
         data = {
             "type": "vessels",
             "timestamp": datetime.now().isoformat(),
-            "vessels": vessels
+            "vessels": vessels,
         }
         await manager.broadcast_json(data)
         await asyncio.sleep(5)
 
+
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)
-    print(f"✅ Client connected")
+    print("✅ Client connected")
     try:
         while True:
             # Keep connection alive
             await websocket.receive_text()
     except WebSocketDisconnect:
         manager.disconnect(websocket)
-        print(f"❌ Client disconnected")
+        print("❌ Client disconnected")
+
 
 @app.get("/")
 async def get():
@@ -164,19 +171,21 @@ async def get():
     """
     return HTMLResponse(html)
 
+
 @app.on_event("startup")
 async def startup_event():
     # Start background tasks
     asyncio.create_task(generate_rf_spectrum_data())
     asyncio.create_task(generate_audio_data())
     asyncio.create_task(generate_vessel_data())
-    print("\n" + "="*60)
+    print("\n" + "=" * 60)
     print("🚀 KENNETH RF WEBSOCKET SERVER STARTED")
-    print("="*60)
+    print("=" * 60)
     print("📡 Streaming RF data on ws://localhost:8000/ws")
     print("🎯 Open http://localhost:8000 in browser for status")
     print("🎨 Dashboard: kenneth_live_dashboard.html")
-    print("="*60 + "\n")
+    print("=" * 60 + "\n")
+
 
 if __name__ == "__main__":
     print("Starting Kenneth WebSocket Server...")

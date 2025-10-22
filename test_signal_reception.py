@@ -4,14 +4,14 @@ Signal Reception Test Suite
 Tests real signal reception capabilities and demonstrates hardware integration
 """
 
+import subprocess
 import sys
+import tempfile
 import time
+from pathlib import Path
+
 import numpy as np
 import soundfile as sf
-from pathlib import Path
-from datetime import datetime
-import subprocess
-import tempfile
 
 from autonomous_voice_hunter import AutonomousVoiceHunter
 from maritime_aviation_capture import SDRPlayCapture
@@ -24,15 +24,16 @@ def test_hardware_detection():
 
     # Test SoapySDR installation
     try:
-        result = subprocess.run(['SoapySDRUtil', '--info'],
-                               capture_output=True, text=True, timeout=10)
+        result = subprocess.run(
+            ["SoapySDRUtil", "--info"], capture_output=True, text=True, timeout=10
+        )
         if result.returncode == 0:
             print("✅ SoapySDR installed and working")
 
             # Look for available modules
-            if 'sdrplay' in result.stdout:
+            if "sdrplay" in result.stdout:
                 print("✅ SDRplay module available")
-            if 'hackrf' in result.stdout:
+            if "hackrf" in result.stdout:
                 print("✅ HackRF module available")
 
         else:
@@ -47,10 +48,11 @@ def test_hardware_detection():
 
     # Test device detection
     try:
-        result = subprocess.run(['SoapySDRUtil', '--find'],
-                               capture_output=True, text=True, timeout=10)
+        result = subprocess.run(
+            ["SoapySDRUtil", "--find"], capture_output=True, text=True, timeout=10
+        )
         if result.returncode == 0:
-            if 'Found device' in result.stdout:
+            if "Found device" in result.stdout:
                 print("✅ SDR device(s) detected:")
                 print(result.stdout)
                 return True
@@ -82,7 +84,9 @@ def test_sdr_interface():
 
         # Test basic SoapySDR detection
         detected = sdr.test_soapy_sdrplay()
-        print(f"SoapySDR detection: {'✅' if detected else '⚠️'} {'Detected' if detected else 'Not detected'}")
+        print(
+            f"SoapySDR detection: {'✅' if detected else '⚠️'} {'Detected' if detected else 'Not detected'}"
+        )
 
         return is_valid
 
@@ -109,9 +113,9 @@ def test_signal_capture_attempt():
 
     # Test frequencies to try (common active frequencies)
     test_frequencies = [
-        ('FM Broadcast', 101.1e6, 5),    # Local FM radio
-        ('Maritime CH16', 156.800e6, 10), # Emergency maritime
-        ('Aviation Emergency', 121.500e6, 10), # Aviation emergency
+        ("FM Broadcast", 101.1e6, 5),  # Local FM radio
+        ("Maritime CH16", 156.800e6, 10),  # Emergency maritime
+        ("Aviation Emergency", 121.500e6, 10),  # Aviation emergency
     ]
 
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -126,7 +130,7 @@ def test_signal_capture_attempt():
                     duration_s=duration,
                     gain=40,
                     output_dir=temp_dir,
-                    file_prefix="test_capture"
+                    file_prefix="test_capture",
                 )
 
                 elapsed = time.time() - start_time
@@ -141,20 +145,22 @@ def test_signal_capture_attempt():
                     peak = np.max(np.abs(audio_data))
                     duration_actual = len(audio_data) / sample_rate
 
-                    print(f"   ✅ Capture successful!")
-                    print(f"   📁 File: {Path(capture_file).name} ({file_size_mb:.1f} MB)")
+                    print("   ✅ Capture successful!")
+                    print(
+                        f"   📁 File: {Path(capture_file).name} ({file_size_mb:.1f} MB)"
+                    )
                     print(f"   📊 Duration: {duration_actual:.1f}s @ {sample_rate}Hz")
                     print(f"   📈 Signal level: RMS={rms:.4f}, Peak={peak:.4f}")
                     print(f"   ⏱️  Capture time: {elapsed:.1f}s")
 
                     # Simple signal presence check
                     if rms > 0.001:
-                        print(f"   🎯 Signal detected! (RMS above noise floor)")
+                        print("   🎯 Signal detected! (RMS above noise floor)")
                     else:
-                        print(f"   📊 No strong signal detected (may be quiet channel)")
+                        print("   📊 No strong signal detected (may be quiet channel)")
 
                 else:
-                    print(f"   ❌ Capture failed - no file produced")
+                    print("   ❌ Capture failed - no file produced")
 
             except Exception as e:
                 print(f"   ❌ Capture error: {e}")
@@ -177,14 +183,16 @@ def test_autonomous_hunter_real_mode():
         print(f"\n📡 Testing frequency scan: CH16 ({test_freq/1e6:.3f} MHz)")
 
         try:
-            capture_file, duration = hunter.scan_frequency('CH16', test_freq)
+            capture_file, duration = hunter.scan_frequency("CH16", test_freq)
 
             if capture_file:
-                print(f"   ✅ Frequency scan successful!")
+                print("   ✅ Frequency scan successful!")
                 print(f"   📁 File: {capture_file}")
                 print(f"   ⏱️  Duration: {duration}s")
             else:
-                print(f"   📊 Scan completed, no voice detected (duration: {duration}s)")
+                print(
+                    f"   📊 Scan completed, no voice detected (duration: {duration}s)"
+                )
 
         except Exception as e:
             if "Could not receive audio signal" in str(e):
@@ -210,10 +218,10 @@ def test_simulation_mode():
         print("✅ Autonomous Hunter initialized in simulation mode")
 
         # Test frequency scan in simulation
-        capture_file, duration = hunter.scan_frequency('CH16', 156.800e6)
+        capture_file, duration = hunter.scan_frequency("CH16", 156.800e6)
 
         if capture_file:
-            print(f"   ✅ Simulation successful!")
+            print("   ✅ Simulation successful!")
             print(f"   📁 File: {capture_file}")
             print(f"   ⏱️  Duration: {duration}s")
 
@@ -222,7 +230,7 @@ def test_simulation_mode():
             has_voice, score = hunter.detect_voice_activity(audio_data, sr)
             print(f"   🎙️  VAD result: voice={has_voice}, score={score:.3f}")
         else:
-            print(f"   📊 No voice detected in simulation")
+            print("   📊 No voice detected in simulation")
 
     except Exception as e:
         print(f"❌ Simulation test failed: {e}")
@@ -240,9 +248,9 @@ def test_batch_capture():
 
     # Define test batch
     frequency_batch = [
-        {'name': 'CH16_Emergency', 'frequency': 156.800e6},
-        {'name': 'CH09_Calling', 'frequency': 156.450e6},
-        {'name': 'Aviation_Emergency', 'frequency': 121.500e6}
+        {"name": "CH16_Emergency", "frequency": 156.800e6},
+        {"name": "CH09_Calling", "frequency": 156.450e6},
+        {"name": "Aviation_Emergency", "frequency": 121.500e6},
     ]
 
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -254,16 +262,18 @@ def test_batch_capture():
                 duration_s=3,  # Short duration for testing
                 gain=40,
                 output_dir=temp_dir,
-                file_prefix="batch_test"
+                file_prefix="batch_test",
             )
 
-            print(f"📊 Batch Results:")
+            print("📊 Batch Results:")
             for result in results:
-                status = "✅" if result['success'] else "❌"
-                error_msg = f" ({result['error']})" if result.get('error') else ""
-                print(f"   {status} {result['name']}: {result['frequency']/1e6:.3f} MHz{error_msg}")
+                status = "✅" if result["success"] else "❌"
+                error_msg = f" ({result['error']})" if result.get("error") else ""
+                print(
+                    f"   {status} {result['name']}: {result['frequency']/1e6:.3f} MHz{error_msg}"
+                )
 
-            success_count = sum(1 for r in results if r['success'])
+            success_count = sum(1 for r in results if r["success"])
             print(f"\n📈 Summary: {success_count}/{len(results)} captures successful")
 
         except Exception as e:
@@ -312,7 +322,9 @@ def main():
     test_results.append(("Hardware Detection", test_hardware_detection()))
     test_results.append(("SDR Interface", test_sdr_interface()))
     test_results.append(("Signal Capture Attempt", test_signal_capture_attempt()))
-    test_results.append(("Autonomous Hunter Real RF", test_autonomous_hunter_real_mode()))
+    test_results.append(
+        ("Autonomous Hunter Real RF", test_autonomous_hunter_real_mode())
+    )
     test_results.append(("Simulation Mode", test_simulation_mode()))
     test_results.append(("Batch Capture", test_batch_capture()))
 
@@ -342,7 +354,7 @@ def main():
         print("⚠️  Some critical issues detected")
         print("   Check system configuration and dependencies")
 
-    print(f"\n💡 Next Steps:")
+    print("\n💡 Next Steps:")
     if not test_results[0][1]:  # Hardware detection failed
         print("   1. Connect SDRplay device via USB")
         print("   2. Install SDRplay API from https://www.sdrplay.com/downloads/")

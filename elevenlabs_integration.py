@@ -5,20 +5,21 @@ Extreme noise suppression for RF-captured audio signals
 Location: Malta - Mediterranean SIGINT Operations
 """
 
-import os
-import requests
-import numpy as np
-import wave
-import tempfile
-from pathlib import Path
-from typing import Optional, Union, Tuple
-from dataclasses import dataclass
-from enum import Enum
 import hashlib
 import json
-import time
-from concurrent.futures import ThreadPoolExecutor
 import logging
+import os
+import tempfile
+import time
+import wave
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from enum import Enum
+from pathlib import Path
+from typing import Optional, Tuple, Union
+
+import numpy as np
+import requests
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -198,7 +199,7 @@ class ElevenLabsNoiseProcessor:
         """Apply RF-specific preprocessing before noise suppression"""
         # Import signal processing libs
         from scipy import signal
-        
+
         # AM demodulation for aviation
         if signal_type == "aviation":
             audio = np.abs(iq_data)  # Simple AM demod
@@ -324,9 +325,9 @@ class ElevenLabsNoiseProcessor:
         
         # Import local processing libs
         try:
-            import noisereduce as nr
             import librosa
-            
+            import noisereduce as nr
+
             # Load audio
             audio, sr = librosa.load(audio_path, sr=None)
             

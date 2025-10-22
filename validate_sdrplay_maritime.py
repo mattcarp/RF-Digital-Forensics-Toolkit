@@ -3,19 +3,20 @@
 Stage 1: SDRplay Maritime Validation Script
 SoapySDR find/probe + quick 5s capture on 156.800 MHz
 """
-import sys
-import subprocess
 import logging
-import time
+import subprocess
+import sys
+
 import numpy as np
-import SoapySDR
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+)
 logger = logging.getLogger(__name__)
 
 # Add src to path for imports
-sys.path.insert(0, 'src')
+sys.path.insert(0, "src")
 
 try:
     from sdrplay_interface import SDRPlayInterface
@@ -29,15 +30,16 @@ def run_soapysdr_find():
     """Run SoapySDRUtil --find and return True if SDRplay detected"""
     try:
         logger.info("Running SoapySDRUtil --find...")
-        result = subprocess.run(['SoapySDRUtil', '--find'],
-                              capture_output=True, text=True, timeout=10)
+        result = subprocess.run(
+            ["SoapySDRUtil", "--find"], capture_output=True, text=True, timeout=10
+        )
 
         logger.info(f"SoapySDRUtil --find output:\n{result.stdout}")
         if result.stderr:
             logger.warning(f"SoapySDRUtil --find stderr:\n{result.stderr}")
 
         # Check if SDRplay is detected
-        if 'sdrplay' in result.stdout.lower():
+        if "sdrplay" in result.stdout.lower():
             logger.info("✓ SDRplay device detected")
             return True
         else:
@@ -54,19 +56,24 @@ def run_soapysdr_find():
         logger.error(f"✗ Error running SoapySDRUtil --find: {e}")
         return False
 
+
 def run_soapysdr_probe():
     """Run SoapySDRUtil --probe on SDRplay device"""
     try:
         logger.info("Running SoapySDRUtil --probe on SDRplay...")
-        result = subprocess.run(['SoapySDRUtil', '--probe="driver=sdrplay"'],
-                              capture_output=True, text=True, timeout=15)
+        result = subprocess.run(
+            ["SoapySDRUtil", '--probe="driver=sdrplay"'],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
 
         logger.info(f"SoapySDRUtil --probe output:\n{result.stdout}")
         if result.stderr:
             logger.warning(f"SoapySDRUtil --probe stderr:\n{result.stderr}")
 
         # Check for successful probe
-        if result.returncode == 0 and 'sdrplay' in result.stdout.lower():
+        if result.returncode == 0 and "sdrplay" in result.stdout.lower():
             logger.info("✓ SDRplay device probe successful")
             return True
         else:
@@ -80,6 +87,7 @@ def run_soapysdr_probe():
         logger.error(f"✗ Error running SoapySDRUtil --probe: {e}")
         return False
 
+
 def test_quick_capture():
     """Test 5 second capture on 156.800 MHz (Channel 16)"""
     try:
@@ -90,16 +98,16 @@ def test_quick_capture():
 
         # Configure for maritime Channel 16
         frequency = 156.800e6  # 156.800 MHz
-        sample_rate = 2.4e6    # 2.4 MHz
-        duration = 5.0         # 5 seconds
+        sample_rate = 2.4e6  # 2.4 MHz
+        duration = 5.0  # 5 seconds
 
-        logger.info(f"Capturing {duration}s at {frequency/1e6:.3f} MHz, {sample_rate/1e6:.1f} MSps")
+        logger.info(
+            f"Capturing {duration}s at {frequency/1e6:.3f} MHz, {sample_rate/1e6:.1f} MSps"
+        )
 
         # Perform capture
         iq_data = sdr_interface.capture(
-            frequency=frequency,
-            sample_rate=sample_rate,
-            duration=duration
+            frequency=frequency, sample_rate=sample_rate, duration=duration
         )
 
         # Basic validation of captured data
@@ -115,10 +123,12 @@ def test_quick_capture():
         logger.info(f"Actual samples: {samples_actual}")
 
         if samples_actual < samples_expected * 0.9:  # Allow 10% tolerance
-            logger.warning(f"⚠ Sample count lower than expected ({samples_actual} < {samples_expected * 0.9:.0f})")
+            logger.warning(
+                f"⚠ Sample count lower than expected ({samples_actual} < {samples_expected * 0.9:.0f})"
+            )
 
         # Check signal power
-        power_db = 10 * np.log10(np.mean(np.abs(iq_data)**2) + 1e-12)
+        power_db = 10 * np.log10(np.mean(np.abs(iq_data) ** 2) + 1e-12)
         logger.info(f"Average signal power: {power_db:.1f} dB")
 
         # Basic sanity checks
@@ -136,6 +146,7 @@ def test_quick_capture():
     except Exception as e:
         logger.error(f"✗ Error during quick capture: {e}")
         return False
+
 
 def main():
     """Main validation routine"""
@@ -166,6 +177,7 @@ def main():
     else:
         logger.error("✗ One or more tests failed - check hardware and configuration")
         return 1
+
 
 if __name__ == "__main__":
     sys.exit(main())

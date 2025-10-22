@@ -5,7 +5,7 @@ Test basic API functions without complex operations
 """
 
 import ctypes
-import sys
+
 
 def test_sdrplay_api():
     """Simple API test"""
@@ -13,7 +13,7 @@ def test_sdrplay_api():
 
     try:
         # Load library
-        sdrplay_lib = ctypes.cdll.LoadLibrary('/usr/local/lib/libsdrplay_api.dylib')
+        sdrplay_lib = ctypes.cdll.LoadLibrary("/usr/local/lib/libsdrplay_api.dylib")
         print("✅ Library loaded")
 
         # Test API version
@@ -41,6 +41,7 @@ def test_sdrplay_api():
     except Exception as e:
         print(f"❌ API test failed: {e}")
         return False
+
 
 if __name__ == "__main__":
     test_sdrplay_api()

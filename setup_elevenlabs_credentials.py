@@ -9,14 +9,13 @@ Author: RF Digital Forensics Toolkit
 License: MIT
 """
 
+import getpass
 import os
 import sys
-import json
-import getpass
-import requests
 from pathlib import Path
-from typing import Dict, Tuple, Optional
-import time
+from typing import Dict, Tuple
+
+import requests
 from dotenv import load_dotenv, set_key
 
 
@@ -32,9 +31,9 @@ class ElevenLabsCredentialManager:
 
     def display_welcome(self):
         """Display welcome message and setup overview."""
-        print("\n" + "="*70)
+        print("\n" + "=" * 70)
         print("  ElevenLabs API Credential Setup for RF Digital Forensics Toolkit")
-        print("="*70)
+        print("=" * 70)
         print("\nThis script will help you configure ElevenLabs API credentials for")
         print("maritime voice isolation and RF audio processing.")
         print("\nFeatures enabled by ElevenLabs integration:")
@@ -48,7 +47,7 @@ class ElevenLabsCredentialManager:
     def check_existing_credentials(self) -> bool:
         """Check if ElevenLabs API key already exists in environment."""
         load_dotenv(self.env_file)
-        existing_key = os.getenv('ELEVENLABS_API_KEY')
+        existing_key = os.getenv("ELEVENLABS_API_KEY")
 
         if existing_key and existing_key != "your_elevenlabs_api_key_here":
             print(f"\n✓ Found existing ElevenLabs API key in {self.env_file}")
@@ -58,9 +57,9 @@ class ElevenLabsCredentialManager:
 
     def prompt_for_api_key(self) -> str:
         """Prompt user for ElevenLabs API key with secure input."""
-        print("\n" + "-"*50)
+        print("\n" + "-" * 50)
         print("  ElevenLabs API Key Setup")
-        print("-"*50)
+        print("-" * 50)
         print("\nTo get your ElevenLabs API key:")
         print("1. Visit https://elevenlabs.io/")
         print("2. Sign up or log in to your account")
@@ -75,10 +74,10 @@ class ElevenLabsCredentialManager:
                 print("❌ API key cannot be empty. Please try again.")
                 continue
 
-            if not api_key.startswith('sk-'):
+            if not api_key.startswith("sk-"):
                 print("⚠️  Warning: ElevenLabs API keys typically start with 'sk-'")
                 confirm = input("Continue anyway? (y/N): ").strip().lower()
-                if confirm != 'y':
+                if confirm != "y":
                     continue
 
             return api_key
@@ -89,7 +88,7 @@ class ElevenLabsCredentialManager:
             print("❌ API key appears too short")
             return False
 
-        if not api_key.startswith('sk-'):
+        if not api_key.startswith("sk-"):
             print("⚠️  API key doesn't start with expected 'sk-' prefix")
 
         return True
@@ -98,17 +97,12 @@ class ElevenLabsCredentialManager:
         """Test API connectivity and authentication."""
         print("\n🔍 Testing API connectivity...")
 
-        headers = {
-            "Accept": "application/json",
-            "xi-api-key": api_key
-        }
+        headers = {"Accept": "application/json", "xi-api-key": api_key}
 
         try:
             # Test user info endpoint
             response = requests.get(
-                f"{self.base_url}/user",
-                headers=headers,
-                timeout=10
+                f"{self.base_url}/user", headers=headers, timeout=10
             )
 
             if response.status_code == 200:
@@ -130,16 +124,11 @@ class ElevenLabsCredentialManager:
         """Check account quota and usage limits."""
         print("\n📊 Checking account limits...")
 
-        headers = {
-            "Accept": "application/json",
-            "xi-api-key": api_key
-        }
+        headers = {"Accept": "application/json", "xi-api-key": api_key}
 
         try:
             response = requests.get(
-                f"{self.base_url}/user/subscription",
-                headers=headers,
-                timeout=10
+                f"{self.base_url}/user/subscription", headers=headers, timeout=10
             )
 
             if response.status_code == 200:
@@ -147,19 +136,21 @@ class ElevenLabsCredentialManager:
 
                 # Display quota information
                 print("✓ Account quota information:")
-                if 'character_limit' in subscription_data:
-                    char_limit = subscription_data['character_limit']
-                    char_count = subscription_data.get('character_count', 0)
+                if "character_limit" in subscription_data:
+                    char_limit = subscription_data["character_limit"]
+                    char_count = subscription_data.get("character_count", 0)
                     print(f"  Character limit: {char_limit:,}")
                     print(f"  Characters used: {char_count:,}")
                     print(f"  Characters remaining: {char_limit - char_count:,}")
 
-                if 'tier' in subscription_data:
+                if "tier" in subscription_data:
                     print(f"  Subscription tier: {subscription_data['tier']}")
 
                 return subscription_data
             else:
-                print(f"⚠️  Could not retrieve subscription info (status {response.status_code})")
+                print(
+                    f"⚠️  Could not retrieve subscription info (status {response.status_code})"
+                )
                 return {}
 
         except requests.RequestException as e:
@@ -170,18 +161,13 @@ class ElevenLabsCredentialManager:
         """Test voice isolation endpoint accessibility."""
         print("\n🎵 Testing voice isolation endpoint...")
 
-        headers = {
-            "Accept": "application/json",
-            "xi-api-key": api_key
-        }
+        headers = {"Accept": "application/json", "xi-api-key": api_key}
 
         try:
             # Check if voice isolation endpoint is accessible
             # We'll just check the endpoint without sending audio
             response = requests.options(
-                f"{self.base_url}/audio-isolation",
-                headers=headers,
-                timeout=5
+                f"{self.base_url}/audio-isolation", headers=headers, timeout=5
             )
 
             # ElevenLabs may return 405 for OPTIONS, but that means endpoint exists
@@ -189,7 +175,9 @@ class ElevenLabsCredentialManager:
                 print("✓ Voice isolation endpoint accessible")
                 return True
             else:
-                print(f"⚠️  Voice isolation endpoint returned status {response.status_code}")
+                print(
+                    f"⚠️  Voice isolation endpoint returned status {response.status_code}"
+                )
                 return False
 
         except requests.RequestException as e:
@@ -205,22 +193,24 @@ class ElevenLabsCredentialManager:
             if not self.env_file.exists():
                 if self.env_example_file.exists():
                     # Copy from .env.example
-                    with open(self.env_example_file, 'r') as example:
+                    with open(self.env_example_file, "r") as example:
                         content = example.read()
-                    with open(self.env_file, 'w') as env:
+                    with open(self.env_file, "w") as env:
                         env.write(content)
                 else:
                     # Create minimal .env file
-                    with open(self.env_file, 'w') as env:
-                        env.write("# RF Digital Forensics Toolkit Environment Variables\n")
+                    with open(self.env_file, "w") as env:
+                        env.write(
+                            "# RF Digital Forensics Toolkit Environment Variables\n"
+                        )
 
             # Set the API key
-            set_key(self.env_file, 'ELEVENLABS_API_KEY', api_key)
+            set_key(self.env_file, "ELEVENLABS_API_KEY", api_key)
             print("✓ API key saved successfully")
 
             # Verify the save
             load_dotenv(self.env_file, override=True)
-            saved_key = os.getenv('ELEVENLABS_API_KEY')
+            saved_key = os.getenv("ELEVENLABS_API_KEY")
             if saved_key == api_key:
                 print("✓ Credentials verified in environment")
                 return True
@@ -242,11 +232,12 @@ class ElevenLabsCredentialManager:
 
             try:
                 from elevenlabs_voice_isolator import VoiceIsolator
+
                 print("✓ elevenlabs_voice_isolator module accessible")
 
                 # Test if it can initialize with credentials
                 isolator = VoiceIsolator()
-                if hasattr(isolator, 'api_key') and isolator.api_key:
+                if hasattr(isolator, "api_key") and isolator.api_key:
                     print("✓ VoiceIsolator can access API credentials")
                 else:
                     print("⚠️  VoiceIsolator could not access API credentials")
@@ -261,6 +252,7 @@ class ElevenLabsCredentialManager:
                     sys.path.insert(0, str(src_path))
 
                 from elevenlabs_rf_processor import process_audio_with_curl
+
                 print("✓ elevenlabs_rf_processor module accessible")
 
             except ImportError as e:
@@ -272,57 +264,63 @@ class ElevenLabsCredentialManager:
             print(f"❌ Error testing module integration: {e}")
             return False
 
-    def generate_setup_report(self, api_key: str, user_data: Dict, subscription_data: Dict):
+    def generate_setup_report(
+        self, api_key: str, user_data: Dict, subscription_data: Dict
+    ):
         """Generate comprehensive setup completion report."""
-        print("\n" + "="*70)
+        print("\n" + "=" * 70)
         print("  ELEVENLABS SETUP COMPLETION REPORT")
-        print("="*70)
+        print("=" * 70)
 
-        print(f"\n✅ ElevenLabs API credentials configured successfully")
+        print("\n✅ ElevenLabs API credentials configured successfully")
         print(f"   API Key: {api_key[:8]}...{api_key[-4:]} (masked)")
         print(f"   Saved to: {self.env_file}")
 
         if user_data:
-            print(f"\n👤 Account Information:")
-            if 'first_name' in user_data:
-                print(f"   Name: {user_data.get('first_name', '')} {user_data.get('last_name', '')}")
-            if 'email' in user_data:
+            print("\n👤 Account Information:")
+            if "first_name" in user_data:
+                print(
+                    f"   Name: {user_data.get('first_name', '')} {user_data.get('last_name', '')}"
+                )
+            if "email" in user_data:
                 print(f"   Email: {user_data.get('email', 'N/A')}")
 
         if subscription_data:
-            print(f"\n📊 Usage Limits:")
-            if 'character_limit' in subscription_data:
-                char_limit = subscription_data['character_limit']
-                char_count = subscription_data.get('character_count', 0)
+            print("\n📊 Usage Limits:")
+            if "character_limit" in subscription_data:
+                char_limit = subscription_data["character_limit"]
+                char_count = subscription_data.get("character_count", 0)
                 remaining = char_limit - char_count
                 print(f"   Characters remaining: {remaining:,} / {char_limit:,}")
 
                 # Estimate processing capacity
                 avg_seconds_per_char = 0.1  # Rough estimate
                 estimated_seconds = remaining * avg_seconds_per_char
-                print(f"   Estimated processing capacity: ~{estimated_seconds:,.0f} seconds of audio")
+                print(
+                    f"   Estimated processing capacity: ~{estimated_seconds:,.0f} seconds of audio"
+                )
 
-            if 'tier' in subscription_data:
+            if "tier" in subscription_data:
                 print(f"   Subscription tier: {subscription_data['tier']}")
 
-        print(f"\n🎵 Voice Isolation Features Ready:")
-        print(f"   • Maritime communication noise reduction")
-        print(f"   • Coast Guard audio enhancement")
-        print(f"   • Bridge-to-Bridge communication clarity")
-        print(f"   • Port Operations audio isolation")
-        print(f"   • Batch processing with cost controls")
+        print("\n🎵 Voice Isolation Features Ready:")
+        print("   • Maritime communication noise reduction")
+        print("   • Coast Guard audio enhancement")
+        print("   • Bridge-to-Bridge communication clarity")
+        print("   • Port Operations audio isolation")
+        print("   • Batch processing with cost controls")
 
-        print(f"\n💰 Cost Information:")
-        print(f"   • Processing rate: $0.016 per second of audio")
-        print(f"   • Sample batch (50 files): ~$0.81")
-        print(f"   • Cost tracking enabled in all processing tools")
+        print("\n💰 Cost Information:")
+        print("   • Processing rate: $0.016 per second of audio")
+        print("   • Sample batch (50 files): ~$0.81")
+        print("   • Cost tracking enabled in all processing tools")
 
-        print(f"\n🚀 Next Steps:")
-        print(f"   1. Run: python test_elevenlabs_maritime.py")
-        print(f"   2. Test with: ./run_elevenlabs_maritime_test.sh")
-        print(f"   3. Process audio: python maritime_voice_isolation_pipeline.py")
+        print("\n🚀 Next Steps:")
+        print("   1. Run: python test_elevenlabs_maritime.py")
+        print("   2. Test with: ./run_elevenlabs_maritime_test.sh")
+        print("   3. Process audio: python maritime_voice_isolation_pipeline.py")
 
-        print("\n" + "="*70)
+        print("\n" + "=" * 70)
 
     def run_interactive_setup(self):
         """Run the complete interactive setup process."""
@@ -385,7 +383,9 @@ def main():
 
         if success:
             print("\n🎉 ElevenLabs integration setup completed successfully!")
-            print("   Your RF Digital Forensics Toolkit is ready for maritime voice isolation.")
+            print(
+                "   Your RF Digital Forensics Toolkit is ready for maritime voice isolation."
+            )
             sys.exit(0)
         else:
             print("\n❌ Setup failed. Please check the errors above and try again.")

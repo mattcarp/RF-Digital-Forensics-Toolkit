@@ -4,12 +4,12 @@ RTL-FM style demodulator - Simple and works!
 """
 
 import subprocess
-import numpy as np
 import sys
 
-print("="*60)
+
+print("=" * 60)
 print("   🎵 SIMPLE FM RADIO - NO BULLSHIT")
-print("="*60)
+print("=" * 60)
 
 # The trick: Use hackrf_transfer to stream, demod on the fly
 freq = float(sys.argv[1]) if len(sys.argv) > 1 else 103.7

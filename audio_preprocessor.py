@@ -5,14 +5,15 @@ Provides both synchronous and async processing interfaces
 Compatible with maritime_aviation_capture.py and existing code
 """
 
-import numpy as np
-from pathlib import Path
+import asyncio
+import logging
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
+
+import numpy as np
 from scipy import signal
 from scipy.io import wavfile
-import logging
-import asyncio
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -20,7 +21,8 @@ logger = logging.getLogger(__name__)
 
 try:
     # Attempt to import the new implementation for async processing
-    from src.audio_processor import RFAudioProcessor, AudioConfig as _AudioConfig
+    from src.audio_processor import AudioConfig as _AudioConfig
+    from src.audio_processor import RFAudioProcessor
 except Exception:
     RFAudioProcessor = None  # type: ignore
     _AudioConfig = None  # type: ignore
@@ -52,23 +54,27 @@ class AudioPreprocessor:
         else:
             self._rf = None
 
-        logger.info(f"AudioPreprocessor initialized with sample rate: {self.config.sample_rate}")
+        logger.info(
+            f"AudioPreprocessor initialized with sample rate: {self.config.sample_rate}"
+        )
 
-    def preprocess_rf_audio(self, audio_data: np.ndarray, sample_rate: int) -> np.ndarray:
+    def preprocess_rf_audio(
+        self, audio_data: np.ndarray, sample_rate: int
+    ) -> np.ndarray:
         """RF-specific preprocessing for maritime VHF captures"""
 
         # Remove DC offset (common in direct conversion receivers)
         audio_data = audio_data - np.mean(audio_data)
 
         # High-pass filter to remove sub-audio frequencies and power line hum
-        sos = signal.butter(4, 80, 'hp', fs=sample_rate, output='sos')
+        sos = signal.butter(4, 80, "hp", fs=sample_rate, output="sos")
         audio_data = signal.sosfilt(sos, audio_data)
 
         # Maritime VHF voice band filter (300Hz - 3.4kHz)
-        sos_low = signal.butter(4, 3400, 'lp', fs=sample_rate, output='sos')
+        sos_low = signal.butter(4, 3400, "lp", fs=sample_rate, output="sos")
         audio_data = signal.sosfilt(sos_low, audio_data)
 
-        sos_high = signal.butter(4, 300, 'hp', fs=sample_rate, output='sos')
+        sos_high = signal.butter(4, 300, "hp", fs=sample_rate, output="sos")
         audio_data = signal.sosfilt(sos_high, audio_data)
 
         # Remove 50Hz European power line interference (Malta location)
@@ -89,7 +95,9 @@ class AudioPreprocessor:
 
         return audio_data
 
-    def apply_noise_gate(self, audio_data: np.ndarray, threshold_db: float = -40) -> np.ndarray:
+    def apply_noise_gate(
+        self, audio_data: np.ndarray, threshold_db: float = -40
+    ) -> np.ndarray:
         """Apply simple noise gating for maritime RF captures"""
 
         # Calculate RMS energy in dB
@@ -141,7 +149,9 @@ class AudioPreprocessor:
 
         # Save processed audio
         try:
-            wavfile.write(output_path, sample_rate, (audio_data * 32767).astype(np.int16))
+            wavfile.write(
+                output_path, sample_rate, (audio_data * 32767).astype(np.int16)
+            )
             logger.info(f"Processed audio saved to: {output_path}")
             return output_path
         except Exception as e:
@@ -157,9 +167,12 @@ class AudioPreprocessor:
         # Try async processing first if available
         if self._rf is not None and self.config.elevenlabs_api_key:
             try:
+
                 async def _run():
                     async with self._rf:
-                        return await self._rf.process_file(input_path, output_path.parent if output_path else None)
+                        return await self._rf.process_file(
+                            input_path, output_path.parent if output_path else None
+                        )
 
                 try:
                     loop = asyncio.get_event_loop()

@@ -7,9 +7,10 @@ Location: Victoria, Gozo, Malta
 """
 
 from dataclasses import dataclass
-from typing import List, Optional
-import numpy as np
 from datetime import datetime
+from typing import List, Optional
+
+import numpy as np
 
 
 @dataclass

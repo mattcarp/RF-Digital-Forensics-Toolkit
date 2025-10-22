@@ -11,28 +11,29 @@ References:
 - real_autonomous_voice_hunter_test.py: Existing test infrastructure
 """
 
-import sys
-import os
-import json
-import time
 import asyncio
+import json
 import logging
-import tempfile
+import os
 import shutil
+import sys
+import tempfile
+import time
+from collections import defaultdict
+from dataclasses import asdict, dataclass
+from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Any, NamedTuple
-from dataclasses import dataclass, asdict
-from contextlib import asynccontextmanager
+from typing import Any, Dict, List, NamedTuple, Optional, Tuple
+
 import numpy as np
 import scipy.io.wavfile as wavfile
 import scipy.signal as signal
-from datetime import datetime, timedelta
-from collections import defaultdict
 
 # Audio processing
 try:
     import librosa
     import soundfile as sf
+
     LIBROSA_AVAILABLE = True
 except ImportError:
     LIBROSA_AVAILABLE = False
@@ -45,21 +46,24 @@ from autonomous_voice_hunter import AutonomousVoiceHunter
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
 
+
 class VoiceSegment(NamedTuple):
     """Represents a voice segment with start/end times"""
+
     start_time: float
     end_time: float
     confidence: float
     segment_type: str  # 'voice', 'silence', 'noise', 'digital'
 
+
 @dataclass
 class GroundTruthAnnotation:
     """Ground truth annotation for an audio file"""
+
     audio_file: str
     duration: float
     voice_segments: List[VoiceSegment]
@@ -67,18 +71,22 @@ class GroundTruthAnnotation:
     annotator: str
     annotation_date: str
 
+
 @dataclass
 class VADPrediction:
     """VAD prediction result"""
+
     audio_file: str
     voice_segments: List[VoiceSegment]
     overall_vad_score: float
     processing_time: float
     algorithm_params: Dict[str, Any]
 
+
 @dataclass
 class VADPerformanceMetrics:
     """VAD performance evaluation metrics"""
+
     true_positives: int
     false_positives: int
     true_negatives: int
@@ -92,9 +100,11 @@ class VADPerformanceMetrics:
     time_based_accuracy: float
     false_alarm_rate: float
 
+
 @dataclass
 class VADBenchmarkResult:
     """Complete VAD benchmark result for a single audio file"""
+
     audio_file: str
     ground_truth: GroundTruthAnnotation
     vad_prediction: VADPrediction
@@ -102,9 +112,11 @@ class VADBenchmarkResult:
     threshold_used: float
     benchmark_metadata: Dict[str, Any]
 
+
 @dataclass
 class VADBenchmarkSummary:
     """Summary of VAD benchmark results across multiple files"""
+
     total_files: int
     total_audio_duration: float
     average_metrics: VADPerformanceMetrics
@@ -116,6 +128,7 @@ class VADBenchmarkSummary:
     recommendations: List[str]
     timestamp: str
 
+
 class VADAccuracyBenchmark:
     """VAD accuracy benchmarking system for maritime communications"""
 
@@ -125,32 +138,32 @@ class VADAccuracyBenchmark:
             "frequency": 156.800,
             "typical_usage": "emergency_calls",
             "expected_voice_ratio": 0.7,  # 70% voice activity expected
-            "priority": "critical"
+            "priority": "critical",
         },
         "Ch09_Calling": {
             "frequency": 156.450,
             "typical_usage": "calling_channel",
             "expected_voice_ratio": 0.5,
-            "priority": "high"
+            "priority": "high",
         },
         "Ch13_Navigation": {
             "frequency": 156.650,
             "typical_usage": "bridge_to_bridge",
             "expected_voice_ratio": 0.4,
-            "priority": "medium"
+            "priority": "medium",
         },
         "Ch12_Port": {
             "frequency": 156.600,
             "typical_usage": "port_operations",
             "expected_voice_ratio": 0.6,
-            "priority": "medium"
+            "priority": "medium",
         },
         "Ch06_Safety": {
             "frequency": 156.300,
             "typical_usage": "safety_communications",
             "expected_voice_ratio": 0.8,
-            "priority": "high"
-        }
+            "priority": "high",
+        },
     }
 
     # VAD threshold range for testing
@@ -162,32 +175,32 @@ class VADAccuracyBenchmark:
             "voice_ratio": 0.8,
             "urgency_level": "high",
             "typical_duration": (30, 120),  # seconds
-            "noise_level": 0.15
+            "noise_level": 0.15,
         },
         "routine_traffic": {
             "voice_ratio": 0.4,
             "urgency_level": "normal",
             "typical_duration": (10, 60),
-            "noise_level": 0.2
+            "noise_level": 0.2,
         },
         "port_operations": {
             "voice_ratio": 0.6,
             "urgency_level": "normal",
             "typical_duration": (15, 90),
-            "noise_level": 0.25
+            "noise_level": 0.25,
         },
         "navigation_report": {
             "voice_ratio": 0.5,
             "urgency_level": "normal",
             "typical_duration": (20, 80),
-            "noise_level": 0.2
+            "noise_level": 0.2,
         },
         "digital_transmission": {
             "voice_ratio": 0.0,  # No voice - digital only
             "urgency_level": "normal",
             "typical_duration": (5, 30),
-            "noise_level": 0.1
-        }
+            "noise_level": 0.1,
+        },
     }
 
     def __init__(self, config: Optional[Dict] = None):
@@ -200,7 +213,7 @@ class VADAccuracyBenchmark:
         self.ground_truth_annotations = {}
         self.benchmark_results = []
 
-        logger.info(f"VAD Accuracy Benchmark initialized")
+        logger.info("VAD Accuracy Benchmark initialized")
         logger.info(f"Temporary directory: {self.temp_dir}")
 
     def __enter__(self):
@@ -220,8 +233,9 @@ class VADAccuracyBenchmark:
         except Exception as e:
             logger.warning(f"Error during cleanup: {e}")
 
-    def generate_synthetic_maritime_audio(self, comm_type: str, duration: float,
-                                        channel: str = "Ch16_Emergency") -> Tuple[str, GroundTruthAnnotation]:
+    def generate_synthetic_maritime_audio(
+        self, comm_type: str, duration: float, channel: str = "Ch16_Emergency"
+    ) -> Tuple[str, GroundTruthAnnotation]:
         """Generate synthetic maritime audio with known ground truth"""
         sample_rate = 48000
         t = np.linspace(0, duration, int(sample_rate * duration))
@@ -250,7 +264,7 @@ class VADAccuracyBenchmark:
                 segment_duration = min(
                     np.random.uniform(2, 10),
                     total_voice_time,
-                    duration - current_time - 2
+                    duration - current_time - 2,
                 )
 
                 if segment_duration < 1:
@@ -271,12 +285,14 @@ class VADAccuracyBenchmark:
                 signal_data[start_idx:end_idx] += voice_signal
 
                 # Record ground truth segment
-                voice_segments.append(VoiceSegment(
-                    start_time=current_time,
-                    end_time=current_time + segment_duration,
-                    confidence=1.0,
-                    segment_type="voice"
-                ))
+                voice_segments.append(
+                    VoiceSegment(
+                        start_time=current_time,
+                        end_time=current_time + segment_duration,
+                        confidence=1.0,
+                        segment_type="voice",
+                    )
+                )
 
                 # Update counters
                 total_voice_time -= segment_duration
@@ -298,8 +314,10 @@ class VADAccuracyBenchmark:
 
         # Weather-related noise (wind, waves)
         weather_noise = 0.05 * np.random.normal(0, 1, len(t))
-        weather_filter = signal.butter(2, 200 / (sample_rate/2), btype='low')
-        weather_noise = signal.filtfilt(weather_filter[0], weather_filter[1], weather_noise)
+        weather_filter = signal.butter(2, 200 / (sample_rate / 2), btype="low")
+        weather_noise = signal.filtfilt(
+            weather_filter[0], weather_filter[1], weather_noise
+        )
 
         # Combine all noise sources
         signal_data += rf_noise + med_hum + weather_noise
@@ -307,7 +325,9 @@ class VADAccuracyBenchmark:
         # Add digital signals if applicable
         if comm_type == "digital_transmission":
             # Generate digital modulation patterns
-            digital_freq = np.random.choice([1200, 2400])  # Common maritime digital frequencies
+            digital_freq = np.random.choice(
+                [1200, 2400]
+            )  # Common maritime digital frequencies
             digital_signal = 0.6 * signal.square(2 * np.pi * digital_freq * t, duty=0.5)
             signal_data += digital_signal
 
@@ -320,8 +340,12 @@ class VADAccuracyBenchmark:
             signal_data = signal_data / np.max(np.abs(signal_data)) * 0.8
 
         # Save audio file
-        filename = self.temp_dir / f"synthetic_{comm_type}_{channel}_{duration:.0f}s.wav"
-        wavfile.write(str(filename), sample_rate, (signal_data * 32767).astype(np.int16))
+        filename = (
+            self.temp_dir / f"synthetic_{comm_type}_{channel}_{duration:.0f}s.wav"
+        )
+        wavfile.write(
+            str(filename), sample_rate, (signal_data * 32767).astype(np.int16)
+        )
 
         # Create ground truth annotation
         ground_truth = GroundTruthAnnotation(
@@ -334,14 +358,16 @@ class VADAccuracyBenchmark:
                 "synthetic": True,
                 "voice_ratio_target": voice_ratio,
                 "noise_level": noise_level,
-                "sample_rate": sample_rate
+                "sample_rate": sample_rate,
             },
             annotator="synthetic_generator",
-            annotation_date=datetime.now().isoformat()
+            annotation_date=datetime.now().isoformat(),
         )
 
-        logger.info(f"Generated synthetic audio: {filename.name} "
-                   f"({len(voice_segments)} voice segments, {duration:.0f}s)")
+        logger.info(
+            f"Generated synthetic audio: {filename.name} "
+            f"({len(voice_segments)} voice segments, {duration:.0f}s)"
+        )
 
         return str(filename), ground_truth
 
@@ -358,8 +384,14 @@ class VADAccuracyBenchmark:
                 "sample_rate": sr,
                 "annotation_instructions": {
                     "voice_segments": "List all voice segments with start/end times in seconds",
-                    "segment_types": ["voice", "silence", "noise", "digital", "interference"],
-                    "confidence_scale": "0.0 (uncertain) to 1.0 (certain)"
+                    "segment_types": [
+                        "voice",
+                        "silence",
+                        "noise",
+                        "digital",
+                        "interference",
+                    ],
+                    "confidence_scale": "0.0 (uncertain) to 1.0 (certain)",
                 },
                 "voice_segments": [
                     {
@@ -367,22 +399,22 @@ class VADAccuracyBenchmark:
                         "end_time": 0.0,
                         "confidence": 1.0,
                         "segment_type": "voice",
-                        "notes": "Manual annotation required"
+                        "notes": "Manual annotation required",
                     }
                 ],
                 "metadata": {
                     "channel": "unknown",
                     "communication_type": "unknown",
                     "noise_conditions": "unknown",
-                    "signal_quality": "unknown"
+                    "signal_quality": "unknown",
                 },
                 "annotator": "manual",
-                "annotation_date": datetime.now().isoformat()
+                "annotation_date": datetime.now().isoformat(),
             }
 
             # Save template
-            template_file = Path(audio_file).with_suffix('.annotation.json')
-            with open(template_file, 'w') as f:
+            template_file = Path(audio_file).with_suffix(".annotation.json")
+            with open(template_file, "w") as f:
                 json.dump(template, f, indent=2)
 
             logger.info(f"Created annotation template: {template_file}")
@@ -392,21 +424,25 @@ class VADAccuracyBenchmark:
             logger.error(f"Failed to create annotation template for {audio_file}: {e}")
             return {}
 
-    def load_ground_truth_annotation(self, annotation_file: str) -> Optional[GroundTruthAnnotation]:
+    def load_ground_truth_annotation(
+        self, annotation_file: str
+    ) -> Optional[GroundTruthAnnotation]:
         """Load ground truth annotation from JSON file"""
         try:
-            with open(annotation_file, 'r') as f:
+            with open(annotation_file, "r") as f:
                 data = json.load(f)
 
             # Convert voice segments
             voice_segments = []
             for seg_data in data.get("voice_segments", []):
-                voice_segments.append(VoiceSegment(
-                    start_time=seg_data["start_time"],
-                    end_time=seg_data["end_time"],
-                    confidence=seg_data.get("confidence", 1.0),
-                    segment_type=seg_data.get("segment_type", "voice")
-                ))
+                voice_segments.append(
+                    VoiceSegment(
+                        start_time=seg_data["start_time"],
+                        end_time=seg_data["end_time"],
+                        confidence=seg_data.get("confidence", 1.0),
+                        segment_type=seg_data.get("segment_type", "voice"),
+                    )
+                )
 
             return GroundTruthAnnotation(
                 audio_file=data["audio_file"],
@@ -414,14 +450,16 @@ class VADAccuracyBenchmark:
                 voice_segments=voice_segments,
                 metadata=data.get("metadata", {}),
                 annotator=data.get("annotator", "unknown"),
-                annotation_date=data.get("annotation_date", datetime.now().isoformat())
+                annotation_date=data.get("annotation_date", datetime.now().isoformat()),
             )
 
         except Exception as e:
             logger.error(f"Failed to load annotation from {annotation_file}: {e}")
             return None
 
-    async def run_vad_prediction(self, audio_file: str, threshold: float = 0.5) -> VADPrediction:
+    async def run_vad_prediction(
+        self, audio_file: str, threshold: float = 0.5
+    ) -> VADPrediction:
         """Run VAD prediction on audio file"""
         start_time = time.time()
 
@@ -446,8 +484,8 @@ class VADAccuracyBenchmark:
                     "threshold": threshold,
                     "vad_method": "autonomous_voice_hunter",
                     "frame_length": 0.025,  # 25ms frames
-                    "hop_length": 0.010     # 10ms hop
-                }
+                    "hop_length": 0.010,  # 10ms hop
+                },
             )
 
         except Exception as e:
@@ -457,10 +495,12 @@ class VADAccuracyBenchmark:
                 voice_segments=[],
                 overall_vad_score=0.0,
                 processing_time=time.time() - start_time,
-                algorithm_params={"threshold": threshold, "error": str(e)}
+                algorithm_params={"threshold": threshold, "error": str(e)},
             )
 
-    async def _detect_voice_segments(self, audio_file: str, threshold: float) -> List[VoiceSegment]:
+    async def _detect_voice_segments(
+        self, audio_file: str, threshold: float
+    ) -> List[VoiceSegment]:
         """Detect voice segments using frame-by-frame analysis"""
         try:
             # Load audio
@@ -476,7 +516,7 @@ class VADAccuracyBenchmark:
 
             # Frame parameters
             frame_length = int(0.025 * sr)  # 25ms frames
-            hop_length = int(0.010 * sr)    # 10ms hop
+            hop_length = int(0.010 * sr)  # 10ms hop
 
             # Frame-by-frame VAD analysis
             vad_scores = []
@@ -495,11 +535,17 @@ class VADAccuracyBenchmark:
 
                     # Spectral characteristics
                     if LIBROSA_AVAILABLE:
-                        spectral_centroid = librosa.feature.spectral_centroid(y=frame, sr=sr)[0, 0]
-                        spectral_rolloff = librosa.feature.spectral_rolloff(y=frame, sr=sr)[0, 0]
-                        vad_score = (energy * 0.4 +
-                                   (1 - zero_crossing_rate / 2) * 0.3 +
-                                   min(spectral_centroid / 2000, 1) * 0.3)
+                        spectral_centroid = librosa.feature.spectral_centroid(
+                            y=frame, sr=sr
+                        )[0, 0]
+                        spectral_rolloff = librosa.feature.spectral_rolloff(
+                            y=frame, sr=sr
+                        )[0, 0]
+                        vad_score = (
+                            energy * 0.4
+                            + (1 - zero_crossing_rate / 2) * 0.3
+                            + min(spectral_centroid / 2000, 1) * 0.3
+                        )
                     else:
                         # Fallback simple scoring
                         vad_score = energy * 0.7 + (1 - zero_crossing_rate / 2) * 0.3
@@ -522,19 +568,24 @@ class VADAccuracyBenchmark:
                     in_voice_segment = True
                 elif not is_voice and in_voice_segment:
                     # End of voice segment
-                    segment_end = frame_times[i-1] + (hop_length / sr)
+                    segment_end = frame_times[i - 1] + (hop_length / sr)
 
                     # Only keep segments longer than 0.5 seconds
                     if segment_end - segment_start >= 0.5:
-                        voice_segments.append(VoiceSegment(
-                            start_time=segment_start,
-                            end_time=segment_end,
-                            confidence=np.mean(np.array(vad_scores)[
-                                int(segment_start * sr / hop_length):
-                                int(segment_end * sr / hop_length)
-                            ]),
-                            segment_type="voice"
-                        ))
+                        voice_segments.append(
+                            VoiceSegment(
+                                start_time=segment_start,
+                                end_time=segment_end,
+                                confidence=np.mean(
+                                    np.array(vad_scores)[
+                                        int(segment_start * sr / hop_length) : int(
+                                            segment_end * sr / hop_length
+                                        )
+                                    ]
+                                ),
+                                segment_type="voice",
+                            )
+                        )
 
                     in_voice_segment = False
 
@@ -542,14 +593,18 @@ class VADAccuracyBenchmark:
             if in_voice_segment:
                 segment_end = frame_times[-1] + (hop_length / sr)
                 if segment_end - segment_start >= 0.5:
-                    voice_segments.append(VoiceSegment(
-                        start_time=segment_start,
-                        end_time=segment_end,
-                        confidence=np.mean(np.array(vad_scores)[
-                            int(segment_start * sr / hop_length):
-                        ]),
-                        segment_type="voice"
-                    ))
+                    voice_segments.append(
+                        VoiceSegment(
+                            start_time=segment_start,
+                            end_time=segment_end,
+                            confidence=np.mean(
+                                np.array(vad_scores)[
+                                    int(segment_start * sr / hop_length) :
+                                ]
+                            ),
+                            segment_type="voice",
+                        )
+                    )
 
             return voice_segments
 
@@ -557,8 +612,9 @@ class VADAccuracyBenchmark:
             logger.warning(f"Voice segment detection failed: {e}")
             return []
 
-    def calculate_performance_metrics(self, ground_truth: GroundTruthAnnotation,
-                                    prediction: VADPrediction) -> VADPerformanceMetrics:
+    def calculate_performance_metrics(
+        self, ground_truth: GroundTruthAnnotation, prediction: VADPrediction
+    ) -> VADPerformanceMetrics:
         """Calculate comprehensive performance metrics"""
         try:
             duration = ground_truth.duration
@@ -593,8 +649,14 @@ class VADAccuracyBenchmark:
             # Calculate standard metrics
             precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
             recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-            f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0.0
-            accuracy = (tp + tn) / (tp + tn + fp + fn) if (tp + tn + fp + fn) > 0 else 0.0
+            f1_score = (
+                2 * (precision * recall) / (precision + recall)
+                if (precision + recall) > 0
+                else 0.0
+            )
+            accuracy = (
+                (tp + tn) / (tp + tn + fp + fn) if (tp + tn + fp + fn) > 0 else 0.0
+            )
             specificity = tn / (tn + fp) if (tn + fp) > 0 else 0.0
 
             # Segment-level accuracy (how well do detected segments match ground truth segments)
@@ -620,19 +682,29 @@ class VADAccuracyBenchmark:
                 specificity=float(specificity),
                 segment_level_accuracy=float(segment_level_accuracy),
                 time_based_accuracy=float(time_based_accuracy),
-                false_alarm_rate=float(false_alarm_rate)
+                false_alarm_rate=float(false_alarm_rate),
             )
 
         except Exception as e:
             logger.error(f"Performance metrics calculation failed: {e}")
             return VADPerformanceMetrics(
-                true_positives=0, false_positives=0, true_negatives=0, false_negatives=0,
-                precision=0.0, recall=0.0, f1_score=0.0, accuracy=0.0, specificity=0.0,
-                segment_level_accuracy=0.0, time_based_accuracy=0.0, false_alarm_rate=1.0
+                true_positives=0,
+                false_positives=0,
+                true_negatives=0,
+                false_negatives=0,
+                precision=0.0,
+                recall=0.0,
+                f1_score=0.0,
+                accuracy=0.0,
+                specificity=0.0,
+                segment_level_accuracy=0.0,
+                time_based_accuracy=0.0,
+                false_alarm_rate=1.0,
             )
 
-    def _calculate_segment_accuracy(self, gt_segments: List[VoiceSegment],
-                                  pred_segments: List[VoiceSegment]) -> float:
+    def _calculate_segment_accuracy(
+        self, gt_segments: List[VoiceSegment], pred_segments: List[VoiceSegment]
+    ) -> float:
         """Calculate segment-level accuracy using overlap metrics"""
         if not gt_segments and not pred_segments:
             return 1.0
@@ -662,11 +734,17 @@ class VADAccuracyBenchmark:
 
         return total_overlap / len(gt_segments) if gt_segments else 0.0
 
-    async def benchmark_single_file(self, audio_file: str, ground_truth: GroundTruthAnnotation,
-                                  threshold: float = 0.5) -> VADBenchmarkResult:
+    async def benchmark_single_file(
+        self,
+        audio_file: str,
+        ground_truth: GroundTruthAnnotation,
+        threshold: float = 0.5,
+    ) -> VADBenchmarkResult:
         """Benchmark VAD performance on a single audio file"""
         try:
-            logger.info(f"Benchmarking VAD on {Path(audio_file).name} (threshold={threshold:.2f})")
+            logger.info(
+                f"Benchmarking VAD on {Path(audio_file).name} (threshold={threshold:.2f})"
+            )
 
             # Run VAD prediction
             prediction = await self.run_vad_prediction(audio_file, threshold)
@@ -683,15 +761,19 @@ class VADAccuracyBenchmark:
                 threshold_used=threshold,
                 benchmark_metadata={
                     "channel": ground_truth.metadata.get("channel", "unknown"),
-                    "communication_type": ground_truth.metadata.get("communication_type", "unknown"),
+                    "communication_type": ground_truth.metadata.get(
+                        "communication_type", "unknown"
+                    ),
                     "duration": ground_truth.duration,
                     "gt_voice_segments": len(ground_truth.voice_segments),
-                    "pred_voice_segments": len(prediction.voice_segments)
-                }
+                    "pred_voice_segments": len(prediction.voice_segments),
+                },
             )
 
-            logger.info(f"Benchmark completed: F1={metrics.f1_score:.3f}, "
-                       f"Precision={metrics.precision:.3f}, Recall={metrics.recall:.3f}")
+            logger.info(
+                f"Benchmark completed: F1={metrics.f1_score:.3f}, "
+                f"Precision={metrics.precision:.3f}, Recall={metrics.recall:.3f}"
+            )
 
             return result
 
@@ -699,7 +781,9 @@ class VADAccuracyBenchmark:
             logger.error(f"Benchmark failed for {audio_file}: {e}")
             raise
 
-    async def run_threshold_analysis(self, test_files: List[Tuple[str, GroundTruthAnnotation]]) -> Dict[str, VADPerformanceMetrics]:
+    async def run_threshold_analysis(
+        self, test_files: List[Tuple[str, GroundTruthAnnotation]]
+    ) -> Dict[str, VADPerformanceMetrics]:
         """Analyze VAD performance across different thresholds"""
         threshold_results = {}
 
@@ -712,10 +796,14 @@ class VADAccuracyBenchmark:
 
             for audio_file, ground_truth in test_files:
                 try:
-                    result = await self.benchmark_single_file(audio_file, ground_truth, threshold)
+                    result = await self.benchmark_single_file(
+                        audio_file, ground_truth, threshold
+                    )
                     all_metrics.append(result.performance_metrics)
                 except Exception as e:
-                    logger.warning(f"Threshold analysis failed for {audio_file} at {threshold:.1f}: {e}")
+                    logger.warning(
+                        f"Threshold analysis failed for {audio_file} at {threshold:.1f}: {e}"
+                    )
 
             if all_metrics:
                 # Calculate average metrics for this threshold
@@ -724,13 +812,24 @@ class VADAccuracyBenchmark:
 
         return threshold_results
 
-    def _average_metrics(self, metrics_list: List[VADPerformanceMetrics]) -> VADPerformanceMetrics:
+    def _average_metrics(
+        self, metrics_list: List[VADPerformanceMetrics]
+    ) -> VADPerformanceMetrics:
         """Calculate average of multiple performance metrics"""
         if not metrics_list:
             return VADPerformanceMetrics(
-                true_positives=0, false_positives=0, true_negatives=0, false_negatives=0,
-                precision=0.0, recall=0.0, f1_score=0.0, accuracy=0.0, specificity=0.0,
-                segment_level_accuracy=0.0, time_based_accuracy=0.0, false_alarm_rate=0.0
+                true_positives=0,
+                false_positives=0,
+                true_negatives=0,
+                false_negatives=0,
+                precision=0.0,
+                recall=0.0,
+                f1_score=0.0,
+                accuracy=0.0,
+                specificity=0.0,
+                segment_level_accuracy=0.0,
+                time_based_accuracy=0.0,
+                false_alarm_rate=0.0,
             )
 
         return VADPerformanceMetrics(
@@ -743,9 +842,13 @@ class VADAccuracyBenchmark:
             f1_score=float(np.mean([m.f1_score for m in metrics_list])),
             accuracy=float(np.mean([m.accuracy for m in metrics_list])),
             specificity=float(np.mean([m.specificity for m in metrics_list])),
-            segment_level_accuracy=float(np.mean([m.segment_level_accuracy for m in metrics_list])),
-            time_based_accuracy=float(np.mean([m.time_based_accuracy for m in metrics_list])),
-            false_alarm_rate=float(np.mean([m.false_alarm_rate for m in metrics_list]))
+            segment_level_accuracy=float(
+                np.mean([m.segment_level_accuracy for m in metrics_list])
+            ),
+            time_based_accuracy=float(
+                np.mean([m.time_based_accuracy for m in metrics_list])
+            ),
+            false_alarm_rate=float(np.mean([m.false_alarm_rate for m in metrics_list])),
         )
 
     def generate_recommendations(self, summary: VADBenchmarkSummary) -> List[str]:
@@ -777,8 +880,10 @@ class VADAccuracyBenchmark:
 
         # Threshold analysis recommendations
         if summary.threshold_analysis:
-            best_threshold = max(summary.threshold_analysis.keys(),
-                               key=lambda t: summary.threshold_analysis[t].f1_score)
+            best_threshold = max(
+                summary.threshold_analysis.keys(),
+                key=lambda t: summary.threshold_analysis[t].f1_score,
+            )
             best_f1 = summary.threshold_analysis[best_threshold].f1_score
 
             recommendations.append(
@@ -789,7 +894,10 @@ class VADAccuracyBenchmark:
         # Malta-specific recommendations
         malta_metrics = summary.malta_specific_metrics
 
-        if "ch16_performance" in malta_metrics and malta_metrics["ch16_performance"] < 0.8:
+        if (
+            "ch16_performance" in malta_metrics
+            and malta_metrics["ch16_performance"] < 0.8
+        ):
             recommendations.append(
                 "Channel 16 (Emergency) performance is below target. "
                 "This is critical for safety - consider priority optimization for emergency frequencies."
@@ -797,7 +905,9 @@ class VADAccuracyBenchmark:
 
         # Processing performance
         processing_metrics = summary.processing_performance
-        if processing_metrics.get("avg_processing_time", 0) > 2.0:  # > 2 seconds per file
+        if (
+            processing_metrics.get("avg_processing_time", 0) > 2.0
+        ):  # > 2 seconds per file
             recommendations.append(
                 "VAD processing time is high. Consider optimizing algorithm "
                 "or using faster hardware for real-time applications."
@@ -813,7 +923,9 @@ class VADAccuracyBenchmark:
 
         return recommendations
 
-    async def run_comprehensive_benchmark(self, test_scenario: str = "standard") -> VADBenchmarkSummary:
+    async def run_comprehensive_benchmark(
+        self, test_scenario: str = "standard"
+    ) -> VADBenchmarkSummary:
         """Run comprehensive VAD accuracy benchmark"""
         logger.info(f"Starting comprehensive VAD benchmark - scenario: {test_scenario}")
 
@@ -821,12 +933,19 @@ class VADAccuracyBenchmark:
         test_files = []
 
         # Generate synthetic test cases for each communication type and channel
-        comm_types = ["emergency_call", "routine_traffic", "port_operations", "digital_transmission"]
+        comm_types = [
+            "emergency_call",
+            "routine_traffic",
+            "port_operations",
+            "digital_transmission",
+        ]
         channels = list(self.MALTA_CHANNELS.keys())[:3]  # Use first 3 channels
 
         for comm_type in comm_types:
             for channel in channels:
-                duration = np.random.uniform(30, 90)  # Random duration between 30-90 seconds
+                duration = np.random.uniform(
+                    30, 90
+                )  # Random duration between 30-90 seconds
 
                 audio_file, ground_truth = self.generate_synthetic_maritime_audio(
                     comm_type, duration, channel
@@ -862,24 +981,36 @@ class VADAccuracyBenchmark:
 
         # Malta-specific metrics
         malta_specific_metrics = {}
-        ch16_results = [r for r in benchmark_results
-                       if r.benchmark_metadata.get("channel") == "Ch16_Emergency"]
+        ch16_results = [
+            r
+            for r in benchmark_results
+            if r.benchmark_metadata.get("channel") == "Ch16_Emergency"
+        ]
         if ch16_results:
-            malta_specific_metrics["ch16_performance"] = np.mean([
-                r.performance_metrics.f1_score for r in ch16_results
-            ])
+            malta_specific_metrics["ch16_performance"] = np.mean(
+                [r.performance_metrics.f1_score for r in ch16_results]
+            )
 
         # Processing performance metrics
         processing_performance = {
-            "avg_processing_time": float(np.mean([r.vad_prediction.processing_time for r in benchmark_results])),
-            "total_audio_duration": sum(r.ground_truth.duration for r in benchmark_results),
-            "processing_speed_ratio": sum(r.ground_truth.duration for r in benchmark_results) / sum(r.vad_prediction.processing_time for r in benchmark_results)
+            "avg_processing_time": float(
+                np.mean([r.vad_prediction.processing_time for r in benchmark_results])
+            ),
+            "total_audio_duration": sum(
+                r.ground_truth.duration for r in benchmark_results
+            ),
+            "processing_speed_ratio": sum(
+                r.ground_truth.duration for r in benchmark_results
+            )
+            / sum(r.vad_prediction.processing_time for r in benchmark_results),
         }
 
         # Create summary
         summary = VADBenchmarkSummary(
             total_files=len(benchmark_results),
-            total_audio_duration=sum(r.ground_truth.duration for r in benchmark_results),
+            total_audio_duration=sum(
+                r.ground_truth.duration for r in benchmark_results
+            ),
             average_metrics=average_metrics,
             per_channel_metrics=per_channel_avg,
             threshold_analysis=threshold_analysis,
@@ -887,18 +1018,22 @@ class VADAccuracyBenchmark:
             processing_performance=processing_performance,
             detailed_results=benchmark_results,
             recommendations=[],
-            timestamp=datetime.now().isoformat()
+            timestamp=datetime.now().isoformat(),
         )
 
         # Generate recommendations
         summary.recommendations = self.generate_recommendations(summary)
 
-        logger.info(f"Benchmark completed: {len(benchmark_results)} files tested, "
-                   f"F1 score: {average_metrics.f1_score:.3f}")
+        logger.info(
+            f"Benchmark completed: {len(benchmark_results)} files tested, "
+            f"F1 score: {average_metrics.f1_score:.3f}"
+        )
 
         return summary
 
-    def export_benchmark_results(self, summary: VADBenchmarkSummary, output_file: str) -> bool:
+    def export_benchmark_results(
+        self, summary: VADBenchmarkSummary, output_file: str
+    ) -> bool:
         """Export benchmark results to JSON file"""
         try:
             output_data = {
@@ -906,12 +1041,12 @@ class VADAccuracyBenchmark:
                 "test_configuration": {
                     "malta_channels": self.MALTA_CHANNELS,
                     "communication_types": self.COMMUNICATION_TYPES,
-                    "threshold_range": self.THRESHOLD_RANGE.tolist()
+                    "threshold_range": self.THRESHOLD_RANGE.tolist(),
                 },
-                "export_timestamp": datetime.now().isoformat()
+                "export_timestamp": datetime.now().isoformat(),
             }
 
-            with open(output_file, 'w') as f:
+            with open(output_file, "w") as f:
                 json.dump(output_data, f, indent=2, default=str)
 
             logger.info(f"Benchmark results exported to: {output_file}")
@@ -927,13 +1062,23 @@ async def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="VAD Accuracy Benchmark System")
-    parser.add_argument("--scenario", choices=["quick", "standard", "comprehensive"],
-                       default="standard", help="Benchmark scenario")
-    parser.add_argument("--output", default="vad_benchmark_results.json",
-                       help="Output file for benchmark results")
+    parser.add_argument(
+        "--scenario",
+        choices=["quick", "standard", "comprehensive"],
+        default="standard",
+        help="Benchmark scenario",
+    )
+    parser.add_argument(
+        "--output",
+        default="vad_benchmark_results.json",
+        help="Output file for benchmark results",
+    )
     parser.add_argument("--threshold", type=float, help="Single threshold to test")
-    parser.add_argument("--create-annotations", nargs="+",
-                       help="Create annotation templates for audio files")
+    parser.add_argument(
+        "--create-annotations",
+        nargs="+",
+        help="Create annotation templates for audio files",
+    )
 
     args = parser.parse_args()
 
@@ -957,29 +1102,31 @@ async def main():
             benchmark.export_benchmark_results(summary, args.output)
 
             # Print summary
-            print("\n" + "="*70)
+            print("\n" + "=" * 70)
             print("VAD ACCURACY BENCHMARK RESULTS")
-            print("="*70)
+            print("=" * 70)
             print(f"Test Scenario: {args.scenario}")
             print(f"Total Files: {summary.total_files}")
             print(f"Total Audio Duration: {summary.total_audio_duration:.1f}s")
-            print(f"\nAverage Performance Metrics:")
+            print("\nAverage Performance Metrics:")
             print(f"  F1 Score: {summary.average_metrics.f1_score:.3f}")
             print(f"  Precision: {summary.average_metrics.precision:.3f}")
             print(f"  Recall: {summary.average_metrics.recall:.3f}")
             print(f"  Accuracy: {summary.average_metrics.accuracy:.3f}")
             print(f"  False Alarm Rate: {summary.average_metrics.false_alarm_rate:.3f}")
 
-            print(f"\nPer-Channel Performance:")
+            print("\nPer-Channel Performance:")
             for channel, metrics in summary.per_channel_metrics.items():
-                print(f"  {channel}: F1={metrics.f1_score:.3f}, "
-                      f"P={metrics.precision:.3f}, R={metrics.recall:.3f}")
+                print(
+                    f"  {channel}: F1={metrics.f1_score:.3f}, "
+                    f"P={metrics.precision:.3f}, R={metrics.recall:.3f}"
+                )
 
-            print(f"\nProcessing Performance:")
+            print("\nProcessing Performance:")
             for metric, value in summary.processing_performance.items():
                 print(f"  {metric}: {value:.3f}")
 
-            print(f"\nRecommendations:")
+            print("\nRecommendations:")
             for i, rec in enumerate(summary.recommendations, 1):
                 print(f"  {i}. {rec}")
 
@@ -990,7 +1137,7 @@ async def main():
                 print("\n✅ Benchmark passed! VAD performance meets targets.")
                 return 0
             else:
-                print(f"\n⚠️  Benchmark needs attention. F1 score below target (0.7).")
+                print("\n⚠️  Benchmark needs attention. F1 score below target (0.7).")
                 return 1
 
         except Exception as e:
@@ -1000,4 +1147,5 @@ async def main():
 
 if __name__ == "__main__":
     import sys
+
     sys.exit(asyncio.run(main()))

@@ -4,15 +4,15 @@ Kenneth Quick FM Test using available tools
 Tests SDRplay by trying different approaches
 """
 
-import subprocess
 import os
-import sys
+import subprocess
 import time
+
 
 def test_with_gqrx():
     """Configure GQRX for SDRplay"""
     print("\n📡 GQRX Configuration for SDRplay")
-    print("="*50)
+    print("=" * 50)
     print("\nGQRX is running. Please configure it manually:")
     print("\n1. Click the 'DSP' or settings icon (wrench/gear)")
     print("2. In 'Configure I/O devices' dialog:")
@@ -29,7 +29,8 @@ def test_with_gqrx():
     print("   - Set frequency: 89.700.000 Hz (89.7 MHz)")
     print("   - Mode: WFM (Wide FM) for broadcast")
     print("   - Filter width: ~200 kHz")
-    
+
+
 def create_test_script():
     """Create a test script for later use"""
     script = """#!/bin/bash
@@ -56,46 +57,49 @@ echo "1. Using SDRuno (Windows via Parallels/VMware)"
 echo "2. Linux VM with proper SDRplay support"
 echo "3. Building SoapySDRPlay from source"
 """
-    
-    path = "/Users/mattcarp/Documents/projects/rf-forensics-toolkit/test_sdrplay_bridge.sh"
-    with open(path, 'w') as f:
+
+    path = (
+        "/Users/mattcarp/Documents/projects/rf-forensics-toolkit/test_sdrplay_bridge.sh"
+    )
+    with open(path, "w") as f:
         f.write(script)
     os.chmod(path, 0o755)
     print(f"\n✅ Created test script: {path}")
 
+
 def main():
-    print("="*60)
+    print("=" * 60)
     print("🔬 KENNETH SDRplay Quick Test")
-    print("="*60)
-    
+    print("=" * 60)
+
     # Check GQRX is running
-    result = subprocess.run(['pgrep', '-x', 'gqrx'], 
-                          capture_output=True, text=True)
-    
+    result = subprocess.run(["pgrep", "-x", "gqrx"], capture_output=True, text=True)
+
     if result.stdout.strip():
         print("✅ GQRX is running")
         test_with_gqrx()
     else:
         print("❌ GQRX not running")
         print("\nStarting GQRX...")
-        subprocess.Popen(['open', '/Applications/Gqrx.app'])
+        subprocess.Popen(["open", "/Applications/Gqrx.app"])
         time.sleep(3)
         test_with_gqrx()
-    
+
     create_test_script()
-    
-    print("\n" + "="*60)
+
+    print("\n" + "=" * 60)
     print("🎯 ALTERNATIVE: Web-based SDR")
-    print("="*60)
+    print("=" * 60)
     print("\nWhile we work on local SDRplay support, try:")
     print("1. WebSDR: http://websdr.org")
     print("2. KiwiSDR: http://kiwisdr.com/public")
     print("3. OpenWebRX: https://www.receiverbook.de")
     print("\nLook for Malta or Mediterranean stations!")
-    
+
     print("\n💡 For your Kenneth project:")
     print("Consider using RTL-SDR dongles (~$30) which have")
     print("much better macOS compatibility than SDRplay.")
+
 
 if __name__ == "__main__":
     main()

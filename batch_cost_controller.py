@@ -9,31 +9,35 @@ Author: RF Digital Forensics Toolkit
 License: MIT
 """
 
+import json
+import logging
 import os
 import sys
-import json
-import time
-import logging
-from pathlib import Path
-from typing import Dict, List, Tuple, Optional, Any, Set
-from datetime import datetime, timedelta
-from dataclasses import dataclass, asdict
-from enum import Enum
 import threading
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from enum import Enum
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
 from dotenv import load_dotenv
 
 
 class ProcessingStrategy(Enum):
     """Available processing strategies."""
-    COST_OPTIMIZED = "cost_optimized"      # Minimize costs, process only high-impact files
-    QUALITY_OPTIMIZED = "quality_optimized"  # Maximize quality, ignore cost within budget
-    BALANCED = "balanced"                   # Balance cost and quality
-    EMERGENCY_ONLY = "emergency_only"       # Process only emergency communications
-    TIME_OPTIMIZED = "time_optimized"       # Optimize for processing speed
+
+    COST_OPTIMIZED = "cost_optimized"  # Minimize costs, process only high-impact files
+    QUALITY_OPTIMIZED = (
+        "quality_optimized"  # Maximize quality, ignore cost within budget
+    )
+    BALANCED = "balanced"  # Balance cost and quality
+    EMERGENCY_ONLY = "emergency_only"  # Process only emergency communications
+    TIME_OPTIMIZED = "time_optimized"  # Optimize for processing speed
 
 
 class BudgetType(Enum):
     """Budget time periods."""
+
     HOURLY = "hourly"
     DAILY = "daily"
     WEEKLY = "weekly"
@@ -44,6 +48,7 @@ class BudgetType(Enum):
 @dataclass
 class BudgetConfig:
     """Budget configuration for different time periods."""
+
     hourly_budget: float = 2.0
     daily_budget: float = 10.0
     weekly_budget: float = 50.0
@@ -55,6 +60,7 @@ class BudgetConfig:
 @dataclass
 class ProcessingDecision:
     """Decision about whether to process a file."""
+
     should_process: bool
     reason: str
     priority_score: float
@@ -66,6 +72,7 @@ class ProcessingDecision:
 @dataclass
 class CostRecord:
     """Record of processing costs."""
+
     timestamp: datetime
     file_path: str
     communication_type: str
@@ -79,6 +86,7 @@ class CostRecord:
 @dataclass
 class BudgetAlert:
     """Budget alert information."""
+
     alert_type: str  # 'warning', 'critical', 'exceeded'
     budget_type: BudgetType
     current_spending: float
@@ -119,7 +127,7 @@ class BatchCostController:
         self.current_pricing = {
             "base_rate": 0.016,  # $0.016 per second as documented
             "last_updated": datetime.now(),
-            "currency": "USD"
+            "currency": "USD",
         }
 
     def load_config(self, config_file: Optional[str]) -> Dict[str, Any]:
@@ -131,52 +139,52 @@ class BatchCostController:
                 "weekly_budget": 50.0,
                 "monthly_budget": 150.0,
                 "session_budget": 5.0,
-                "emergency_budget": 20.0
+                "emergency_budget": 20.0,
             },
             "quality_thresholds": {
-                "skip_high_quality": 0.85,        # Skip files already this good
-                "minimum_improvement": 0.15,      # Minimum expected improvement to process
-                "emergency_override": 0.05        # Process emergency even if low improvement
+                "skip_high_quality": 0.85,  # Skip files already this good
+                "minimum_improvement": 0.15,  # Minimum expected improvement to process
+                "emergency_override": 0.05,  # Process emergency even if low improvement
             },
             "cost_optimization": {
                 "batch_size_min": 5,
                 "batch_size_max": 50,
                 "batch_size_emergency": 100,
                 "cost_efficiency_threshold": 0.02,  # $/second minimum efficiency
-                "priority_cost_multiplier": 1.5    # Allow higher costs for high priority
+                "priority_cost_multiplier": 1.5,  # Allow higher costs for high priority
             },
             "alerts": {
-                "warning_threshold": 0.75,         # Alert at 75% of budget
-                "critical_threshold": 0.90,        # Critical alert at 90%
-                "auto_pause_threshold": 0.95       # Auto-pause at 95%
+                "warning_threshold": 0.75,  # Alert at 75% of budget
+                "critical_threshold": 0.90,  # Critical alert at 90%
+                "auto_pause_threshold": 0.95,  # Auto-pause at 95%
             },
             "processing_strategies": {
                 "cost_optimized": {
                     "max_cost_per_file": 0.30,
                     "quality_threshold": 0.60,
-                    "priority_boost": 1.2
+                    "priority_boost": 1.2,
                 },
                 "quality_optimized": {
                     "max_cost_per_file": 2.00,
                     "quality_threshold": 0.30,
-                    "priority_boost": 2.0
+                    "priority_boost": 2.0,
                 },
                 "balanced": {
                     "max_cost_per_file": 0.80,
                     "quality_threshold": 0.45,
-                    "priority_boost": 1.5
+                    "priority_boost": 1.5,
                 },
                 "emergency_only": {
                     "max_cost_per_file": 5.00,
                     "quality_threshold": 0.10,
-                    "priority_boost": 10.0
-                }
-            }
+                    "priority_boost": 10.0,
+                },
+            },
         }
 
         if config_file and Path(config_file).exists():
             try:
-                with open(config_file, 'r') as f:
+                with open(config_file, "r") as f:
                     user_config = json.load(f)
                 self._deep_merge_dict(default_config, user_config)
             except Exception as e:
@@ -194,15 +202,14 @@ class BatchCostController:
 
     def setup_logging(self):
         """Setup logging for cost control."""
-        log_file = self.data_dir / f"cost_control_{datetime.now().strftime('%Y%m%d')}.log"
+        log_file = (
+            self.data_dir / f"cost_control_{datetime.now().strftime('%Y%m%d')}.log"
+        )
 
         logging.basicConfig(
             level=logging.INFO,
-            format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-            handlers=[
-                logging.FileHandler(log_file),
-                logging.StreamHandler(sys.stdout)
-            ]
+            format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+            handlers=[logging.FileHandler(log_file), logging.StreamHandler(sys.stdout)],
         )
 
     def load_cost_history(self):
@@ -211,7 +218,7 @@ class BatchCostController:
 
         if history_file.exists():
             try:
-                with open(history_file, 'r') as f:
+                with open(history_file, "r") as f:
                     history_data = json.load(f)
 
                 self.cost_records = []
@@ -224,11 +231,13 @@ class BatchCostController:
                         estimated_cost=record_data["estimated_cost"],
                         processing_time=record_data["processing_time"],
                         quality_improvement=record_data.get("quality_improvement"),
-                        session_id=record_data["session_id"]
+                        session_id=record_data["session_id"],
                     )
                     self.cost_records.append(record)
 
-                self.logger.info(f"Loaded {len(self.cost_records)} historical cost records")
+                self.logger.info(
+                    f"Loaded {len(self.cost_records)} historical cost records"
+                )
 
             except Exception as e:
                 self.logger.error(f"Error loading cost history: {e}")
@@ -249,11 +258,11 @@ class BatchCostController:
                     "estimated_cost": record.estimated_cost,
                     "processing_time": record.processing_time,
                     "quality_improvement": record.quality_improvement,
-                    "session_id": record.session_id
+                    "session_id": record.session_id,
                 }
                 history_data.append(record_data)
 
-            with open(history_file, 'w') as f:
+            with open(history_file, "w") as f:
                 json.dump(history_data, f, indent=2, default=str)
 
         except Exception as e:
@@ -275,8 +284,11 @@ class BatchCostController:
             # For session budget, we only care about current session
             return 0.0
 
-        return sum(record.actual_cost for record in self.cost_records
-                  if record.timestamp >= cutoff)
+        return sum(
+            record.actual_cost
+            for record in self.cost_records
+            if record.timestamp >= cutoff
+        )
 
     def get_budget_status(self) -> Dict[str, Dict[str, float]]:
         """Get current budget status for all time periods."""
@@ -294,7 +306,9 @@ class BatchCostController:
                 "spending": spending,
                 "budget": budget_limit,
                 "remaining": max(0, budget_limit - spending),
-                "percentage_used": (spending / budget_limit) * 100 if budget_limit > 0 else 0
+                "percentage_used": (
+                    (spending / budget_limit) * 100 if budget_limit > 0 else 0
+                ),
             }
 
         return status
@@ -320,7 +334,7 @@ class BatchCostController:
                     budget_limit=budget,
                     percentage_used=percentage,
                     message=f"CRITICAL: {percentage:.1f}% of {period} budget used (${spending:.2f}/${budget:.2f})",
-                    timestamp=datetime.now()
+                    timestamp=datetime.now(),
                 )
                 new_alerts.append(alert)
 
@@ -332,18 +346,23 @@ class BatchCostController:
                     budget_limit=budget,
                     percentage_used=percentage,
                     message=f"WARNING: {percentage:.1f}% of {period} budget used (${spending:.2f}/${budget:.2f})",
-                    timestamp=datetime.now()
+                    timestamp=datetime.now(),
                 )
                 new_alerts.append(alert)
 
         # Update active alerts (remove old ones, add new ones)
-        self.active_alerts = [alert for alert in self.active_alerts
-                             if alert.timestamp > datetime.now() - timedelta(hours=1)]
+        self.active_alerts = [
+            alert
+            for alert in self.active_alerts
+            if alert.timestamp > datetime.now() - timedelta(hours=1)
+        ]
         self.active_alerts.extend(new_alerts)
 
         return new_alerts
 
-    def estimate_file_processing_cost(self, file_path: str, duration_seconds: float) -> float:
+    def estimate_file_processing_cost(
+        self, file_path: str, duration_seconds: float
+    ) -> float:
         """Estimate cost for processing a single file."""
         base_cost = duration_seconds * self.current_pricing["base_rate"]
 
@@ -359,13 +378,13 @@ class BatchCostController:
 
         # Estimate quality improvement based on communication type and historical data
         improvement_estimates = {
-            'coast_guard': 0.70,      # High improvement potential (emergency conditions)
-            'emergency': 0.75,        # Very high improvement potential
-            'bridge_to_bridge': 0.60, # Good improvement (engine noise)
-            'port_ops': 0.50,         # Moderate improvement
-            'marina': 0.40,           # Lower improvement (cleaner environment)
-            'aviation_atc': 0.55,     # Moderate to good improvement
-            'unknown': 0.45           # Conservative estimate
+            "coast_guard": 0.70,  # High improvement potential (emergency conditions)
+            "emergency": 0.75,  # Very high improvement potential
+            "bridge_to_bridge": 0.60,  # Good improvement (engine noise)
+            "port_ops": 0.50,  # Moderate improvement
+            "marina": 0.40,  # Lower improvement (cleaner environment)
+            "aviation_atc": 0.55,  # Moderate to good improvement
+            "unknown": 0.45,  # Conservative estimate
         }
 
         base_improvement = improvement_estimates.get(communication_type, 0.45)
@@ -374,32 +393,37 @@ class BatchCostController:
         file_path_lower = file_path.lower()
 
         # Autonomous captures tend to be noisier
-        if 'autonomous' in file_path_lower or 'rf_capture' in file_path_lower:
+        if "autonomous" in file_path_lower or "rf_capture" in file_path_lower:
             base_improvement += 0.10
 
         # Batch files might be pre-selected for quality
-        if 'batch' in file_path_lower:
+        if "batch" in file_path_lower:
             base_improvement -= 0.05
 
         # Emergency communications get higher improvement estimates
-        if any(term in file_path_lower for term in ['emergency', 'mayday', 'distress']):
+        if any(term in file_path_lower for term in ["emergency", "mayday", "distress"]):
             base_improvement = max(base_improvement, 0.70)
 
         return min(0.90, max(0.10, base_improvement))
 
-    def calculate_processing_priority(self, file_path: str, communication_type: str,
-                                    estimated_cost: float, quality_improvement: float,
-                                    strategy: ProcessingStrategy) -> float:
+    def calculate_processing_priority(
+        self,
+        file_path: str,
+        communication_type: str,
+        estimated_cost: float,
+        quality_improvement: float,
+        strategy: ProcessingStrategy,
+    ) -> float:
         """Calculate processing priority score for a file."""
         # Base priority based on communication type
         priority_map = {
-            'coast_guard': 100,
-            'emergency': 100,
-            'bridge_to_bridge': 80,
-            'aviation_atc': 75,
-            'port_ops': 60,
-            'marina': 40,
-            'unknown': 50
+            "coast_guard": 100,
+            "emergency": 100,
+            "bridge_to_bridge": 80,
+            "aviation_atc": 75,
+            "port_ops": 60,
+            "marina": 40,
+            "unknown": 50,
         }
 
         base_priority = priority_map.get(communication_type, 50)
@@ -415,23 +439,31 @@ class BatchCostController:
         cost_efficiency = quality_improvement / max(0.01, estimated_cost)
 
         # Emergency override
-        emergency_terms = ['emergency', 'mayday', 'distress', 'pan']
-        is_emergency = (communication_type in ['coast_guard', 'emergency'] or
-                       any(term in file_path.lower() for term in emergency_terms))
+        emergency_terms = ["emergency", "mayday", "distress", "pan"]
+        is_emergency = communication_type in ["coast_guard", "emergency"] or any(
+            term in file_path.lower() for term in emergency_terms
+        )
 
         if is_emergency:
             base_priority *= 2.0
 
         # Calculate final priority
-        priority_score = (base_priority * priority_boost * quality_factor * cost_efficiency)
+        priority_score = (
+            base_priority * priority_boost * quality_factor * cost_efficiency
+        )
 
         return min(1000.0, max(0.0, priority_score))
 
-    def make_processing_decisions(self, files_info: List[Dict[str, Any]],
-                                 strategy: ProcessingStrategy,
-                                 session_budget: Optional[float] = None) -> List[ProcessingDecision]:
+    def make_processing_decisions(
+        self,
+        files_info: List[Dict[str, Any]],
+        strategy: ProcessingStrategy,
+        session_budget: Optional[float] = None,
+    ) -> List[ProcessingDecision]:
         """Make processing decisions for a batch of files."""
-        self.logger.info(f"Making processing decisions for {len(files_info)} files using {strategy.value} strategy")
+        self.logger.info(
+            f"Making processing decisions for {len(files_info)} files using {strategy.value} strategy"
+        )
 
         if session_budget is None:
             session_budget = self.budget_config.session_budget
@@ -447,11 +479,17 @@ class BatchCostController:
 
             # Estimate costs and quality
             estimated_cost = self.estimate_file_processing_cost(file_path, duration)
-            quality_improvement = self.analyze_file_quality(file_path, communication_type)
+            quality_improvement = self.analyze_file_quality(
+                file_path, communication_type
+            )
 
             # Calculate priority
             priority_score = self.calculate_processing_priority(
-                file_path, communication_type, estimated_cost, quality_improvement, strategy
+                file_path,
+                communication_type,
+                estimated_cost,
+                quality_improvement,
+                strategy,
             )
 
             # Determine if file should be processed
@@ -468,15 +506,19 @@ class BatchCostController:
 
             elif quality_improvement < quality_threshold:
                 # Check for emergency override
-                emergency_terms = ['emergency', 'mayday', 'distress', 'pan']
-                is_emergency = (communication_type in ['coast_guard', 'emergency'] or
-                              any(term in file_path.lower() for term in emergency_terms))
+                emergency_terms = ["emergency", "mayday", "distress", "pan"]
+                is_emergency = communication_type in [
+                    "coast_guard",
+                    "emergency",
+                ] or any(term in file_path.lower() for term in emergency_terms)
 
                 if not is_emergency:
                     should_process = False
                     reason = f"Quality improvement too low: {quality_improvement:.2f} < {quality_threshold:.2f}"
                 else:
-                    reason = "Emergency override: processing despite low quality improvement"
+                    reason = (
+                        "Emergency override: processing despite low quality improvement"
+                    )
 
             decision = ProcessingDecision(
                 should_process=should_process,
@@ -484,7 +526,7 @@ class BatchCostController:
                 priority_score=priority_score,
                 estimated_cost=estimated_cost,
                 estimated_quality_improvement=quality_improvement,
-                processing_order=0  # Will be set after sorting
+                processing_order=0,  # Will be set after sorting
             )
             decisions.append(decision)
 
@@ -493,7 +535,9 @@ class BatchCostController:
         approved_decisions.sort(key=lambda d: d.priority_score, reverse=True)
 
         # Apply budget constraints
-        final_decisions = self.apply_budget_constraints(approved_decisions, session_budget)
+        final_decisions = self.apply_budget_constraints(
+            approved_decisions, session_budget
+        )
 
         # Set processing order
         for i, decision in enumerate(final_decisions):
@@ -503,12 +547,15 @@ class BatchCostController:
         rejected_decisions = [d for d in decisions if not d.should_process]
         all_decisions = final_decisions + rejected_decisions
 
-        self.logger.info(f"Processing decisions: {len(final_decisions)} approved, {len(rejected_decisions)} rejected")
+        self.logger.info(
+            f"Processing decisions: {len(final_decisions)} approved, {len(rejected_decisions)} rejected"
+        )
 
         return all_decisions
 
-    def apply_budget_constraints(self, decisions: List[ProcessingDecision],
-                                session_budget: float) -> List[ProcessingDecision]:
+    def apply_budget_constraints(
+        self, decisions: List[ProcessingDecision], session_budget: float
+    ) -> List[ProcessingDecision]:
         """Apply budget constraints to processing decisions."""
         # Check current budget status
         alerts = self.check_budget_alerts()
@@ -516,7 +563,9 @@ class BatchCostController:
         # Check if we should auto-pause due to budget
         for alert in alerts:
             if alert.alert_type == "critical" and alert.percentage_used >= 95:
-                self.logger.warning(f"Auto-pausing due to budget constraint: {alert.message}")
+                self.logger.warning(
+                    f"Auto-pausing due to budget constraint: {alert.message}"
+                )
                 return []  # Return no approved decisions
 
         # Calculate available budget considering all time periods
@@ -545,12 +594,17 @@ class BatchCostController:
                 decision.should_process = False
                 decision.reason = f"Budget constraint: would exceed available budget (${max_available:.3f})"
 
-        self.logger.info(f"Budget filtering: ${running_cost:.3f} total cost within ${max_available:.3f} budget")
+        self.logger.info(
+            f"Budget filtering: ${running_cost:.3f} total cost within ${max_available:.3f} budget"
+        )
 
         return approved_decisions
 
-    def optimize_batch_processing(self, decisions: List[ProcessingDecision],
-                                 target_batch_size: Optional[int] = None) -> List[List[ProcessingDecision]]:
+    def optimize_batch_processing(
+        self,
+        decisions: List[ProcessingDecision],
+        target_batch_size: Optional[int] = None,
+    ) -> List[List[ProcessingDecision]]:
         """Optimize batch processing by grouping decisions efficiently."""
         if target_batch_size is None:
             target_batch_size = self.config["cost_optimization"]["batch_size_min"]
@@ -569,12 +623,16 @@ class BatchCostController:
         current_batch_cost = 0.0
 
         max_batch_size = self.config["cost_optimization"]["batch_size_max"]
-        max_batch_cost = self.budget_config.session_budget * 0.3  # 30% of session budget per batch
+        max_batch_cost = (
+            self.budget_config.session_budget * 0.3
+        )  # 30% of session budget per batch
 
         for decision in approved_decisions:
             # Check if adding this decision would exceed batch limits
-            if (len(current_batch) >= max_batch_size or
-                current_batch_cost + decision.estimated_cost > max_batch_cost):
+            if (
+                len(current_batch) >= max_batch_size
+                or current_batch_cost + decision.estimated_cost > max_batch_cost
+            ):
 
                 if current_batch:
                     batches.append(current_batch)
@@ -598,10 +656,16 @@ class BatchCostController:
 
         return batches
 
-    def record_processing_cost(self, file_path: str, communication_type: str,
-                              estimated_cost: float, actual_cost: float,
-                              processing_time: float, quality_improvement: Optional[float],
-                              session_id: str):
+    def record_processing_cost(
+        self,
+        file_path: str,
+        communication_type: str,
+        estimated_cost: float,
+        actual_cost: float,
+        processing_time: float,
+        quality_improvement: Optional[float],
+        session_id: str,
+    ):
         """Record actual processing cost for tracking and optimization."""
         with self.processing_lock:
             record = CostRecord(
@@ -612,7 +676,7 @@ class BatchCostController:
                 estimated_cost=estimated_cost,
                 processing_time=processing_time,
                 quality_improvement=quality_improvement,
-                session_id=session_id
+                session_id=session_id,
             )
 
             self.cost_records.append(record)
@@ -623,8 +687,10 @@ class BatchCostController:
             for alert in new_alerts:
                 self.logger.warning(alert.message)
 
-            self.logger.info(f"Recorded cost: ${actual_cost:.3f} for {os.path.basename(file_path)} "
-                           f"({communication_type})")
+            self.logger.info(
+                f"Recorded cost: ${actual_cost:.3f} for {os.path.basename(file_path)} "
+                f"({communication_type})"
+            )
 
     def generate_cost_efficiency_report(self) -> Dict[str, Any]:
         """Generate comprehensive cost efficiency report."""
@@ -654,7 +720,7 @@ class BatchCostController:
                     "total_cost": 0.0,
                     "avg_cost": 0.0,
                     "avg_quality_improvement": 0.0,
-                    "quality_count": 0
+                    "quality_count": 0,
                 }
 
             stats = type_breakdown[comm_type]
@@ -663,9 +729,9 @@ class BatchCostController:
 
             if record.quality_improvement is not None:
                 stats["avg_quality_improvement"] = (
-                    (stats["avg_quality_improvement"] * stats["quality_count"] + record.quality_improvement) /
-                    (stats["quality_count"] + 1)
-                )
+                    stats["avg_quality_improvement"] * stats["quality_count"]
+                    + record.quality_improvement
+                ) / (stats["quality_count"] + 1)
                 stats["quality_count"] += 1
 
         # Calculate averages
@@ -693,7 +759,8 @@ class BatchCostController:
                 "cost_estimation_accuracy": 1.0 - avg_estimation_error,
                 "average_cost_per_file": total_actual_cost / max(1, total_records),
                 "total_processing_time_hours": total_processing_time / 3600,
-                "cost_per_hour": total_actual_cost / max(0.1, total_processing_time / 3600)
+                "cost_per_hour": total_actual_cost
+                / max(0.1, total_processing_time / 3600),
             },
             "communication_type_breakdown": type_breakdown,
             "budget_status": budget_status,
@@ -703,17 +770,21 @@ class BatchCostController:
                     "budget_period": alert.budget_type.value,
                     "message": alert.message,
                     "percentage_used": alert.percentage_used,
-                    "timestamp": alert.timestamp.isoformat()
+                    "timestamp": alert.timestamp.isoformat(),
                 }
                 for alert in self.active_alerts
             ],
             "daily_cost_trend": daily_costs,
-            "recommendations": self._generate_cost_recommendations(type_breakdown, budget_status)
+            "recommendations": self._generate_cost_recommendations(
+                type_breakdown, budget_status
+            ),
         }
 
         return report
 
-    def _generate_cost_recommendations(self, type_breakdown: Dict, budget_status: Dict) -> List[str]:
+    def _generate_cost_recommendations(
+        self, type_breakdown: Dict, budget_status: Dict
+    ) -> List[str]:
         """Generate cost optimization recommendations."""
         recommendations = []
 
@@ -737,7 +808,8 @@ class BatchCostController:
         # Quality vs cost recommendations
         if type_breakdown:
             low_roi_types = [
-                comm_type for comm_type, stats in type_breakdown.items()
+                comm_type
+                for comm_type, stats in type_breakdown.items()
                 if stats["avg_quality_improvement"] < 0.3 and stats["avg_cost"] > 0.5
             ]
 
@@ -747,35 +819,40 @@ class BatchCostController:
                 )
 
         if not recommendations:
-            recommendations.append("Cost management is optimal - continue current strategy")
+            recommendations.append(
+                "Cost management is optimal - continue current strategy"
+            )
 
         return recommendations
 
-    def export_cost_data(self, output_file: str, date_range: Optional[Tuple[datetime, datetime]] = None):
+    def export_cost_data(
+        self, output_file: str, date_range: Optional[Tuple[datetime, datetime]] = None
+    ):
         """Export cost data for external analysis."""
         records_to_export = self.cost_records
 
         if date_range:
             start_date, end_date = date_range
             records_to_export = [
-                r for r in self.cost_records
-                if start_date <= r.timestamp <= end_date
+                r for r in self.cost_records if start_date <= r.timestamp <= end_date
             ]
 
         export_data = []
         for record in records_to_export:
-            export_data.append({
-                "timestamp": record.timestamp.isoformat(),
-                "file_path": record.file_path,
-                "communication_type": record.communication_type,
-                "actual_cost": record.actual_cost,
-                "estimated_cost": record.estimated_cost,
-                "processing_time": record.processing_time,
-                "quality_improvement": record.quality_improvement,
-                "session_id": record.session_id
-            })
+            export_data.append(
+                {
+                    "timestamp": record.timestamp.isoformat(),
+                    "file_path": record.file_path,
+                    "communication_type": record.communication_type,
+                    "actual_cost": record.actual_cost,
+                    "estimated_cost": record.estimated_cost,
+                    "processing_time": record.processing_time,
+                    "quality_improvement": record.quality_improvement,
+                    "session_id": record.session_id,
+                }
+            )
 
-        with open(output_file, 'w') as f:
+        with open(output_file, "w") as f:
             json.dump(export_data, f, indent=2, default=str)
 
         self.logger.info(f"Exported {len(export_data)} cost records to {output_file}")
@@ -785,12 +862,20 @@ def main():
     """Main cost controller functionality."""
     import argparse
 
-    parser = argparse.ArgumentParser(description="Batch Cost Controller for ElevenLabs Processing")
+    parser = argparse.ArgumentParser(
+        description="Batch Cost Controller for ElevenLabs Processing"
+    )
     parser.add_argument("--config", help="Configuration file path")
-    parser.add_argument("--strategy", choices=[s.value for s in ProcessingStrategy],
-                       default="balanced", help="Processing strategy")
+    parser.add_argument(
+        "--strategy",
+        choices=[s.value for s in ProcessingStrategy],
+        default="balanced",
+        help="Processing strategy",
+    )
     parser.add_argument("--budget", type=float, help="Session budget override")
-    parser.add_argument("--report", action="store_true", help="Generate cost efficiency report")
+    parser.add_argument(
+        "--report", action="store_true", help="Generate cost efficiency report"
+    )
     parser.add_argument("--export", help="Export cost data to JSON file")
 
     args = parser.parse_args()
@@ -816,19 +901,23 @@ def main():
 
         # Load files from first batch file
         files_info = []
-        with open(batch_files[0], 'r') as f:
+        with open(batch_files[0], "r") as f:
             for line_num, line in enumerate(f, 1):
                 line = line.strip()
-                if line and not line.startswith('#'):
-                    files_info.append({
-                        "path": line.split('|')[0] if '|' in line else line,
-                        "communication_type": "maritime",  # Simplified
-                        "duration": 10.0  # Default estimate
-                    })
+                if line and not line.startswith("#"):
+                    files_info.append(
+                        {
+                            "path": line.split("|")[0] if "|" in line else line,
+                            "communication_type": "maritime",  # Simplified
+                            "duration": 10.0,  # Default estimate
+                        }
+                    )
 
         # Make processing decisions
         strategy = ProcessingStrategy(args.strategy)
-        decisions = controller.make_processing_decisions(files_info, strategy, args.budget)
+        decisions = controller.make_processing_decisions(
+            files_info, strategy, args.budget
+        )
 
         # Display results
         approved = [d for d in decisions if d.should_process]
@@ -845,13 +934,18 @@ def main():
 
             print("\nTop 5 approved files:")
             for i, decision in enumerate(approved[:5], 1):
-                file_name = os.path.basename(files_info[decisions.index(decision)]["path"])
-                print(f"  {i}. {file_name} - ${decision.estimated_cost:.3f} "
-                      f"(priority: {decision.priority_score:.1f})")
+                file_name = os.path.basename(
+                    files_info[decisions.index(decision)]["path"]
+                )
+                print(
+                    f"  {i}. {file_name} - ${decision.estimated_cost:.3f} "
+                    f"(priority: {decision.priority_score:.1f})"
+                )
 
     except Exception as e:
         print(f"❌ Cost controller error: {e}")
         import traceback
+
         traceback.print_exc()
         sys.exit(1)
 

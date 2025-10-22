@@ -4,11 +4,9 @@ FM Station Scanner for Malta
 Uses Python to scan FM band and find active stations
 """
 
-import numpy as np
 import subprocess
-import os
 import sys
-from datetime import datetime
+
 
 print("=" * 60)
 print("   🎭 MALTA FM STATION SCANNER")
@@ -21,7 +19,7 @@ malta_stations = {
     89.7: "Radio Malta",
     91.0: "Calypso Radio (Gozo)",
     92.4: "Vibe FM",
-    93.7: "Radio Malta 2", 
+    93.7: "Radio Malta 2",
     94.5: "Campus FM",
     97.0: "Smash Radio",
     98.9: "Kiss FM",
@@ -30,7 +28,7 @@ malta_stations = {
     103.5: "Magic Malta",
     103.7: "Magic Malta",  # Your favorite!
     105.2: "RTK 103",
-    106.0: "ONE Radio"
+    106.0: "ONE Radio",
 }
 
 print("📻 Known Malta FM Stations:")
@@ -39,8 +37,8 @@ for freq, name in sorted(malta_stations.items()):
 print()
 
 # Check HackRF connection
-result = subprocess.run(['hackrf_info'], capture_output=True, text=True)
-if 'Found HackRF' not in result.stdout:
+result = subprocess.run(["hackrf_info"], capture_output=True, text=True)
+if "Found HackRF" not in result.stdout:
     print("❌ HackRF not detected! Please connect it.")
     sys.exit(1)
 
@@ -144,7 +142,7 @@ except KeyboardInterrupt:
 """
 
 # Save the listening script
-with open('/tmp/listen_malta_fm.py', 'w') as f:
+with open("/tmp/listen_malta_fm.py", "w") as f:
     f.write(listen_script)
 
 print("📝 Created listening script: /tmp/listen_malta_fm.py")
@@ -154,7 +152,7 @@ print("🎉 Scan complete!")
 print()
 print("For best results without permission issues:")
 print("1. Open SDR++ application")
-print("2. Select HackRF as source")  
+print("2. Select HackRF as source")
 print("3. Tune to 103.7 MHz (Magic Malta)")
 print("4. Set bandwidth to 200 kHz")
 print("5. Use FM demodulation mode")

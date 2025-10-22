@@ -4,13 +4,12 @@ Kenneth SDRplay Live Interface
 Real-time SDRplay RSPdx-R2 integration for Malta RF monitoring
 """
 
-import subprocess
 import json
-import time
-import threading
+import subprocess
 import sys
+import time
 from datetime import datetime
-from pathlib import Path
+
 
 class KennethSDRplay:
     def __init__(self):
@@ -37,8 +36,9 @@ class KennethSDRplay:
     def verify_hardware(self):
         """Verify SDRplay hardware is available"""
         try:
-            result = subprocess.run(['SoapySDRUtil', '--find'],
-                                  capture_output=True, text=True, timeout=5)
+            result = subprocess.run(
+                ["SoapySDRUtil", "--find"], capture_output=True, text=True, timeout=5
+            )
 
             if result.returncode == 0 and self.device_serial in result.stdout:
                 print(f"✅ SDRplay RSPdx-R2 ({self.device_serial}) detected")
@@ -59,10 +59,10 @@ class KennethSDRplay:
         print(f"📡 Tuning to {freq_mhz:.3f} MHz")
 
         # Check if this is a Malta frequency
-        for name, details in self.config['malta_frequencies'].items():
-            if abs(details['freq'] - freq_hz) < 1000:  # Within 1kHz
+        for name, details in self.config["malta_frequencies"].items():
+            if abs(details["freq"] - freq_hz) < 1000:  # Within 1kHz
                 print(f"🇲🇹 Malta Frequency: {details['name']} ({details['mode']})")
-                if details['priority'] == 'critical':
+                if details["priority"] == "critical":
                     print("🚨 EMERGENCY FREQUENCY - High Priority Monitoring")
                 break
 
@@ -76,7 +76,7 @@ class KennethSDRplay:
 
     def start_monitoring_marine_ch16(self):
         """Start monitoring Marine Channel 16 (Emergency)"""
-        marine_freq = self.config['malta_frequencies']['marine_emergency']['freq']
+        marine_freq = self.config["malta_frequencies"]["marine_emergency"]["freq"]
 
         print("\n🚢 Starting Marine Channel 16 Emergency Monitoring")
         print("=" * 50)
@@ -103,24 +103,24 @@ class KennethSDRplay:
     def scan_malta_emergency_frequencies(self):
         """Scan all Malta emergency frequencies"""
         emergency_freqs = [
-            ('marine_emergency', 'Marine CH16'),
-            ('aviation_emergency', 'Aviation Guard'),
-            ('coast_guard', 'DSC Channel 70')
+            ("marine_emergency", "Marine CH16"),
+            ("aviation_emergency", "Aviation Guard"),
+            ("coast_guard", "DSC Channel 70"),
         ]
 
         print("\n🚨 Malta Emergency Frequency Scan")
         print("=" * 40)
 
         for freq_key, display_name in emergency_freqs:
-            freq_hz = self.config['malta_frequencies'][freq_key]['freq']
-            mode = self.config['malta_frequencies'][freq_key]['mode']
+            freq_hz = self.config["malta_frequencies"][freq_key]["freq"]
+            mode = self.config["malta_frequencies"][freq_key]["mode"]
 
             print(f"📡 Scanning {display_name} ({freq_hz/1e6:.3f} MHz, {mode})")
             self.tune_frequency(freq_hz)
 
             # Simulate quick scan (real implementation would analyze signal)
             time.sleep(1)
-            print(f"  Status: Monitoring...")
+            print("  Status: Monitoring...")
 
         print("✅ Emergency frequency scan complete")
 
@@ -132,7 +132,7 @@ class KennethSDRplay:
             "gain_db": self.current_gain,
             "sample_rate_msps": self.sample_rate / 1e6,
             "streaming": self.is_streaming,
-            "timestamp": datetime.now().isoformat()
+            "timestamp": datetime.now().isoformat(),
         }
 
     def show_malta_frequencies(self):
@@ -141,24 +141,31 @@ class KennethSDRplay:
         print("=" * 50)
 
         categories = {
-            'Emergency': ['marine_emergency', 'aviation_emergency', 'coast_guard'],
-            'Maritime': ['marine_emergency', 'coast_guard', 'ais_a', 'ais_b'],
-            'Aviation': ['aviation_emergency', 'malta_atis']
+            "Emergency": ["marine_emergency", "aviation_emergency", "coast_guard"],
+            "Maritime": ["marine_emergency", "coast_guard", "ais_a", "ais_b"],
+            "Aviation": ["aviation_emergency", "malta_atis"],
         }
 
         for category, freq_keys in categories.items():
             print(f"\n{category.upper()}:")
             for freq_key in freq_keys:
-                if freq_key in self.config['malta_frequencies']:
-                    details = self.config['malta_frequencies'][freq_key]
-                    freq_mhz = details['freq'] / 1e6
+                if freq_key in self.config["malta_frequencies"]:
+                    details = self.config["malta_frequencies"][freq_key]
+                    freq_mhz = details["freq"] / 1e6
 
-                    if category == 'Emergency' and details['priority'] == 'critical':
-                        print(f"  🚨 {details['name']}: {freq_mhz:.3f} MHz ({details['mode']})")
-                    elif category == 'Maritime':
-                        print(f"  🚢 {details['name']}: {freq_mhz:.3f} MHz ({details['mode']})")
-                    elif category == 'Aviation':
-                        print(f"  ✈️  {details['name']}: {freq_mhz:.3f} MHz ({details['mode']})")
+                    if category == "Emergency" and details["priority"] == "critical":
+                        print(
+                            f"  🚨 {details['name']}: {freq_mhz:.3f} MHz ({details['mode']})"
+                        )
+                    elif category == "Maritime":
+                        print(
+                            f"  🚢 {details['name']}: {freq_mhz:.3f} MHz ({details['mode']})"
+                        )
+                    elif category == "Aviation":
+                        print(
+                            f"  ✈️  {details['name']}: {freq_mhz:.3f} MHz ({details['mode']})"
+                        )
+
 
 def main():
     """Main Kenneth SDRplay Interface"""
@@ -175,7 +182,7 @@ def main():
         print("💡 Check: USB connection, drivers, device conflicts")
         sys.exit(1)
 
-    print(f"\n🎯 Current Status:")
+    print("\n🎯 Current Status:")
     status = kenneth.get_status()
     for key, value in status.items():
         print(f"  {key}: {value}")
@@ -193,14 +200,14 @@ def main():
         try:
             choice = input("\nEnter choice (1-4): ").strip()
 
-            if choice == '1':
+            if choice == "1":
                 kenneth.start_monitoring_marine_ch16()
-            elif choice == '2':
+            elif choice == "2":
                 kenneth.scan_malta_emergency_frequencies()
-            elif choice == '3':
+            elif choice == "3":
                 status = kenneth.get_status()
                 print(json.dumps(status, indent=2))
-            elif choice == '4':
+            elif choice == "4":
                 print("👋 Goodbye from Kenneth!")
                 break
             else:
@@ -211,6 +218,7 @@ def main():
             break
         except Exception as e:
             print(f"❌ Error: {e}")
+
 
 if __name__ == "__main__":
     main()

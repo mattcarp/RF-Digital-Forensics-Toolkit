@@ -2,7 +2,6 @@
 """Debug what's in the isolated file"""
 
 import subprocess
-import json
 
 # Get detailed info about both files
 print("🔍 Analyzing audio files...\n")
@@ -23,4 +22,6 @@ print()
 # Try to get any text/metadata from the MP3
 print("Checking for ID3 tags or metadata in isolated file:")
 print("-" * 40)
-subprocess.run(["ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", isolated])
+subprocess.run(
+    ["ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", isolated]
+)

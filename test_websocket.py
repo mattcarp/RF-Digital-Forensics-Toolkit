@@ -1,7 +1,8 @@
-
 import asyncio
-import websockets
 import json
+
+import websockets
+
 
 async def test():
     try:
@@ -14,6 +15,7 @@ async def test():
     except Exception as e:
         print(f"Error: {e}")
         return False
+
 
 result = asyncio.run(test())
 exit(0 if result else 1)

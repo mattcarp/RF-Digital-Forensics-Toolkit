@@ -5,16 +5,18 @@ Clear file naming and side-by-side playback
 """
 
 from dotenv import load_dotenv
+
 load_dotenv()
 import os
-import requests
-from pathlib import Path
-import soundfile as sf
-import numpy as np
 import subprocess
 import time
+from pathlib import Path
 
-api_key = os.getenv('ELEVENLABS_API_KEY')
+import numpy as np
+import requests
+import soundfile as sf
+
+api_key = os.getenv("ELEVENLABS_API_KEY")
 
 # Test with our best capture - 91.1 MHz Italian with low noise
 original_file = Path("capture_91_1MHz.wav")
@@ -32,8 +34,9 @@ print(f"Sample rate: {sample_rate} Hz\n")
 # Prepare for API
 audio_16bit = np.clip(audio_data * 32767, -32768, 32767).astype(np.int16)
 import io
+
 buffer = io.BytesIO()
-sf.write(buffer, audio_16bit, sample_rate, format='WAV')
+sf.write(buffer, audio_16bit, sample_rate, format="WAV")
 buffer.seek(0)
 audio_bytes = buffer.read()
 
@@ -49,22 +52,22 @@ response = requests.post(url, headers=headers, files=files, data=data, timeout=6
 if response.status_code == 200:
     # Save with clear naming
     isolated_file = Path("91_1MHz_AFTER_elevenlabs.mp3")
-    with open(isolated_file, 'wb') as f:
+    with open(isolated_file, "wb") as f:
         f.write(response.content)
     print(f"✅ Saved: {isolated_file.name}\n")
-    
+
     # Play BEFORE
     print("🔊 PLAYING BEFORE (Original Italian radio):")
     print(f"   File: {original_file.name}")
     subprocess.run(f"afplay {original_file}", shell=True)
-    
+
     time.sleep(1)
-    
+
     # Play AFTER
     print("\n🔊 PLAYING AFTER (ElevenLabs 'isolated'):")
     print(f"   File: {isolated_file.name}")
     subprocess.run(f"afplay {isolated_file}", shell=True)
-    
+
     print("\n❓ Does the AFTER file:")
     print("   - Sound like isolated Italian speech from the radio?")
     print("   - Sound completely different/unrelated?")

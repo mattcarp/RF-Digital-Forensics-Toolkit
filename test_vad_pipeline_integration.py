@@ -11,21 +11,21 @@ References:
 - maritime_aviation_capture.py: RF capture methodology
 """
 
-import sys
-import os
-import json
-import time
-import logging
 import asyncio
-import tempfile
+import json
+import logging
+import os
 import shutil
+import sys
+import tempfile
+import time
+from dataclasses import asdict, dataclass
+from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Any
-from dataclasses import dataclass, asdict
-from contextlib import asynccontextmanager
+from typing import Any, Dict, List, Optional, Tuple
+
 import numpy as np
 import scipy.io.wavfile as wavfile
-from datetime import datetime
 
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -36,14 +36,15 @@ from maritime_aviation_capture import MaritimeAviationCapture
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
+
 
 @dataclass
 class VADTestResult:
     """Test result for VAD pipeline validation"""
+
     test_name: str
     frequency: float
     duration: float
@@ -57,9 +58,11 @@ class VADTestResult:
     error_message: Optional[str]
     metadata: Dict[str, Any]
 
+
 @dataclass
 class PipelineTestSummary:
     """Summary of complete pipeline test results"""
+
     total_tests: int
     successful_tests: int
     failed_tests: int
@@ -70,6 +73,7 @@ class PipelineTestSummary:
     test_results: List[VADTestResult]
     timestamp: str
 
+
 class VADPipelineIntegrationTest:
     """Comprehensive VAD pipeline integration testing"""
 
@@ -79,7 +83,7 @@ class VADPipelineIntegrationTest:
         "Ch09_Calling": 156.450,
         "Ch13_Navigation": 156.650,
         "Ch12_Port": 156.600,
-        "Ch06_Safety": 156.300
+        "Ch06_Safety": 156.300,
     }
 
     # Test configuration parameters
@@ -90,7 +94,7 @@ class VADPipelineIntegrationTest:
         "vad_threshold": 0.5,
         "enable_elevenlabs": True,
         "quality_preset": "STANDARD",
-        "max_retries": 3
+        "max_retries": 3,
     }
 
     def __init__(self, test_config: Optional[Dict] = None):
@@ -101,7 +105,9 @@ class VADPipelineIntegrationTest:
 
         # Initialize components
         self.voice_hunter = AutonomousVoiceHunter()
-        self.elevenlabs_processor = ElevenLabsProcessor() if self.config["enable_elevenlabs"] else None
+        self.elevenlabs_processor = (
+            ElevenLabsProcessor() if self.config["enable_elevenlabs"] else None
+        )
         self.maritime_capture = None  # Initialize when needed
 
         logger.info(f"VAD Pipeline Test initialized with config: {self.config}")
@@ -136,8 +142,13 @@ class VADPipelineIntegrationTest:
             logger.warning(f"Hardware test failed: {e}")
             return False
 
-    def generate_test_audio(self, frequency: float, duration: float,
-                          add_voice: bool = True, noise_level: float = 0.1) -> str:
+    def generate_test_audio(
+        self,
+        frequency: float,
+        duration: float,
+        add_voice: bool = True,
+        noise_level: float = 0.1,
+    ) -> str:
         """Generate test audio file with optional voice and noise"""
         sample_rate = self.config["sample_rate"]
         t = np.linspace(0, duration, int(sample_rate * duration))
@@ -147,7 +158,9 @@ class VADPipelineIntegrationTest:
 
         # Add voice-like modulation if requested
         if add_voice:
-            voice_freq = 300 + 200 * np.sin(2 * np.pi * 3 * t)  # Voice-like frequency modulation
+            voice_freq = 300 + 200 * np.sin(
+                2 * np.pi * 3 * t
+            )  # Voice-like frequency modulation
             signal += 0.7 * np.sin(2 * np.pi * voice_freq * t)
 
         # Add noise
@@ -163,7 +176,9 @@ class VADPipelineIntegrationTest:
 
         return str(filename)
 
-    async def capture_real_audio(self, frequency: float, duration: float) -> Optional[str]:
+    async def capture_real_audio(
+        self, frequency: float, duration: float
+    ) -> Optional[str]:
         """Capture real audio from RF hardware"""
         if not self.maritime_capture:
             return None
@@ -175,7 +190,9 @@ class VADPipelineIntegrationTest:
 
             if audio_data is not None:
                 # Save to file
-                filename = self.temp_dir / f"real_capture_{frequency:.3f}MHz_{duration}s.wav"
+                filename = (
+                    self.temp_dir / f"real_capture_{frequency:.3f}MHz_{duration}s.wav"
+                )
                 wavfile.write(str(filename), self.config["sample_rate"], audio_data)
                 return str(filename)
 
@@ -198,8 +215,11 @@ class VADPipelineIntegrationTest:
 
             # Estimate noise as the standard deviation of high-frequency components
             from scipy import signal as scipy_signal
+
             _, _, spectrogram = scipy_signal.spectrogram(data, sample_rate)
-            high_freq_power = np.mean(spectrogram[-len(spectrogram)//4:, :])  # Top 25% of frequencies
+            high_freq_power = np.mean(
+                spectrogram[-len(spectrogram) // 4 :, :]
+            )  # Top 25% of frequencies
             noise_estimate = np.sqrt(high_freq_power)
 
             # Calculate SNR in dB
@@ -220,9 +240,7 @@ class VADPipelineIntegrationTest:
 
             # Process with ElevenLabs
             result = await self.elevenlabs_processor.process_audio(
-                audio_file,
-                str(processed_file),
-                quality=self.config["quality_preset"]
+                audio_file, str(processed_file), quality=self.config["quality_preset"]
             )
 
             if result and Path(processed_file).exists():
@@ -249,8 +267,9 @@ class VADPipelineIntegrationTest:
             logger.warning(f"VAD analysis failed for {audio_file}: {e}")
             return 0.0, False
 
-    async def test_single_frequency(self, freq_name: str, frequency: float,
-                                  use_real_capture: bool = True) -> VADTestResult:
+    async def test_single_frequency(
+        self, freq_name: str, frequency: float, use_real_capture: bool = True
+    ) -> VADTestResult:
         """Test VAD pipeline for a single frequency"""
         start_time = time.time()
 
@@ -259,20 +278,26 @@ class VADPipelineIntegrationTest:
 
             # 1. Capture or generate audio
             if use_real_capture:
-                raw_audio_file = await self.capture_real_audio(frequency, self.config["capture_duration"])
+                raw_audio_file = await self.capture_real_audio(
+                    frequency, self.config["capture_duration"]
+                )
             else:
                 raw_audio_file = None
 
             # Fallback to generated audio if real capture failed
             if not raw_audio_file:
-                raw_audio_file = self.generate_test_audio(frequency, self.config["capture_duration"])
+                raw_audio_file = self.generate_test_audio(
+                    frequency, self.config["capture_duration"]
+                )
                 logger.info(f"Using generated audio for {freq_name}")
 
             # 2. Calculate initial SNR
             snr_raw = self.calculate_snr(raw_audio_file)
 
             # 3. Run VAD on raw audio
-            vad_score_raw, voice_detected_raw = await self.run_vad_analysis(raw_audio_file)
+            vad_score_raw, voice_detected_raw = await self.run_vad_analysis(
+                raw_audio_file
+            )
 
             # 4. Process with ElevenLabs (if enabled)
             processed_audio_file = await self.process_with_elevenlabs(raw_audio_file)
@@ -283,7 +308,9 @@ class VADPipelineIntegrationTest:
                 snr_improvement = snr_processed - snr_raw
 
                 # 6. Run VAD on processed audio
-                vad_score_processed, voice_detected_processed = await self.run_vad_analysis(processed_audio_file)
+                vad_score_processed, voice_detected_processed = (
+                    await self.run_vad_analysis(processed_audio_file)
+                )
             else:
                 # No processing - use raw results
                 snr_processed = snr_raw
@@ -311,12 +338,14 @@ class VADPipelineIntegrationTest:
                     "snr_processed": snr_processed,
                     "used_real_capture": bool(use_real_capture and raw_audio_file),
                     "elevenlabs_enabled": self.config["enable_elevenlabs"],
-                    "quality_preset": self.config["quality_preset"]
-                }
+                    "quality_preset": self.config["quality_preset"],
+                },
             )
 
-            logger.info(f"Test completed for {freq_name}: VAD {vad_score_raw:.3f}→{vad_score_processed:.3f}, "
-                       f"SNR improvement: {snr_improvement:.1f}dB")
+            logger.info(
+                f"Test completed for {freq_name}: VAD {vad_score_raw:.3f}→{vad_score_processed:.3f}, "
+                f"SNR improvement: {snr_improvement:.1f}dB"
+            )
 
             return result
 
@@ -336,10 +365,12 @@ class VADPipelineIntegrationTest:
                 snr_improvement=None,
                 success=False,
                 error_message=str(e),
-                metadata={}
+                metadata={},
             )
 
-    async def run_malta_maritime_tests(self, use_real_hardware: bool = True) -> List[VADTestResult]:
+    async def run_malta_maritime_tests(
+        self, use_real_hardware: bool = True
+    ) -> List[VADTestResult]:
         """Run tests on Malta maritime frequencies"""
         results = []
 
@@ -347,7 +378,9 @@ class VADPipelineIntegrationTest:
 
         for freq_name, frequency in self.MALTA_MARITIME_FREQUENCIES.items():
             try:
-                result = await self.test_single_frequency(freq_name, frequency, use_real_hardware)
+                result = await self.test_single_frequency(
+                    freq_name, frequency, use_real_hardware
+                )
                 results.append(result)
                 self.test_results.append(result)
 
@@ -366,7 +399,7 @@ class VADPipelineIntegrationTest:
             ("High_Noise_Test", 156.800, {"noise_level": 0.5, "add_voice": True}),
             ("No_Voice_Test", 156.450, {"noise_level": 0.1, "add_voice": False}),
             ("Weak_Signal_Test", 156.650, {"noise_level": 0.3, "add_voice": True}),
-            ("Clean_Voice_Test", 156.300, {"noise_level": 0.05, "add_voice": True})
+            ("Clean_Voice_Test", 156.300, {"noise_level": 0.05, "add_voice": True}),
         ]
 
         results = []
@@ -375,22 +408,26 @@ class VADPipelineIntegrationTest:
             try:
                 # Generate specific test audio
                 test_audio = self.generate_test_audio(
-                    frequency,
-                    self.config["capture_duration"],
-                    **params
+                    frequency, self.config["capture_duration"], **params
                 )
 
                 start_time = time.time()
 
                 # Run VAD on original
-                vad_score_raw, voice_detected_raw = await self.run_vad_analysis(test_audio)
+                vad_score_raw, voice_detected_raw = await self.run_vad_analysis(
+                    test_audio
+                )
 
                 # Process with ElevenLabs
                 processed_audio = await self.process_with_elevenlabs(test_audio)
 
                 if processed_audio:
-                    vad_score_processed, voice_detected_processed = await self.run_vad_analysis(processed_audio)
-                    snr_improvement = self.calculate_snr(processed_audio) - self.calculate_snr(test_audio)
+                    vad_score_processed, voice_detected_processed = (
+                        await self.run_vad_analysis(processed_audio)
+                    )
+                    snr_improvement = self.calculate_snr(
+                        processed_audio
+                    ) - self.calculate_snr(test_audio)
                 else:
                     vad_score_processed = vad_score_raw
                     voice_detected_processed = voice_detected_raw
@@ -410,7 +447,7 @@ class VADPipelineIntegrationTest:
                     snr_improvement=snr_improvement,
                     success=True,
                     error_message=None,
-                    metadata={**params, "scenario_type": "synthetic"}
+                    metadata={**params, "scenario_type": "synthetic"},
                 )
 
                 results.append(result)
@@ -435,24 +472,28 @@ class VADPipelineIntegrationTest:
                 average_processing_time=0.0,
                 malta_specific_results={},
                 test_results=[],
-                timestamp=datetime.now().isoformat()
+                timestamp=datetime.now().isoformat(),
             )
 
         successful_results = [r for r in self.test_results if r.success]
 
         # Calculate averages
         if successful_results:
-            avg_vad_improvement = np.mean([
-                r.vad_score_processed - r.vad_score_raw
-                for r in successful_results
-            ])
+            avg_vad_improvement = np.mean(
+                [r.vad_score_processed - r.vad_score_raw for r in successful_results]
+            )
 
-            avg_snr_improvement = np.mean([
-                r.snr_improvement for r in successful_results
-                if r.snr_improvement is not None
-            ])
+            avg_snr_improvement = np.mean(
+                [
+                    r.snr_improvement
+                    for r in successful_results
+                    if r.snr_improvement is not None
+                ]
+            )
 
-            avg_processing_time = np.mean([r.processing_time for r in successful_results])
+            avg_processing_time = np.mean(
+                [r.processing_time for r in successful_results]
+            )
         else:
             avg_vad_improvement = 0.0
             avg_snr_improvement = 0.0
@@ -465,9 +506,10 @@ class VADPipelineIntegrationTest:
             if malta_tests:
                 result = malta_tests[0]  # Take first result
                 malta_results[freq_name] = {
-                    "vad_improvement": result.vad_score_processed - result.vad_score_raw,
+                    "vad_improvement": result.vad_score_processed
+                    - result.vad_score_raw,
                     "snr_improvement": result.snr_improvement or 0.0,
-                    "voice_detected": result.voice_detected_processed
+                    "voice_detected": result.voice_detected_processed,
                 }
 
         return PipelineTestSummary(
@@ -479,7 +521,7 @@ class VADPipelineIntegrationTest:
             average_processing_time=float(avg_processing_time),
             malta_specific_results=malta_results,
             test_results=self.test_results,
-            timestamp=datetime.now().isoformat()
+            timestamp=datetime.now().isoformat(),
         )
 
     def export_results(self, output_file: str) -> bool:
@@ -490,7 +532,7 @@ class VADPipelineIntegrationTest:
             # Convert to serializable format
             output_data = asdict(summary)
 
-            with open(output_file, 'w') as f:
+            with open(output_file, "w") as f:
                 json.dump(output_data, f, indent=2, default=str)
 
             logger.info(f"Test results exported to: {output_file}")
@@ -500,9 +542,13 @@ class VADPipelineIntegrationTest:
             logger.error(f"Failed to export results: {e}")
             return False
 
-    async def run_comprehensive_test(self, test_scenario: str = "standard") -> PipelineTestSummary:
+    async def run_comprehensive_test(
+        self, test_scenario: str = "standard"
+    ) -> PipelineTestSummary:
         """Run comprehensive VAD pipeline test"""
-        logger.info(f"Starting comprehensive VAD pipeline test - scenario: {test_scenario}")
+        logger.info(
+            f"Starting comprehensive VAD pipeline test - scenario: {test_scenario}"
+        )
 
         # Test hardware availability
         hardware_available = await self.test_hardware_availability()
@@ -517,7 +563,9 @@ class VADPipelineIntegrationTest:
         # Generate and return summary
         summary = self.generate_test_summary()
 
-        logger.info(f"Test completed: {summary.successful_tests}/{summary.total_tests} successful")
+        logger.info(
+            f"Test completed: {summary.successful_tests}/{summary.total_tests} successful"
+        )
         logger.info(f"Average VAD improvement: {summary.average_vad_improvement:.3f}")
         logger.info(f"Average SNR improvement: {summary.average_snr_improvement:.1f}dB")
 
@@ -529,21 +577,31 @@ async def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="VAD Pipeline Integration Test")
-    parser.add_argument("--scenario", choices=["quick", "standard", "extended"],
-                       default="standard", help="Test scenario to run")
-    parser.add_argument("--output", type=str, default="vad_pipeline_test_results.json",
-                       help="Output file for test results")
-    parser.add_argument("--no-elevenlabs", action="store_true",
-                       help="Disable ElevenLabs processing")
-    parser.add_argument("--duration", type=int, default=30,
-                       help="Capture duration in seconds")
+    parser.add_argument(
+        "--scenario",
+        choices=["quick", "standard", "extended"],
+        default="standard",
+        help="Test scenario to run",
+    )
+    parser.add_argument(
+        "--output",
+        type=str,
+        default="vad_pipeline_test_results.json",
+        help="Output file for test results",
+    )
+    parser.add_argument(
+        "--no-elevenlabs", action="store_true", help="Disable ElevenLabs processing"
+    )
+    parser.add_argument(
+        "--duration", type=int, default=30, help="Capture duration in seconds"
+    )
 
     args = parser.parse_args()
 
     # Configure test
     test_config = {
         "capture_duration": args.duration,
-        "enable_elevenlabs": not args.no_elevenlabs
+        "enable_elevenlabs": not args.no_elevenlabs,
     }
 
     if args.scenario == "quick":
@@ -560,23 +618,27 @@ async def main():
             test_runner.export_results(args.output)
 
             # Print summary
-            print("\n" + "="*60)
+            print("\n" + "=" * 60)
             print("VAD PIPELINE INTEGRATION TEST SUMMARY")
-            print("="*60)
+            print("=" * 60)
             print(f"Test Scenario: {args.scenario}")
             print(f"Total Tests: {summary.total_tests}")
             print(f"Successful: {summary.successful_tests}")
             print(f"Failed: {summary.failed_tests}")
-            print(f"Success Rate: {summary.successful_tests/summary.total_tests*100:.1f}%")
+            print(
+                f"Success Rate: {summary.successful_tests/summary.total_tests*100:.1f}%"
+            )
             print(f"Average VAD Improvement: {summary.average_vad_improvement:.3f}")
             print(f"Average SNR Improvement: {summary.average_snr_improvement:.1f}dB")
             print(f"Average Processing Time: {summary.average_processing_time:.2f}s")
 
-            print(f"\nMalta Maritime Results:")
+            print("\nMalta Maritime Results:")
             for freq_name, results in summary.malta_specific_results.items():
-                print(f"  {freq_name}: VAD +{results['vad_improvement']:.3f}, "
-                      f"SNR +{results['snr_improvement']:.1f}dB, "
-                      f"Voice: {'Yes' if results['voice_detected'] else 'No'}")
+                print(
+                    f"  {freq_name}: VAD +{results['vad_improvement']:.3f}, "
+                    f"SNR +{results['snr_improvement']:.1f}dB, "
+                    f"Voice: {'Yes' if results['voice_detected'] else 'No'}"
+                )
 
             print(f"\nResults exported to: {args.output}")
 
@@ -595,4 +657,5 @@ async def main():
 
 if __name__ == "__main__":
     import sys
+
     sys.exit(asyncio.run(main()))

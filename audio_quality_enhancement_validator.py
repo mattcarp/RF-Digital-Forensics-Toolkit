@@ -11,22 +11,24 @@ References:
 - intelligibility_analyzer.py: Quality assessment integration
 """
 
-import sys
-import os
 import json
+import logging
+import os
+import sys
+from dataclasses import asdict, dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
 import numpy as np
 import scipy.io.wavfile as wavfile
 import scipy.signal as signal
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Any
-from dataclasses import dataclass, asdict
-import logging
-from datetime import datetime
 
 # Audio processing libraries
 try:
     import librosa
     import soundfile as sf
+
     LIBROSA_AVAILABLE = True
 except ImportError:
     LIBROSA_AVAILABLE = False
@@ -39,18 +41,21 @@ try:
     from intelligibility_analyzer import IntelligibilityAnalyzer
 except ImportError:
     IntelligibilityAnalyzer = None
-    logging.warning("IntelligibilityAnalyzer not available - some metrics will be unavailable")
+    logging.warning(
+        "IntelligibilityAnalyzer not available - some metrics will be unavailable"
+    )
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
+
 
 @dataclass
 class AudioQualityMetrics:
     """Comprehensive audio quality metrics"""
+
     # Basic metrics
     snr_db: float
     thd_percent: float
@@ -78,9 +83,11 @@ class AudioQualityMetrics:
     noise_reduction_db: Optional[float]
     quality_improvement_score: Optional[float]
 
+
 @dataclass
 class QualityValidationResult:
     """Result of audio quality validation"""
+
     original_file: str
     processed_file: Optional[str]
     original_metrics: AudioQualityMetrics
@@ -92,6 +99,7 @@ class QualityValidationResult:
     processing_time: float
     metadata: Dict[str, Any]
     timestamp: str
+
 
 class AudioQualityEnhancementValidator:
     """Audio quality validation for ElevenLabs noise suppression pipeline"""
@@ -107,7 +115,7 @@ class AudioQualityEnhancementValidator:
         "max_thd_increase": 2.0,  # Maximum THD increase allowed (%)
         "min_voice_activity_ratio": 0.1,  # Minimum voice activity expected
         "min_vhf_band_power": 0.3,  # Minimum power in VHF voice band
-        "max_processing_artifacts": -40.0  # Maximum processing artifact level (dB)
+        "max_processing_artifacts": -40.0,  # Maximum processing artifact level (dB)
     }
 
     # Malta-specific adjustments for Mediterranean maritime environment
@@ -115,7 +123,7 @@ class AudioQualityEnhancementValidator:
         "expected_interference_level": -35.0,  # dB, typical interference from Med traffic
         "target_voice_clarity": 0.8,  # Target clarity score for Malta operations
         "preferred_snr_range": (15.0, 35.0),  # Optimal SNR range for Malta maritime
-        "frequency_emphasis": (800, 2800)  # Emphasized frequency range for clarity
+        "frequency_emphasis": (800, 2800),  # Emphasized frequency range for clarity
     }
 
     def __init__(self, config: Optional[Dict] = None):
@@ -159,8 +167,12 @@ class AudioQualityEnhancementValidator:
             logger.error(f"Failed to load audio file {audio_file}: {e}")
             raise
 
-    def calculate_snr(self, audio_data: np.ndarray, sr: int,
-                     voice_freq_range: Optional[Tuple[float, float]] = None) -> float:
+    def calculate_snr(
+        self,
+        audio_data: np.ndarray,
+        sr: int,
+        voice_freq_range: Optional[Tuple[float, float]] = None,
+    ) -> float:
         """Calculate Signal-to-Noise Ratio focused on voice frequencies"""
         if voice_freq_range is None:
             voice_freq_range = self.VHF_VOICE_FREQ_RANGE
@@ -214,7 +226,7 @@ class AudioQualityEnhancementValidator:
 
             for harmonic in range(2, 6):  # 2nd to 5th harmonics
                 harmonic_freq = fundamental_freq * harmonic
-                if harmonic_freq < sr/2:
+                if harmonic_freq < sr / 2:
                     harmonic_idx = np.argmin(np.abs(freqs - harmonic_freq))
                     harmonics_power += psd[harmonic_idx]
 
@@ -226,21 +238,29 @@ class AudioQualityEnhancementValidator:
             logger.warning(f"THD calculation failed: {e}")
             return 0.0
 
-    def calculate_spectral_metrics(self, audio_data: np.ndarray, sr: int) -> Dict[str, float]:
+    def calculate_spectral_metrics(
+        self, audio_data: np.ndarray, sr: int
+    ) -> Dict[str, float]:
         """Calculate spectral characteristics"""
         try:
             if LIBROSA_AVAILABLE:
                 # Use librosa for more accurate spectral features
-                spectral_centroids = librosa.feature.spectral_centroid(y=audio_data, sr=sr)[0]
-                spectral_bandwidth = librosa.feature.spectral_bandwidth(y=audio_data, sr=sr)[0]
-                spectral_rolloff = librosa.feature.spectral_rolloff(y=audio_data, sr=sr)[0]
+                spectral_centroids = librosa.feature.spectral_centroid(
+                    y=audio_data, sr=sr
+                )[0]
+                spectral_bandwidth = librosa.feature.spectral_bandwidth(
+                    y=audio_data, sr=sr
+                )[0]
+                spectral_rolloff = librosa.feature.spectral_rolloff(
+                    y=audio_data, sr=sr
+                )[0]
                 spectral_flatness = librosa.feature.spectral_flatness(y=audio_data)[0]
 
                 return {
                     "spectral_centroid_hz": float(np.mean(spectral_centroids)),
                     "spectral_bandwidth_hz": float(np.mean(spectral_bandwidth)),
                     "spectral_rolloff_hz": float(np.mean(spectral_rolloff)),
-                    "spectral_flatness": float(np.mean(spectral_flatness))
+                    "spectral_flatness": float(np.mean(spectral_flatness)),
                 }
             else:
                 # Basic spectral analysis using scipy
@@ -264,7 +284,7 @@ class AudioQualityEnhancementValidator:
                     "spectral_centroid_hz": float(spectral_centroid),
                     "spectral_bandwidth_hz": 0.0,  # Not available without librosa
                     "spectral_rolloff_hz": float(spectral_rolloff),
-                    "spectral_flatness": float(spectral_flatness)
+                    "spectral_flatness": float(spectral_flatness),
                 }
 
         except Exception as e:
@@ -273,23 +293,32 @@ class AudioQualityEnhancementValidator:
                 "spectral_centroid_hz": 0.0,
                 "spectral_bandwidth_hz": 0.0,
                 "spectral_rolloff_hz": 0.0,
-                "spectral_flatness": 0.0
+                "spectral_flatness": 0.0,
             }
 
-    def calculate_voice_metrics(self, audio_data: np.ndarray, sr: int) -> Dict[str, float]:
+    def calculate_voice_metrics(
+        self, audio_data: np.ndarray, sr: int
+    ) -> Dict[str, float]:
         """Calculate voice-specific quality metrics"""
         try:
             # Simple voice activity detection based on energy and spectral characteristics
             frame_length = int(0.025 * sr)  # 25ms frames
-            hop_length = int(0.010 * sr)   # 10ms hop
+            hop_length = int(0.010 * sr)  # 10ms hop
 
-            frames = librosa.util.frame(audio_data, frame_length=frame_length,
-                                      hop_length=hop_length) if LIBROSA_AVAILABLE else None
+            frames = (
+                librosa.util.frame(
+                    audio_data, frame_length=frame_length, hop_length=hop_length
+                )
+                if LIBROSA_AVAILABLE
+                else None
+            )
 
             if frames is not None:
                 # Calculate frame energies
                 frame_energies = np.sum(frames**2, axis=0)
-                energy_threshold = np.percentile(frame_energies, 30)  # Bottom 30% is likely silence
+                energy_threshold = np.percentile(
+                    frame_energies, 30
+                )  # Bottom 30% is likely silence
                 voice_frames = frame_energies > energy_threshold
                 voice_activity_ratio = np.mean(voice_frames)
             else:
@@ -301,7 +330,7 @@ class AudioQualityEnhancementValidator:
                 for i in range(num_frames):
                     start = i * frame_size
                     end = start + frame_size
-                    frame_energy = np.sum(audio_data[start:end]**2)
+                    frame_energy = np.sum(audio_data[start:end] ** 2)
                     frame_energies.append(frame_energy)
 
                 frame_energies = np.array(frame_energies)
@@ -322,14 +351,16 @@ class AudioQualityEnhancementValidator:
             intelligibility_score = None
             if self.intelligibility_analyzer:
                 try:
-                    intelligibility_score = self.intelligibility_analyzer.analyze_audio(audio_data, sr)
+                    intelligibility_score = self.intelligibility_analyzer.analyze_audio(
+                        audio_data, sr
+                    )
                 except Exception as e:
                     logger.warning(f"Intelligibility analysis failed: {e}")
 
             return {
                 "voice_activity_ratio": float(voice_activity_ratio),
                 "intelligibility_score": intelligibility_score,
-                "clarity_score": float(clarity_score)
+                "clarity_score": float(clarity_score),
             }
 
         except Exception as e:
@@ -337,10 +368,12 @@ class AudioQualityEnhancementValidator:
             return {
                 "voice_activity_ratio": 0.0,
                 "intelligibility_score": None,
-                "clarity_score": 0.0
+                "clarity_score": 0.0,
             }
 
-    def calculate_maritime_vhf_metrics(self, audio_data: np.ndarray, sr: int) -> Dict[str, float]:
+    def calculate_maritime_vhf_metrics(
+        self, audio_data: np.ndarray, sr: int
+    ) -> Dict[str, float]:
         """Calculate maritime VHF-specific quality metrics"""
         try:
             freqs, psd = signal.welch(audio_data, sr, nperseg=2048)
@@ -355,7 +388,9 @@ class AudioQualityEnhancementValidator:
 
             # Interference level (power outside VHF band)
             interference_power = total_power - vhf_power
-            interference_level_db = 10 * np.log10(interference_power / (vhf_power + 1e-10))
+            interference_level_db = 10 * np.log10(
+                interference_power / (vhf_power + 1e-10)
+            )
 
             # Modulation quality (based on amplitude variations in VHF band)
             vhf_signal = signal.hilbert(audio_data)
@@ -363,11 +398,15 @@ class AudioQualityEnhancementValidator:
 
             # Smooth envelope to get modulation
             from scipy.ndimage import uniform_filter1d
-            smooth_envelope = uniform_filter1d(envelope, size=int(sr * 0.01))  # 10ms smoothing
+
+            smooth_envelope = uniform_filter1d(
+                envelope, size=int(sr * 0.01)
+            )  # 10ms smoothing
 
             # Modulation depth
             modulation_depth = (np.max(smooth_envelope) - np.min(smooth_envelope)) / (
-                np.max(smooth_envelope) + 1e-10)
+                np.max(smooth_envelope) + 1e-10
+            )
 
             # Modulation quality score (0-1, higher is better)
             modulation_quality = np.clip(modulation_depth, 0, 1)
@@ -375,7 +414,7 @@ class AudioQualityEnhancementValidator:
             return {
                 "vhf_band_power_ratio": float(vhf_band_power_ratio),
                 "interference_level_db": float(interference_level_db),
-                "modulation_quality": float(modulation_quality)
+                "modulation_quality": float(modulation_quality),
             }
 
         except Exception as e:
@@ -383,10 +422,12 @@ class AudioQualityEnhancementValidator:
             return {
                 "vhf_band_power_ratio": 0.0,
                 "interference_level_db": 0.0,
-                "modulation_quality": 0.0
+                "modulation_quality": 0.0,
             }
 
-    def calculate_comprehensive_metrics(self, audio_data: np.ndarray, sr: int) -> AudioQualityMetrics:
+    def calculate_comprehensive_metrics(
+        self, audio_data: np.ndarray, sr: int
+    ) -> AudioQualityMetrics:
         """Calculate all audio quality metrics"""
         try:
             # Basic metrics
@@ -414,44 +455,46 @@ class AudioQualityEnhancementValidator:
                 dynamic_range_db=dynamic_range_db,
                 peak_level_db=peak_level_db,
                 rms_level_db=rms_level_db,
-
                 # Spectral metrics
                 spectral_centroid_hz=spectral_metrics["spectral_centroid_hz"],
                 spectral_bandwidth_hz=spectral_metrics["spectral_bandwidth_hz"],
                 spectral_rolloff_hz=spectral_metrics["spectral_rolloff_hz"],
                 spectral_flatness=spectral_metrics["spectral_flatness"],
-
                 # Voice metrics
                 voice_activity_ratio=voice_metrics["voice_activity_ratio"],
                 intelligibility_score=voice_metrics["intelligibility_score"],
                 clarity_score=voice_metrics["clarity_score"],
-
                 # Maritime VHF metrics
                 vhf_band_power_ratio=vhf_metrics["vhf_band_power_ratio"],
                 interference_level_db=vhf_metrics["interference_level_db"],
                 modulation_quality=vhf_metrics["modulation_quality"],
-
                 # Enhancement metrics (calculated later)
                 noise_reduction_db=None,
-                quality_improvement_score=None
+                quality_improvement_score=None,
             )
 
         except Exception as e:
             logger.error(f"Comprehensive metrics calculation failed: {e}")
             raise
 
-    def calculate_improvement_metrics(self, original_metrics: AudioQualityMetrics,
-                                    processed_metrics: AudioQualityMetrics) -> Dict[str, float]:
+    def calculate_improvement_metrics(
+        self,
+        original_metrics: AudioQualityMetrics,
+        processed_metrics: AudioQualityMetrics,
+    ) -> Dict[str, float]:
         """Calculate improvement metrics between original and processed audio"""
         improvements = {}
 
         try:
             # SNR improvement
-            improvements["snr_improvement_db"] = processed_metrics.snr_db - original_metrics.snr_db
+            improvements["snr_improvement_db"] = (
+                processed_metrics.snr_db - original_metrics.snr_db
+            )
 
             # Noise reduction (based on interference level improvement)
             improvements["noise_reduction_db"] = (
-                original_metrics.interference_level_db - processed_metrics.interference_level_db
+                original_metrics.interference_level_db
+                - processed_metrics.interference_level_db
             )
 
             # Clarity improvement
@@ -461,19 +504,24 @@ class AudioQualityEnhancementValidator:
 
             # Voice activity improvement
             improvements["voice_activity_improvement"] = (
-                processed_metrics.voice_activity_ratio - original_metrics.voice_activity_ratio
+                processed_metrics.voice_activity_ratio
+                - original_metrics.voice_activity_ratio
             )
 
             # Intelligibility improvement (if available)
-            if (original_metrics.intelligibility_score is not None and
-                processed_metrics.intelligibility_score is not None):
+            if (
+                original_metrics.intelligibility_score is not None
+                and processed_metrics.intelligibility_score is not None
+            ):
                 improvements["intelligibility_improvement"] = (
-                    processed_metrics.intelligibility_score - original_metrics.intelligibility_score
+                    processed_metrics.intelligibility_score
+                    - original_metrics.intelligibility_score
                 )
 
             # VHF band power improvement
             improvements["vhf_band_power_improvement"] = (
-                processed_metrics.vhf_band_power_ratio - original_metrics.vhf_band_power_ratio
+                processed_metrics.vhf_band_power_ratio
+                - original_metrics.vhf_band_power_ratio
             )
 
             # THD change (negative is better)
@@ -487,7 +535,7 @@ class AudioQualityEnhancementValidator:
                 "noise_reduction_db": 0.25,
                 "clarity_improvement": 0.2,
                 "voice_activity_improvement": 0.15,
-                "vhf_band_power_improvement": 0.1
+                "vhf_band_power_improvement": 0.1,
             }
 
             weighted_score = 0
@@ -501,7 +549,9 @@ class AudioQualityEnhancementValidator:
                     total_weight += weight
 
             if total_weight > 0:
-                improvements["overall_improvement_score"] = weighted_score / total_weight
+                improvements["overall_improvement_score"] = (
+                    weighted_score / total_weight
+                )
             else:
                 improvements["overall_improvement_score"] = 0.0
 
@@ -510,7 +560,9 @@ class AudioQualityEnhancementValidator:
 
         return improvements
 
-    def validate_enhancement(self, original_file: str, processed_file: Optional[str] = None) -> QualityValidationResult:
+    def validate_enhancement(
+        self, original_file: str, processed_file: Optional[str] = None
+    ) -> QualityValidationResult:
         """
         Validate audio enhancement comparing original vs processed audio.
 
@@ -541,14 +593,24 @@ class AudioQualityEnhancementValidator:
                 if processed_sr != sr:
                     logger.warning(f"Sample rate mismatch: {sr} vs {processed_sr}")
                     if LIBROSA_AVAILABLE:
-                        processed_data = librosa.resample(processed_data, orig_sr=processed_sr, target_sr=sr)
+                        processed_data = librosa.resample(
+                            processed_data, orig_sr=processed_sr, target_sr=sr
+                        )
 
-                processed_metrics = self.calculate_comprehensive_metrics(processed_data, sr)
-                improvement_metrics = self.calculate_improvement_metrics(original_metrics, processed_metrics)
+                processed_metrics = self.calculate_comprehensive_metrics(
+                    processed_data, sr
+                )
+                improvement_metrics = self.calculate_improvement_metrics(
+                    original_metrics, processed_metrics
+                )
 
                 # Update enhancement metrics in processed_metrics
-                processed_metrics.noise_reduction_db = improvement_metrics.get("noise_reduction_db")
-                processed_metrics.quality_improvement_score = improvement_metrics.get("overall_improvement_score")
+                processed_metrics.noise_reduction_db = improvement_metrics.get(
+                    "noise_reduction_db"
+                )
+                processed_metrics.quality_improvement_score = improvement_metrics.get(
+                    "overall_improvement_score"
+                )
 
             # Validation criteria
             validation_criteria = self._evaluate_validation_criteria(
@@ -561,7 +623,9 @@ class AudioQualityEnhancementValidator:
             )
 
             # Check if validation passed
-            passed_validation = all(validation_criteria.values()) if processed_file else False
+            passed_validation = (
+                all(validation_criteria.values()) if processed_file else False
+            )
 
             # Processing time
             processing_time = (datetime.now() - start_time).total_seconds()
@@ -580,13 +644,16 @@ class AudioQualityEnhancementValidator:
                     "sample_rate": sr,
                     "audio_duration": len(original_data) / sr,
                     "librosa_available": LIBROSA_AVAILABLE,
-                    "intelligibility_analyzer_available": self.intelligibility_analyzer is not None
+                    "intelligibility_analyzer_available": self.intelligibility_analyzer
+                    is not None,
                 },
-                timestamp=datetime.now().isoformat()
+                timestamp=datetime.now().isoformat(),
             )
 
-            logger.info(f"Validation completed: Score {overall_score:.3f}, "
-                       f"Passed: {'Yes' if passed_validation else 'No'}")
+            logger.info(
+                f"Validation completed: Score {overall_score:.3f}, "
+                f"Passed: {'Yes' if passed_validation else 'No'}"
+            )
 
             return result
 
@@ -600,11 +667,23 @@ class AudioQualityEnhancementValidator:
                 original_file=original_file,
                 processed_file=processed_file,
                 original_metrics=AudioQualityMetrics(
-                    snr_db=0, thd_percent=0, dynamic_range_db=0, peak_level_db=0, rms_level_db=0,
-                    spectral_centroid_hz=0, spectral_bandwidth_hz=0, spectral_rolloff_hz=0, spectral_flatness=0,
-                    voice_activity_ratio=0, intelligibility_score=None, clarity_score=0,
-                    vhf_band_power_ratio=0, interference_level_db=0, modulation_quality=0,
-                    noise_reduction_db=None, quality_improvement_score=None
+                    snr_db=0,
+                    thd_percent=0,
+                    dynamic_range_db=0,
+                    peak_level_db=0,
+                    rms_level_db=0,
+                    spectral_centroid_hz=0,
+                    spectral_bandwidth_hz=0,
+                    spectral_rolloff_hz=0,
+                    spectral_flatness=0,
+                    voice_activity_ratio=0,
+                    intelligibility_score=None,
+                    clarity_score=0,
+                    vhf_band_power_ratio=0,
+                    interference_level_db=0,
+                    modulation_quality=0,
+                    noise_reduction_db=None,
+                    quality_improvement_score=None,
                 ),
                 processed_metrics=None,
                 improvement_metrics={},
@@ -613,18 +692,22 @@ class AudioQualityEnhancementValidator:
                 validation_criteria={"error": False},
                 processing_time=processing_time,
                 metadata={"error": str(e)},
-                timestamp=datetime.now().isoformat()
+                timestamp=datetime.now().isoformat(),
             )
 
-    def _evaluate_validation_criteria(self, original_metrics: AudioQualityMetrics,
-                                    processed_metrics: Optional[AudioQualityMetrics],
-                                    improvement_metrics: Dict[str, float]) -> Dict[str, bool]:
+    def _evaluate_validation_criteria(
+        self,
+        original_metrics: AudioQualityMetrics,
+        processed_metrics: Optional[AudioQualityMetrics],
+        improvement_metrics: Dict[str, float],
+    ) -> Dict[str, bool]:
         """Evaluate validation criteria against thresholds"""
         criteria = {}
 
         # Original audio criteria
         criteria["sufficient_voice_activity"] = (
-            original_metrics.voice_activity_ratio >= self.config["min_voice_activity_ratio"]
+            original_metrics.voice_activity_ratio
+            >= self.config["min_voice_activity_ratio"]
         )
         criteria["sufficient_vhf_power"] = (
             original_metrics.vhf_band_power_ratio >= self.config["min_vhf_band_power"]
@@ -633,20 +716,23 @@ class AudioQualityEnhancementValidator:
         if processed_metrics and improvement_metrics:
             # Improvement criteria
             criteria["snr_improved"] = (
-                improvement_metrics.get("snr_improvement_db", 0) >= self.config["min_snr_improvement"]
+                improvement_metrics.get("snr_improvement_db", 0)
+                >= self.config["min_snr_improvement"]
             )
             criteria["noise_reduced"] = (
-                improvement_metrics.get("noise_reduction_db", 0) >= self.config["min_noise_reduction"]
+                improvement_metrics.get("noise_reduction_db", 0)
+                >= self.config["min_noise_reduction"]
             )
             criteria["thd_not_degraded"] = (
-                improvement_metrics.get("thd_change_percent", 0) <= self.config["max_thd_increase"]
+                improvement_metrics.get("thd_change_percent", 0)
+                <= self.config["max_thd_increase"]
             )
 
             # Intelligibility improvement (if available)
             if improvement_metrics.get("intelligibility_improvement") is not None:
                 criteria["intelligibility_improved"] = (
-                    improvement_metrics["intelligibility_improvement"] >=
-                    self.config["min_intelligibility_improvement"]
+                    improvement_metrics["intelligibility_improvement"]
+                    >= self.config["min_intelligibility_improvement"]
                 )
 
             # Malta-specific criteria
@@ -656,18 +742,24 @@ class AudioQualityEnhancementValidator:
             )
 
             criteria["malta_clarity_target"] = (
-                processed_metrics.clarity_score >= self.MALTA_ADJUSTMENTS["target_voice_clarity"]
+                processed_metrics.clarity_score
+                >= self.MALTA_ADJUSTMENTS["target_voice_clarity"]
             )
 
         return criteria
 
-    def _calculate_overall_score(self, original_metrics: AudioQualityMetrics,
-                               processed_metrics: Optional[AudioQualityMetrics],
-                               improvement_metrics: Dict[str, float]) -> float:
+    def _calculate_overall_score(
+        self,
+        original_metrics: AudioQualityMetrics,
+        processed_metrics: Optional[AudioQualityMetrics],
+        improvement_metrics: Dict[str, float],
+    ) -> float:
         """Calculate overall quality score (0-1)"""
         try:
             # Base score from original quality
-            base_score = 0.3 * min(original_metrics.snr_db / 20.0, 1.0)  # SNR contribution
+            base_score = 0.3 * min(
+                original_metrics.snr_db / 20.0, 1.0
+            )  # SNR contribution
             base_score += 0.2 * original_metrics.voice_activity_ratio  # Voice activity
             base_score += 0.1 * original_metrics.vhf_band_power_ratio  # VHF band power
 
@@ -688,7 +780,9 @@ class AudioQualityEnhancementValidator:
                 improvement_score += 0.15 * min(clarity_improvement * 2, 1.0)
 
                 # Overall improvement score from metrics
-                overall_improvement = improvement_metrics.get("overall_improvement_score", 0)
+                overall_improvement = improvement_metrics.get(
+                    "overall_improvement_score", 0
+                )
                 improvement_score += 0.4 * max(overall_improvement, 0)
 
                 # Combine base and improvement scores
@@ -703,7 +797,9 @@ class AudioQualityEnhancementValidator:
             logger.warning(f"Overall score calculation failed: {e}")
             return 0.0
 
-    def validate_batch(self, audio_pairs: List[Tuple[str, Optional[str]]]) -> List[QualityValidationResult]:
+    def validate_batch(
+        self, audio_pairs: List[Tuple[str, Optional[str]]]
+    ) -> List[QualityValidationResult]:
         """Validate multiple audio file pairs"""
         results = []
 
@@ -711,7 +807,9 @@ class AudioQualityEnhancementValidator:
 
         for i, (original_file, processed_file) in enumerate(audio_pairs):
             try:
-                logger.info(f"Processing pair {i+1}/{len(audio_pairs)}: {Path(original_file).name}")
+                logger.info(
+                    f"Processing pair {i+1}/{len(audio_pairs)}: {Path(original_file).name}"
+                )
                 result = self.validate_enhancement(original_file, processed_file)
                 results.append(result)
 
@@ -722,25 +820,32 @@ class AudioQualityEnhancementValidator:
         logger.info(f"Batch validation completed: {len(results)} results")
         return results
 
-    def generate_quality_report(self, results: List[QualityValidationResult],
-                              output_file: str) -> Dict[str, Any]:
+    def generate_quality_report(
+        self, results: List[QualityValidationResult], output_file: str
+    ) -> Dict[str, Any]:
         """Generate comprehensive quality report"""
         try:
             # Calculate summary statistics
             successful_results = [r for r in results if r.processed_metrics is not None]
 
             if successful_results:
-                avg_snr_improvement = np.mean([
-                    r.improvement_metrics.get("snr_improvement_db", 0)
-                    for r in successful_results
-                ])
+                avg_snr_improvement = np.mean(
+                    [
+                        r.improvement_metrics.get("snr_improvement_db", 0)
+                        for r in successful_results
+                    ]
+                )
 
-                avg_noise_reduction = np.mean([
-                    r.improvement_metrics.get("noise_reduction_db", 0)
-                    for r in successful_results
-                ])
+                avg_noise_reduction = np.mean(
+                    [
+                        r.improvement_metrics.get("noise_reduction_db", 0)
+                        for r in successful_results
+                    ]
+                )
 
-                avg_overall_score = np.mean([r.overall_score for r in successful_results])
+                avg_overall_score = np.mean(
+                    [r.overall_score for r in successful_results]
+                )
 
                 pass_rate = np.mean([r.passed_validation for r in successful_results])
             else:
@@ -757,16 +862,16 @@ class AudioQualityEnhancementValidator:
                     "pass_rate": float(pass_rate),
                     "average_snr_improvement_db": float(avg_snr_improvement),
                     "average_noise_reduction_db": float(avg_noise_reduction),
-                    "average_overall_score": float(avg_overall_score)
+                    "average_overall_score": float(avg_overall_score),
                 },
                 "thresholds_used": self.config,
                 "malta_adjustments": self.MALTA_ADJUSTMENTS,
                 "detailed_results": [asdict(result) for result in results],
-                "timestamp": datetime.now().isoformat()
+                "timestamp": datetime.now().isoformat(),
             }
 
             # Export to file
-            with open(output_file, 'w') as f:
+            with open(output_file, "w") as f:
                 json.dump(report, f, indent=2, default=str)
 
             logger.info(f"Quality report exported to: {output_file}")
@@ -784,38 +889,52 @@ def main():
     parser = argparse.ArgumentParser(description="Audio Quality Enhancement Validator")
     parser.add_argument("original", help="Original audio file path")
     parser.add_argument("--processed", help="Processed audio file path")
-    parser.add_argument("--output", default="quality_validation_result.json",
-                       help="Output file for validation results")
-    parser.add_argument("--batch", help="JSON file with list of audio pairs for batch processing")
-    parser.add_argument("--malta-mode", action="store_true",
-                       help="Use Malta-specific quality thresholds")
+    parser.add_argument(
+        "--output",
+        default="quality_validation_result.json",
+        help="Output file for validation results",
+    )
+    parser.add_argument(
+        "--batch", help="JSON file with list of audio pairs for batch processing"
+    )
+    parser.add_argument(
+        "--malta-mode",
+        action="store_true",
+        help="Use Malta-specific quality thresholds",
+    )
 
     args = parser.parse_args()
 
     # Initialize validator
     config = {}
     if args.malta_mode:
-        config.update({
-            "min_snr_improvement": 2.0,  # Lower threshold for Malta conditions
-            "target_voice_clarity": 0.85,  # Higher clarity target
-        })
+        config.update(
+            {
+                "min_snr_improvement": 2.0,  # Lower threshold for Malta conditions
+                "target_voice_clarity": 0.85,  # Higher clarity target
+            }
+        )
 
     validator = AudioQualityEnhancementValidator(config)
 
     if args.batch:
         # Batch processing
         try:
-            with open(args.batch, 'r') as f:
+            with open(args.batch, "r") as f:
                 audio_pairs = json.load(f)
 
             results = validator.validate_batch(audio_pairs)
             report = validator.generate_quality_report(results, args.output)
 
-            print(f"\nBatch Validation Results:")
+            print("\nBatch Validation Results:")
             print(f"Total files: {report['summary']['total_files']}")
             print(f"Pass rate: {report['summary']['pass_rate']:.1%}")
-            print(f"Average SNR improvement: {report['summary']['average_snr_improvement_db']:.1f}dB")
-            print(f"Average noise reduction: {report['summary']['average_noise_reduction_db']:.1f}dB")
+            print(
+                f"Average SNR improvement: {report['summary']['average_snr_improvement_db']:.1f}dB"
+            )
+            print(
+                f"Average noise reduction: {report['summary']['average_noise_reduction_db']:.1f}dB"
+            )
 
         except Exception as e:
             print(f"Batch processing failed: {e}")
@@ -825,18 +944,22 @@ def main():
         result = validator.validate_enhancement(args.original, args.processed)
 
         # Export result
-        with open(args.output, 'w') as f:
+        with open(args.output, "w") as f:
             json.dump(asdict(result), f, indent=2, default=str)
 
         # Print summary
-        print(f"\nAudio Quality Validation Results:")
+        print("\nAudio Quality Validation Results:")
         print(f"File: {Path(args.original).name}")
         print(f"Overall Score: {result.overall_score:.3f}")
         print(f"Validation Passed: {'Yes' if result.passed_validation else 'No'}")
 
         if result.processed_metrics:
-            print(f"SNR Improvement: {result.improvement_metrics.get('snr_improvement_db', 0):.1f}dB")
-            print(f"Noise Reduction: {result.improvement_metrics.get('noise_reduction_db', 0):.1f}dB")
+            print(
+                f"SNR Improvement: {result.improvement_metrics.get('snr_improvement_db', 0):.1f}dB"
+            )
+            print(
+                f"Noise Reduction: {result.improvement_metrics.get('noise_reduction_db', 0):.1f}dB"
+            )
 
         print(f"Results saved to: {args.output}")
 
@@ -845,4 +968,5 @@ def main():
 
 if __name__ == "__main__":
     import sys
+
     sys.exit(main())

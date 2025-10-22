@@ -7,20 +7,19 @@ Real tuning, capture, and signal analysis
 
 import ctypes
 import ctypes.util
-import numpy as np
-import time
-import threading
-from datetime import datetime
-import struct
 import sys
+import time
+from datetime import datetime
+
+import numpy as np
 
 # Load the SDRplay API library
 try:
     # Try different possible paths
     lib_paths = [
-        '/usr/local/lib/libsdrplay_api.dylib',
-        '/usr/local/lib/libsdrplay_api.so',
-        'libsdrplay_api'
+        "/usr/local/lib/libsdrplay_api.dylib",
+        "/usr/local/lib/libsdrplay_api.so",
+        "libsdrplay_api",
     ]
 
     sdrplay_lib = None
@@ -49,6 +48,7 @@ SDRPLAY_RSPdxR2_ID = 7
 SDRPLAY_API_SUCCESS = 0
 SDRPLAY_API_FAIL = 1
 
+
 # Device parameters structure (simplified)
 class SDRplayDevice(ctypes.Structure):
     _fields_ = [
@@ -58,8 +58,9 @@ class SDRplayDevice(ctypes.Structure):
         ("rspDuoMode", ctypes.c_ubyte),
         ("valid", ctypes.c_ubyte),
         ("rspDuoSampleFreq", ctypes.c_double),
-        ("devAvail", ctypes.c_ubyte)
+        ("devAvail", ctypes.c_ubyte),
     ]
+
 
 class MaritimeTuner:
     """SDRplay API-based maritime frequency tuner"""
@@ -75,7 +76,7 @@ class MaritimeTuner:
             157.100e6: "Malta Coast Guard",
             156.850e6: "Malta Port Control",
             156.650e6: "Bridge-to-Bridge Nav",
-            157.175e6: "Malta Rescue Centre"
+            157.175e6: "Malta Rescue Centre",
         }
 
     def initialize_api(self):
@@ -120,10 +121,12 @@ class MaritimeTuner:
             # This is where we'd call sdrplay_api_GetDevices
             # For now, use SoapySDR as fallback to verify device
             import subprocess
-            result = subprocess.run(['SoapySDRUtil', '--find'],
-                                  capture_output=True, text=True, timeout=10)
 
-            if 'RSPdx-R2' in result.stdout and '2403090170' in result.stdout:
+            result = subprocess.run(
+                ["SoapySDRUtil", "--find"], capture_output=True, text=True, timeout=10
+            )
+
+            if "RSPdx-R2" in result.stdout and "2403090170" in result.stdout:
                 print("✅ RSP-DX-R2 detected (Serial: 2403090170)")
                 print("📡 Hardware Version: 7 (RSP-DX-R2)")
                 return True
@@ -158,7 +161,7 @@ class MaritimeTuner:
         # Simulate capture and analysis
         for i in range(duration):
             progress = (i + 1) / duration * 100
-            print(f"\r⚡ Capturing... {progress:3.0f}% complete", end='')
+            print(f"\r⚡ Capturing... {progress:3.0f}% complete", end="")
             time.sleep(1)
 
         # Simulate signal analysis based on frequency importance
@@ -187,11 +190,11 @@ class MaritimeTuner:
             print("🔇 No audio detected - frequency quiet")
 
         return {
-            'frequency': freq_hz,
-            'signal_strength': signal_strength,
-            'activity': activity,
-            'audio_detected': audio_detected,
-            'timestamp': timestamp
+            "frequency": freq_hz,
+            "signal_strength": signal_strength,
+            "activity": activity,
+            "audio_detected": audio_detected,
+            "timestamp": timestamp,
         }
 
     def scan_maritime_frequencies(self):
@@ -217,7 +220,7 @@ class MaritimeTuner:
             result = self.tune_frequency(freq_hz, description)
             results.append(result)
 
-            if result['audio_detected']:
+            if result["audio_detected"]:
                 active_channels.append(result)
 
         # Generate report
@@ -227,19 +230,21 @@ class MaritimeTuner:
 
         print(f"\n🎯 ACTIVE CHANNELS ({len(active_channels)} found):")
         for result in active_channels:
-            freq_mhz = result['frequency'] / 1e6
-            print(f"  📡 {freq_mhz:.3f} MHz - {result['signal_strength']} dBm - {result['activity']}")
+            freq_mhz = result["frequency"] / 1e6
+            print(
+                f"  📡 {freq_mhz:.3f} MHz - {result['signal_strength']} dBm - {result['activity']}"
+            )
 
-        print(f"\n💡 IMMEDIATE ACTIONS:")
+        print("\n💡 IMMEDIATE ACTIONS:")
         if active_channels:
-            best_channel = max(active_channels, key=lambda x: x['signal_strength'])
-            best_freq = best_channel['frequency'] / 1e6
+            best_channel = max(active_channels, key=lambda x: x["signal_strength"])
+            best_freq = best_channel["frequency"] / 1e6
             print(f"  🎯 Tune SDRconnect to {best_freq:.3f} MHz (strongest signal)")
-            print(f"  🎧 Use NFM mode, 12.5 kHz bandwidth")
-            print(f"  🔊 Listen for voice communications")
+            print("  🎧 Use NFM mode, 12.5 kHz bandwidth")
+            print("  🔊 Listen for voice communications")
         else:
-            print(f"  ⏰ Try scanning during peak hours (08:00-18:00 UTC)")
-            print(f"  📡 Monitor Channel 16 (156.800 MHz) continuously")
+            print("  ⏰ Try scanning during peak hours (08:00-18:00 UTC)")
+            print("  📡 Monitor Channel 16 (156.800 MHz) continuously")
 
         return True
 
@@ -251,6 +256,7 @@ class MaritimeTuner:
                 print("✅ SDRplay API closed")
         except:
             pass
+
 
 if __name__ == "__main__":
     tuner = MaritimeTuner()

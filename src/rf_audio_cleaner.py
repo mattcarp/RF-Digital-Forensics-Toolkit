@@ -4,11 +4,12 @@ RF Audio Cleaner - Local noise reduction for RF captures
 Works with numpy/scipy only (no external dependencies)
 """
 
-import numpy as np
+import logging
 from pathlib import Path
+
+import numpy as np
 from scipy import signal
 from scipy.io import wavfile
-import logging
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

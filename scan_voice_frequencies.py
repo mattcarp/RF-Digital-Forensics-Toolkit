@@ -3,10 +3,9 @@
 Scan common voice frequencies for better examples
 """
 
-import subprocess
 import time
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 print("🎯 RF Voice Frequency Scanner")
 print("=" * 60)
@@ -39,35 +38,39 @@ for i, freq_info in enumerate(frequencies[:5]):  # Start with first 5
     freq = freq_info["freq"]
     name = freq_info["name"]
     duration = freq_info["duration"]
-    
+
     print(f"\n[{i+1}/{len(frequencies[:5])}] Scanning {freq} - {name}")
     print(f"   Duration: {duration} seconds")
-    
+
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     output_file = capture_dir / f"SCAN_{freq.replace('.', '_')}_{timestamp}.wav"
-    
+
     # Using rtl_fm to capture FM frequencies
     # Adjust for your SDR hardware (SDRplay or RTL-SDR)
     cmd = [
         "rtl_fm",
-        "-f", freq.replace("MHz", "M"),
-        "-M", "wbfm",  # Wide FM for broadcast
-        "-s", "200000",  # Sample rate
-        "-r", "48000",   # Output rate
-        output_file.stem + ".raw"
+        "-f",
+        freq.replace("MHz", "M"),
+        "-M",
+        "wbfm",  # Wide FM for broadcast
+        "-s",
+        "200000",  # Sample rate
+        "-r",
+        "48000",  # Output rate
+        output_file.stem + ".raw",
     ]
-    
+
     print(f"   Command: {' '.join(cmd)}")
-    print(f"   Capturing...")
-    
+    print("   Capturing...")
+
     # Note: This is a placeholder - actual capture would require SDR hardware
-    print(f"   ⚠️  SDR hardware required for actual capture")
+    print("   ⚠️  SDR hardware required for actual capture")
     print(f"   Would save to: {output_file}")
-    
+
     captured_files.append(str(output_file))
     time.sleep(1)  # Pause between scans
 
-print(f"\n✅ Scan complete!")
+print("\n✅ Scan complete!")
 print(f"Planned captures: {len(captured_files)}")
 print("\nFor actual scanning, ensure:")
 print("1. SDRplay or RTL-SDR is connected")

@@ -4,15 +4,16 @@ Live SDRplay Test Interface
 Test real SDRplay RSPdx-R2 hardware with Kenneth system
 """
 
-import time
-import numpy as np
 from datetime import datetime
+
+import numpy as np
+
 
 def test_sdrplay_basic():
     """Basic SDRplay connection test"""
     try:
         import SoapySDR
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
 
         print("🔍 Detecting SDRplay devices...")
         devices = SoapySDR.Device.enumerate()
@@ -26,7 +27,7 @@ def test_sdrplay_basic():
         print("✅ SDRplay connected successfully!")
 
         # Get device info
-        print(f"\n📡 Device Info:")
+        print("\n📡 Device Info:")
         print(f"  Hardware: {sdr.getHardwareInfo()}")
         print(f"  Driver: {sdr.getDriverKey()}")
 
@@ -40,7 +41,9 @@ def test_sdrplay_basic():
 
         # Get frequency range
         freq_range = sdr.getFrequencyRange(SOAPY_SDR_RX, 0)
-        print(f"  Frequency Range: {freq_range[0]/1e6:.1f} to {freq_range[1]/1e6:.1f} MHz")
+        print(
+            f"  Frequency Range: {freq_range[0]/1e6:.1f} to {freq_range[1]/1e6:.1f} MHz"
+        )
 
         return sdr
 
@@ -51,13 +54,14 @@ def test_sdrplay_basic():
         print(f"❌ Error: {e}")
         return None
 
+
 def test_malta_marine_ch16(sdr):
     """Test Marine Channel 16 (156.8 MHz) - Malta emergency frequency"""
     if not sdr:
         return
 
     try:
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
 
         print("\n🚢 Testing Malta Marine Channel 16 (156.8 MHz)")
 
@@ -91,14 +95,14 @@ def test_malta_marine_ch16(sdr):
         print("  📡 Collecting samples...")
 
         # Collect some samples
-        samples = np.array([0]*1024, np.complex64)
+        samples = np.array([0] * 1024, np.complex64)
         sr = sdr.readStream(rx_stream, [samples], len(samples))
 
         if sr.ret > 0:
             print(f"  ✅ Received {sr.ret} samples")
 
             # Basic signal analysis
-            power = np.mean(np.abs(samples)**2)
+            power = np.mean(np.abs(samples) ** 2)
             peak = np.max(np.abs(samples))
 
             print(f"  📊 Signal Power: {10*np.log10(power):.1f} dBFS")
@@ -120,13 +124,14 @@ def test_malta_marine_ch16(sdr):
     except Exception as e:
         print(f"  ❌ Marine CH16 test failed: {e}")
 
+
 def test_malta_aviation_guard(sdr):
     """Test Aviation Guard frequency (121.5 MHz)"""
     if not sdr:
         return
 
     try:
-        from SoapySDR import SOAPY_SDR_RX, SOAPY_SDR_CF32
+        from SoapySDR import SOAPY_SDR_CF32, SOAPY_SDR_RX
 
         print("\n✈️ Testing Malta Aviation Guard (121.5 MHz)")
 
@@ -141,11 +146,11 @@ def test_malta_aviation_guard(sdr):
         rx_stream = sdr.setupStream(SOAPY_SDR_RX, SOAPY_SDR_CF32)
         sdr.activateStream(rx_stream)
 
-        samples = np.array([0]*1024, np.complex64)
+        samples = np.array([0] * 1024, np.complex64)
         sr = sdr.readStream(rx_stream, [samples], len(samples))
 
         if sr.ret > 0:
-            power = np.mean(np.abs(samples)**2)
+            power = np.mean(np.abs(samples) ** 2)
             print(f"  📊 Signal Power: {10*np.log10(power):.1f} dBFS")
 
             if power > 0.01:
@@ -159,12 +164,13 @@ def test_malta_aviation_guard(sdr):
     except Exception as e:
         print(f"  ❌ Aviation test failed: {e}")
 
+
 def main():
     """Main test sequence"""
     print("🇲🇹 Kenneth SDRplay Live Hardware Test")
     print("=" * 50)
     print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"Location: Malta RF Digital Forensics Toolkit")
+    print("Location: Malta RF Digital Forensics Toolkit")
 
     # Test basic connection
     sdr = test_sdrplay_basic()
@@ -181,6 +187,7 @@ def main():
         print("💡 Check: SoapySDR installation, device connection, drivers")
 
     print("=" * 50)
+
 
 if __name__ == "__main__":
     main()

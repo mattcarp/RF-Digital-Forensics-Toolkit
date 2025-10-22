@@ -4,10 +4,11 @@ Basic SDRplay connection test
 Tests if your SDRplay device is properly connected and recognized
 """
 
+import glob
+import os
 import subprocess
 import sys
-import os
-import glob
+
 
 def find_sdrplay_service_path():
     """Find the correct path to sdrplay_apiService"""
@@ -16,11 +17,11 @@ def find_sdrplay_service_path():
         # Library paths (newer installations)
         "/Library/SDRplayAPI/*/bin/sdrplay_apiService",
         # Legacy paths
-        "/usr/local/bin/sdrplay_apiService"
+        "/usr/local/bin/sdrplay_apiService",
     ]
 
     for path_pattern in potential_paths:
-        if '*' in path_pattern:
+        if "*" in path_pattern:
             # Handle wildcard paths
             matches = glob.glob(path_pattern)
             if matches:
@@ -32,16 +33,22 @@ def find_sdrplay_service_path():
 
     return None
 
+
 def test_sdrplay_connection():
     print("🔍 Testing SDRplay Connection...")
     print("=" * 50)
-    
+
     # Check if API service is running
     try:
-        result = subprocess.run(['pgrep', 'sdrplay_apiService'], 
-                              capture_output=True, text=True)
+        result = subprocess.run(
+            ["pgrep", "sdrplay_apiService"], capture_output=True, text=True
+        )
         if result.stdout.strip():
-            print("✅ SDRplay API Service is running (PID: {})".format(result.stdout.strip()))
+            print(
+                "✅ SDRplay API Service is running (PID: {})".format(
+                    result.stdout.strip()
+                )
+            )
         else:
             print("❌ SDRplay API Service is NOT running")
             service_path = find_sdrplay_service_path()
@@ -54,12 +61,13 @@ def test_sdrplay_connection():
     except Exception as e:
         print(f"❌ Error checking API service: {e}")
         return False
-    
+
     # Check USB connection
     try:
-        result = subprocess.run(['system_profiler', 'SPUSBDataType'], 
-                              capture_output=True, text=True)
-        if '0x1df7' in result.stdout:  # SDRplay vendor ID
+        result = subprocess.run(
+            ["system_profiler", "SPUSBDataType"], capture_output=True, text=True
+        )
+        if "0x1df7" in result.stdout:  # SDRplay vendor ID
             print("✅ SDRplay device detected on USB")
         else:
             print("❌ No SDRplay device found on USB")
@@ -68,15 +76,16 @@ def test_sdrplay_connection():
     except Exception as e:
         print(f"❌ Error checking USB: {e}")
         return False
-    
+
     print("\n" + "=" * 50)
     print("✅ SDRplay is ready to use!")
     print("\nNext steps:")
     print("1. For GUI: Open CubicSDR from Applications")
     print("2. For Kenneth: Continue with your RF forensics toolkit")
     print("3. For testing: Try capturing FM radio at 89.7 MHz")
-    
+
     return True
+
 
 if __name__ == "__main__":
     success = test_sdrplay_connection()

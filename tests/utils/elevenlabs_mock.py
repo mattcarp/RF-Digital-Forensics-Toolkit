@@ -10,24 +10,23 @@ References:
 - elevenlabs_integration.py: Real ElevenLabs processor interface
 """
 
-import sys
-import os
-import json
-import time
 import asyncio
-import tempfile
-import shutil
 import logging
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Any, Union
-from dataclasses import dataclass, asdict
+import os
+import shutil
+import sys
+import tempfile
+import time
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+from unittest.mock import patch
+
 import numpy as np
 import scipy.io.wavfile as wavfile
 import scipy.signal as signal
-from datetime import datetime, timedelta
-from unittest.mock import Mock, AsyncMock, MagicMock, patch
-import threading
 
 # Add project root to path
 project_root = Path(__file__).parent.parent.parent
@@ -35,14 +34,15 @@ sys.path.insert(0, str(project_root))
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
+
 
 @dataclass
 class MockProcessingResult:
     """Result of mock ElevenLabs processing"""
+
     success: bool
     output_file: Optional[str]
     processing_time: float
@@ -51,9 +51,11 @@ class MockProcessingResult:
     metadata: Dict[str, Any]
     error_message: Optional[str] = None
 
+
 @dataclass
 class MockApiConfiguration:
     """Configuration for mock API behavior"""
+
     # Processing simulation
     enable_processing: bool = True
     processing_delay_range: Tuple[float, float] = (0.5, 2.0)  # seconds
@@ -82,23 +84,20 @@ class MockApiConfiguration:
     def __post_init__(self):
         """Set default values for complex fields"""
         if self.quality_time_multipliers is None:
-            self.quality_time_multipliers = {
-                "DRAFT": 0.5,
-                "STANDARD": 1.0,
-                "HIGH": 2.0
-            }
+            self.quality_time_multipliers = {"DRAFT": 0.5, "STANDARD": 1.0, "HIGH": 2.0}
 
         if self.cost_per_minute is None:
-            self.cost_per_minute = {
-                "DRAFT": 0.03,
-                "STANDARD": 0.06,
-                "HIGH": 0.12
-            }
+            self.cost_per_minute = {"DRAFT": 0.03, "STANDARD": 0.06, "HIGH": 0.12}
+
 
 class MockElevenLabsProcessor:
     """Mock implementation of ElevenLabs processor for testing"""
 
-    def __init__(self, api_key: Optional[str] = None, config: Optional[MockApiConfiguration] = None):
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        config: Optional[MockApiConfiguration] = None,
+    ):
         """Initialize mock ElevenLabs processor"""
         self.api_key = api_key or "mock_api_key"
         self.config = config or MockApiConfiguration()
@@ -112,7 +111,9 @@ class MockElevenLabsProcessor:
         # Create temp directory for mock outputs
         self.temp_dir = Path(tempfile.mkdtemp(prefix="mock_elevenlabs_"))
 
-        logger.info(f"Mock ElevenLabs processor initialized with temp dir: {self.temp_dir}")
+        logger.info(
+            f"Mock ElevenLabs processor initialized with temp dir: {self.temp_dir}"
+        )
 
     def __enter__(self):
         """Context manager entry"""
@@ -203,7 +204,9 @@ class MockElevenLabsProcessor:
             logger.warning(f"Could not estimate processing time: {e}")
             return np.random.uniform(1.0, 3.0)
 
-    def _calculate_cost(self, input_file: str, quality: str, cache_hit: bool = False) -> float:
+    def _calculate_cost(
+        self, input_file: str, quality: str, cache_hit: bool = False
+    ) -> float:
         """Calculate processing cost"""
         if not self.config.enable_cost_tracking or cache_hit:
             return 0.0
@@ -241,13 +244,13 @@ class MockElevenLabsProcessor:
 
                 # 1. High-pass filter to remove low-frequency noise
                 highpass_cutoff = 80  # Hz
-                b, a = signal.butter(2, highpass_cutoff / (sr/2), btype='high')
+                b, a = signal.butter(2, highpass_cutoff / (sr / 2), btype="high")
                 data = signal.filtfilt(b, a, data)
 
                 # 2. Spectral subtraction (simple version)
                 # Estimate noise from first 0.5 seconds
                 noise_samples = min(int(0.5 * sr), len(data) // 4)
-                noise_profile = np.mean(data[:noise_samples]**2)
+                noise_profile = np.mean(data[:noise_samples] ** 2)
 
                 # Reduce noise-like components
                 noise_reduction_factor = 0.3
@@ -257,7 +260,7 @@ class MockElevenLabsProcessor:
 
                 # 3. Gentle low-pass filter for smoothing
                 lowpass_cutoff = 3400  # Hz (voice band)
-                b, a = signal.butter(2, lowpass_cutoff / (sr/2), btype='low')
+                b, a = signal.butter(2, lowpass_cutoff / (sr / 2), btype="low")
                 data = signal.filtfilt(b, a, data)
 
                 # 4. Dynamic range compression (gentle)
@@ -276,8 +279,8 @@ class MockElevenLabsProcessor:
             if self.config.output_format == "mp3":
                 # For MP3, we'll save as WAV but with specific naming
                 output_path = Path(output_file)
-                if output_path.suffix.lower() != '.wav':
-                    output_file = str(output_path.with_suffix('.wav'))
+                if output_path.suffix.lower() != ".wav":
+                    output_file = str(output_path.with_suffix(".wav"))
 
             # Convert back to int16
             data_int = (data * 32767).astype(np.int16)
@@ -289,14 +292,17 @@ class MockElevenLabsProcessor:
             logger.error(f"Mock noise reduction failed: {e}")
             return False
 
-    async def process_audio(self, input_file: str, output_file: str,
-                          quality: str = "STANDARD", **kwargs) -> MockProcessingResult:
+    async def process_audio(
+        self, input_file: str, output_file: str, quality: str = "STANDARD", **kwargs
+    ) -> MockProcessingResult:
         """Mock audio processing that simulates ElevenLabs API"""
         start_time = time.time()
         self.request_count += 1
 
         try:
-            logger.info(f"Mock processing: {Path(input_file).name} -> {Path(output_file).name} (quality: {quality})")
+            logger.info(
+                f"Mock processing: {Path(input_file).name} -> {Path(output_file).name} (quality: {quality})"
+            )
 
             # Validate inputs
             if not os.path.exists(input_file):
@@ -307,7 +313,7 @@ class MockElevenLabsProcessor:
                     estimated_cost=0.0,
                     cache_hit=False,
                     metadata={},
-                    error_message="Input file not found"
+                    error_message="Input file not found",
                 )
 
             # Check for simulated failures
@@ -320,7 +326,7 @@ class MockElevenLabsProcessor:
                     estimated_cost=0.0,
                     cache_hit=False,
                     metadata={"failure_type": "api_error"},
-                    error_message=failure_reason
+                    error_message=failure_reason,
                 )
 
             # Check cache
@@ -328,7 +334,11 @@ class MockElevenLabsProcessor:
             cache_hit = self._is_cache_hit(cache_key)
 
             # Estimate processing time and cost
-            processing_time = 0.1 if cache_hit else self._estimate_processing_time(input_file, quality)
+            processing_time = (
+                0.1
+                if cache_hit
+                else self._estimate_processing_time(input_file, quality)
+            )
             cost = self._calculate_cost(input_file, quality, cache_hit)
 
             # Simulate processing delay
@@ -351,7 +361,7 @@ class MockElevenLabsProcessor:
                         estimated_cost=0.0,
                         cache_hit=False,
                         metadata={},
-                        error_message="Audio processing failed"
+                        error_message="Audio processing failed",
                     )
 
             # Update tracking
@@ -360,7 +370,7 @@ class MockElevenLabsProcessor:
                 self.cache[cache_key] = {
                     "processing_time": processing_time,
                     "cost": cost,
-                    "timestamp": datetime.now().isoformat()
+                    "timestamp": datetime.now().isoformat(),
                 }
 
             # Calculate SNR improvement simulation
@@ -370,23 +380,27 @@ class MockElevenLabsProcessor:
             metadata = {
                 "quality_preset": quality,
                 "input_file_size": os.path.getsize(input_file),
-                "output_file_size": os.path.getsize(output_file) if os.path.exists(output_file) else 0,
+                "output_file_size": (
+                    os.path.getsize(output_file) if os.path.exists(output_file) else 0
+                ),
                 "simulated_snr_improvement": snr_improvement,
                 "cache_key": cache_key,
                 "request_id": f"mock_req_{self.request_count}",
-                "api_version": "mock_v1.0"
+                "api_version": "mock_v1.0",
             }
 
             # Record processing history
-            self.processing_history.append({
-                "input_file": input_file,
-                "output_file": output_file,
-                "quality": quality,
-                "processing_time": time.time() - start_time,
-                "cost": cost,
-                "cache_hit": cache_hit,
-                "timestamp": datetime.now().isoformat()
-            })
+            self.processing_history.append(
+                {
+                    "input_file": input_file,
+                    "output_file": output_file,
+                    "quality": quality,
+                    "processing_time": time.time() - start_time,
+                    "cost": cost,
+                    "cache_hit": cache_hit,
+                    "timestamp": datetime.now().isoformat(),
+                }
+            )
 
             result = MockProcessingResult(
                 success=True,
@@ -394,11 +408,13 @@ class MockElevenLabsProcessor:
                 processing_time=time.time() - start_time,
                 estimated_cost=cost,
                 cache_hit=cache_hit,
-                metadata=metadata
+                metadata=metadata,
             )
 
-            logger.info(f"Mock processing completed: {Path(input_file).name} "
-                       f"({result.processing_time:.2f}s, ${cost:.3f}, cache_hit={cache_hit})")
+            logger.info(
+                f"Mock processing completed: {Path(input_file).name} "
+                f"({result.processing_time:.2f}s, ${cost:.3f}, cache_hit={cache_hit})"
+            )
 
             return result
 
@@ -411,7 +427,7 @@ class MockElevenLabsProcessor:
                 estimated_cost=0.0,
                 cache_hit=False,
                 metadata={},
-                error_message=str(e)
+                error_message=str(e),
             )
 
     def get_usage_statistics(self) -> Dict[str, Any]:
@@ -420,12 +436,21 @@ class MockElevenLabsProcessor:
             "total_requests": self.request_count,
             "total_cost": self.total_cost,
             "cache_entries": len(self.cache),
-            "cache_hit_rate": len([h for h in self.processing_history if h["cache_hit"]]) / max(self.request_count, 1),
-            "average_processing_time": np.mean([h["processing_time"] for h in self.processing_history]) if self.processing_history else 0,
-            "processing_history": self.processing_history[-10:]  # Last 10 requests
+            "cache_hit_rate": len(
+                [h for h in self.processing_history if h["cache_hit"]]
+            )
+            / max(self.request_count, 1),
+            "average_processing_time": (
+                np.mean([h["processing_time"] for h in self.processing_history])
+                if self.processing_history
+                else 0
+            ),
+            "processing_history": self.processing_history[-10:],  # Last 10 requests
         }
 
+
 # Context manager for easy mocking
+
 
 @asynccontextmanager
 async def mock_elevenlabs_api(config: Optional[MockApiConfiguration] = None):
@@ -436,7 +461,7 @@ async def mock_elevenlabs_api(config: Optional[MockApiConfiguration] = None):
     with MockElevenLabsProcessor(config=mock_config) as mock_processor:
 
         # Patch the real ElevenLabs processor
-        with patch('elevenlabs_integration.ElevenLabsProcessor') as mock_class:
+        with patch("elevenlabs_integration.ElevenLabsProcessor") as mock_class:
             mock_class.return_value = mock_processor
 
             logger.info("ElevenLabs API mocked successfully")
@@ -444,7 +469,9 @@ async def mock_elevenlabs_api(config: Optional[MockApiConfiguration] = None):
 
             logger.info("ElevenLabs API mock deactivated")
 
+
 # Pytest fixtures for common test scenarios
+
 
 def pytest_elevenlabs_mock_success():
     """Pytest fixture for successful ElevenLabs processing"""
@@ -452,8 +479,9 @@ def pytest_elevenlabs_mock_success():
         enable_processing=True,
         failure_rate=0.0,
         cache_hit_rate=0.2,
-        processing_delay_range=(0.1, 0.5)
+        processing_delay_range=(0.1, 0.5),
     )
+
 
 def pytest_elevenlabs_mock_failure():
     """Pytest fixture for failed ElevenLabs processing"""
@@ -462,8 +490,9 @@ def pytest_elevenlabs_mock_failure():
         failure_rate=0.8,  # 80% failure rate
         network_failure_rate=0.3,
         timeout_failure_rate=0.3,
-        rate_limit_failure_rate=0.2
+        rate_limit_failure_rate=0.2,
     )
+
 
 def pytest_elevenlabs_mock_cached():
     """Pytest fixture for cached ElevenLabs processing"""
@@ -471,13 +500,19 @@ def pytest_elevenlabs_mock_cached():
         enable_processing=True,
         failure_rate=0.0,
         cache_hit_rate=0.9,  # 90% cache hits
-        processing_delay_range=(0.01, 0.05)
+        processing_delay_range=(0.01, 0.05),
     )
+
 
 # Utility functions for test setup
 
-def create_test_audio_file(output_path: str, duration: float = 30.0,
-                         add_noise: bool = True, sample_rate: int = 48000) -> str:
+
+def create_test_audio_file(
+    output_path: str,
+    duration: float = 30.0,
+    add_noise: bool = True,
+    sample_rate: int = 48000,
+) -> str:
     """Create a test audio file for mock processing"""
     t = np.linspace(0, duration, int(sample_rate * duration))
 
@@ -498,6 +533,7 @@ def create_test_audio_file(output_path: str, duration: float = 30.0,
 
     return output_path
 
+
 def setup_mock_test_environment(temp_dir: Path, num_files: int = 5) -> List[str]:
     """Set up a test environment with multiple test audio files"""
     test_files = []
@@ -512,7 +548,9 @@ def setup_mock_test_environment(temp_dir: Path, num_files: int = 5) -> List[str]
     logger.info(f"Created {len(test_files)} test audio files in {temp_dir}")
     return test_files
 
+
 # Example usage and testing
+
 
 async def example_mock_usage():
     """Example of using the ElevenLabs mock system"""
@@ -522,23 +560,21 @@ async def example_mock_usage():
         failure_rate=0.1,  # 10% failure rate
         cache_hit_rate=0.3,  # 30% cache hits
         processing_delay_range=(0.1, 1.0),
-        apply_noise_reduction=True
+        apply_noise_reduction=True,
     )
 
     # Use mock in context
     async with mock_elevenlabs_api(test_config) as mock_processor:
         # Create test audio
-        with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temp_file:
             test_audio = create_test_audio_file(temp_file.name, duration=30.0)
 
         try:
             # Test processing
-            output_file = temp_file.name.replace('.wav', '_processed.wav')
+            output_file = temp_file.name.replace(".wav", "_processed.wav")
 
             result = await mock_processor.process_audio(
-                test_audio,
-                output_file,
-                quality="STANDARD"
+                test_audio, output_file, quality="STANDARD"
             )
 
             print(f"Processing result: {result}")
@@ -547,9 +583,13 @@ async def example_mock_usage():
             # Test multiple files for batch processing
             test_files = [test_audio] * 3  # Process same file 3 times
             for i, audio_file in enumerate(test_files):
-                output = audio_file.replace('.wav', f'_batch_{i}.wav')
-                batch_result = await mock_processor.process_audio(audio_file, output, quality="DRAFT")
-                print(f"Batch {i+1}: Success={batch_result.success}, Cache Hit={batch_result.cache_hit}")
+                output = audio_file.replace(".wav", f"_batch_{i}.wav")
+                batch_result = await mock_processor.process_audio(
+                    audio_file, output, quality="DRAFT"
+                )
+                print(
+                    f"Batch {i+1}: Success={batch_result.success}, Cache Hit={batch_result.cache_hit}"
+                )
 
         finally:
             # Cleanup
@@ -557,7 +597,9 @@ async def example_mock_usage():
                 if os.path.exists(file_path):
                     os.unlink(file_path)
 
+
 # Command line interface for testing
+
 
 async def main():
     """Command line interface for testing mock system"""
@@ -565,7 +607,9 @@ async def main():
 
     parser = argparse.ArgumentParser(description="ElevenLabs Mock System Test")
     parser.add_argument("--demo", action="store_true", help="Run demo of mock system")
-    parser.add_argument("--failure-rate", type=float, default=0.0, help="Simulate failure rate")
+    parser.add_argument(
+        "--failure-rate", type=float, default=0.0, help="Simulate failure rate"
+    )
     parser.add_argument("--cache-rate", type=float, default=0.3, help="Cache hit rate")
     parser.add_argument("--num-files", type=int, default=5, help="Number of test files")
 
@@ -580,7 +624,7 @@ async def main():
         config = MockApiConfiguration(
             failure_rate=args.failure_rate,
             cache_hit_rate=args.cache_rate,
-            processing_delay_range=(0.1, 0.5)
+            processing_delay_range=(0.1, 0.5),
         )
 
         with tempfile.TemporaryDirectory(prefix="mock_test_") as temp_dir:
@@ -594,32 +638,38 @@ async def main():
 
                 results = []
                 for i, audio_file in enumerate(test_files):
-                    output_file = str(Path(audio_file).with_suffix('.processed.wav'))
+                    output_file = str(Path(audio_file).with_suffix(".processed.wav"))
 
                     result = await mock_processor.process_audio(
                         audio_file, output_file, quality="STANDARD"
                     )
 
                     results.append(result)
-                    print(f"File {i+1}: {'SUCCESS' if result.success else 'FAILED'} "
-                          f"(${result.estimated_cost:.3f}, cache: {result.cache_hit})")
+                    print(
+                        f"File {i+1}: {'SUCCESS' if result.success else 'FAILED'} "
+                        f"(${result.estimated_cost:.3f}, cache: {result.cache_hit})"
+                    )
 
                 # Summary
                 successful = sum(1 for r in results if r.success)
                 total_cost = sum(r.estimated_cost for r in results)
                 cache_hits = sum(1 for r in results if r.cache_hit)
 
-                print(f"\nTest Summary:")
+                print("\nTest Summary:")
                 print(f"  Successful: {successful}/{len(results)}")
                 print(f"  Total Cost: ${total_cost:.3f}")
-                print(f"  Cache Hits: {cache_hits}/{len(results)} ({cache_hits/len(results)*100:.1f}%)")
+                print(
+                    f"  Cache Hits: {cache_hits}/{len(results)} ({cache_hits/len(results)*100:.1f}%)"
+                )
 
-                print(f"\nUsage Statistics:")
+                print("\nUsage Statistics:")
                 stats = mock_processor.get_usage_statistics()
                 for key, value in stats.items():
                     if key != "processing_history":
                         print(f"  {key}: {value}")
 
+
 if __name__ == "__main__":
     import sys
+
     sys.exit(asyncio.run(main()))
