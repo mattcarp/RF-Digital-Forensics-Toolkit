@@ -1,0 +1,52 @@
+{
+  "name": "rf-forensics-toolkit",
+  "version": "1.1.0",
+  "description": "RF Digital Forensics Toolkit - Maritime Intelligence Platform",
+  "main": "debug_openwebrx_playwright.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:core": "playwright test tests/core/",
+    "test:waterfall": "playwright test tests/waterfall/",
+    "test:rf": "playwright test tests/rf-capture/",
+    "test:integration": "playwright test tests/integration/",
+    "test:performance": "playwright test tests/performance/ --project=performance",
+    "test:e2e": "playwright test tests/e2e/",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:install": "playwright install",
+    "test:all": "./run-tests.sh all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mattcarp/RF-Digital-Forensics-Toolkit.git"
+  },
+  "keywords": [
+    "SDR",
+    "RF",
+    "WebSDR",
+    "Maritime",
+    "Intelligence",
+    "OpenWebRX",
+    "Playwright"
+  ],
+  "author": "Matt Carp",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mattcarp/RF-Digital-Forensics-Toolkit/issues"
+  },
+  "homepage": "https://github.com/mattcarp/RF-Digital-Forensics-Toolkit#readme",
+  "dependencies": {
+    "openai": "^5.19.1",
+    "realtime-api-beta": "^0.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.18.1",
+    "typescript": "^5.9.2"
+  }
+}
